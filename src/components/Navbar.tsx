@@ -6,7 +6,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Menu, X, Globe, Sparkles } from 'lucide-react';
-import { handleMagneticMouseMove, handleMagneticMouseLeave } from '../utils';
+import { handleMagneticMouseMove, handleMagneticMouseLeave, navigateTo } from '../utils';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faGooglePlay } from '@fortawesome/free-brands-svg-icons';
 import DownloadModal from './DownloadModal';
@@ -61,7 +61,11 @@ export default function Navbar() {
         <div className="flex justify-between items-center w-full px-5 md:px-16 py-4 max-w-7xl mx-auto">
           {/* Logo */}
           <a
-            href="#"
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateTo('/');
+            }}
             className="flex items-center gap-2.5 group cursor-pointer"
           >
             <img
@@ -80,6 +84,12 @@ export default function Navbar() {
               <a
                 key={link.label}
                 href={link.href}
+                onClick={(e) => {
+                  if (window.location.pathname !== '/') {
+                    e.preventDefault();
+                    navigateTo('/' + link.href);
+                  }
+                }}
                 className={`font-geist text-sm tracking-wider font-semibold transition-colors duration-300 ${
                   activeSection === link.id
                     ? 'text-brand-primary border-b-2 border-brand-primary pb-1'
@@ -129,7 +139,13 @@ export default function Navbar() {
                 <a
                   key={link.label}
                   href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={(e) => {
+                    setMobileMenuOpen(false);
+                    if (window.location.pathname !== '/') {
+                      e.preventDefault();
+                      navigateTo('/' + link.href);
+                    }
+                  }}
                   className={`font-geist text-lg font-medium py-2 transition-colors duration-300 border-b border-white/5 ${
                     activeSection === link.id
                       ? 'text-brand-primary border-brand-primary/30'

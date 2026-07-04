@@ -47,3 +47,14 @@ export function getWaitlistStats() {
     targetLaunch,
   };
 }
+
+/**
+ * Navigation helper to perform zero-reload client-side navigation.
+ * Updates history state and fires a popstate event so listeners are notified.
+ */
+export function navigateTo(path: string) {
+  window.history.pushState({}, '', path);
+  window.dispatchEvent(new PopStateEvent('popstate'));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+

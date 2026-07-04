@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { handleSpotlightMouseMove } from '../utils';
+import { handleSpotlightMouseMove, navigateTo } from '../utils';
 import { Mail, Globe, Heart, ShieldAlert } from 'lucide-react';
 
 export default function Footer() {
@@ -32,19 +32,54 @@ export default function Footer() {
 
         {/* Links list */}
         <div className="flex flex-wrap justify-center gap-6 md:gap-10">
-          <a className="text-brand-on-surface-variant text-xs hover:text-brand-primary transition-colors font-medium font-sans" href="#">
+          <a
+            className="text-brand-on-surface-variant text-xs hover:text-brand-primary transition-colors font-medium font-sans cursor-pointer"
+            href="/privacy-policy"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateTo('/privacy-policy');
+            }}
+          >
             Privacy Policy
           </a>
-          <a className="text-brand-on-surface-variant text-xs hover:text-brand-primary transition-colors font-medium font-sans" href="#">
+          <a
+            className="text-brand-on-surface-variant text-xs hover:text-brand-primary transition-colors font-medium font-sans cursor-pointer"
+            href="/terms"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateTo('/terms');
+            }}
+          >
             Terms of Service
           </a>
-          <a className="text-brand-on-surface-variant text-xs hover:text-brand-primary transition-colors font-medium font-sans" href="#">
+          <a
+            className="text-brand-on-surface-variant text-xs hover:text-brand-primary transition-colors font-medium font-sans cursor-pointer"
+            href="/community-guidelines"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateTo('/community-guidelines');
+            }}
+          >
             Community Guidelines
           </a>
-          <a className="text-brand-on-surface-variant text-xs hover:text-brand-primary transition-colors font-medium font-sans" href="#">
+          <a
+            className="text-brand-on-surface-variant text-xs hover:text-brand-primary transition-colors font-medium font-sans cursor-pointer"
+            href="/child-safety"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateTo('/child-safety');
+            }}
+          >
             Safety Center
           </a>
-          <a className="text-brand-on-surface-variant text-xs hover:text-brand-primary transition-colors font-medium font-sans" href="#">
+          <a
+            className="text-brand-on-surface-variant text-xs hover:text-brand-primary transition-colors font-medium font-sans cursor-pointer"
+            href="/contact"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateTo('/contact');
+            }}
+          >
             Contact Us
           </a>
         </div>

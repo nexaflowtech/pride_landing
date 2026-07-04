@@ -1,0 +1,672 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import { ShieldAlert, FileText, Scale, Users, Mail, Clipboard, Check, ChevronRight, ArrowLeft } from 'lucide-react';
+import { navigateTo } from '../utils';
+
+interface PageItem {
+  id: string;
+  label: string;
+  path: string;
+  icon: any;
+}
+
+const PAGES: PageItem[] = [
+  { id: 'child-safety', label: 'Child Safety Standards', path: '/child-safety', icon: ShieldAlert },
+  { id: 'privacy-policy', label: 'Privacy Policy', path: '/privacy-policy', icon: FileText },
+  { id: 'terms', label: 'Terms of Service', path: '/terms', icon: Scale },
+  { id: 'community-guidelines', label: 'Community Guidelines', path: '/community-guidelines', icon: Users },
+  { id: 'contact', label: 'Contact Us', path: '/contact', icon: Mail },
+];
+
+export default function LegalPages() {
+  const [activeTab, setActiveTab] = useState('child-safety');
+  const [copiedEmail, setCopiedEmail] = useState<string | null>(null);
+
+  // Sync active page with the URL pathname
+  useEffect(() => {
+    const handleLocationChange = () => {
+      const path = window.location.pathname;
+      const matchedPage = PAGES.find(p => p.path === path);
+      if (matchedPage) {
+        setActiveTab(matchedPage.id);
+        document.title = `${matchedPage.label} | Pride - LGBTQ+ Sanctuary`;
+      }
+    };
+
+    handleLocationChange();
+    window.addEventListener('popstate', handleLocationChange);
+    return () => window.removeEventListener('popstate', handleLocationChange);
+  }, []);
+
+  const handleCopyEmail = (email: string) => {
+    navigator.clipboard.writeText(email);
+    setCopiedEmail(email);
+    setTimeout(() => {
+      setCopiedEmail(null);
+    }, 2000);
+  };
+
+  const handleTabChange = (page: PageItem) => {
+    setActiveTab(page.id);
+    navigateTo(page.path);
+  };
+
+  return (
+    <div className="min-h-screen bg-brand-background text-brand-on-background py-24 px-6 md:px-16 relative overflow-hidden">
+      {/* Decorative Background Glows */}
+      <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-brand-primary/10 rounded-full blur-[120px] pointer-events-none -z-10 animate-pulse"></div>
+      <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-brand-secondary/10 rounded-full blur-[100px] pointer-events-none -z-10 animate-pulse" style={{ animationDelay: '2s' }}></div>
+
+      <div className="max-w-7xl mx-auto relative z-10">
+        
+        {/* Back Link to Landing Page */}
+        <div className="mb-8">
+          <button
+            onClick={() => navigateTo('/')}
+            className="flex items-center gap-2 text-brand-on-surface-variant hover:text-brand-primary transition-colors duration-300 font-semibold group cursor-pointer text-sm"
+          >
+            <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
+            Back to Home
+          </button>
+        </div>
+
+        {/* Page Title Header */}
+        <header className="mb-12">
+          <h1 className="font-geist text-4xl md:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-white via-brand-primary to-brand-secondary bg-clip-text text-transparent">
+            PRIDE Document Center
+          </h1>
+          <p className="text-brand-on-surface-variant text-sm md:text-base mt-3 max-w-2xl leading-relaxed">
+            Welcome to the PRIDE Legal Hub. Below are our official guidelines, child protection standards, terms of service, and policies designed to protect our community and satisfy Google Play standards.
+          </p>
+        </header>
+
+        {/* Split Sidebar & Content Area */}
+        <div className="flex flex-col lg:flex-row gap-8 items-start">
+          
+          {/* Navigation Sidebar (Desktop) / Horizontal Scroller (Mobile) */}
+          <aside className="w-full lg:w-1/4 flex flex-col gap-2 shrink-0">
+            {/* Mobile horizontal scroller wrapper */}
+            <div className="flex lg:flex-col overflow-x-auto lg:overflow-x-visible pb-3 lg:pb-0 gap-2 scrollbar-none no-scrollbar snap-x snap-mandatory">
+              {PAGES.map((page) => {
+                const IconComponent = page.icon;
+                const isActive = activeTab === page.id;
+
+                return (
+                  <button
+                    key={page.id}
+                    onClick={() => handleTabChange(page)}
+                    className={`flex items-center gap-3 px-5 py-4 rounded-2xl text-sm font-semibold tracking-wide whitespace-nowrap cursor-pointer transition-all duration-300 snap-center ${
+                      isActive
+                        ? 'bg-gradient-to-r from-brand-surface-container-high to-brand-surface-container-highest border border-brand-primary/30 text-white shadow-lg shadow-brand-primary/5'
+                        : 'glass-card text-brand-on-surface-variant/80 hover:text-white hover:border-white/10'
+                    }`}
+                  >
+                    <IconComponent
+                      size={18}
+                      className={`transition-colors duration-300 ${isActive ? 'text-brand-primary' : 'text-brand-on-surface-variant/60'}`}
+                    />
+                    <span>{page.label}</span>
+                    <ChevronRight
+                      size={14}
+                      className={`hidden lg:block ml-auto transition-transform duration-300 ${isActive ? 'translate-x-0.5 text-brand-primary' : 'opacity-0'}`}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+          </aside>
+
+          {/* Main Document Panel */}
+          <main className="w-full lg:w-3/4 bg-brand-surface-container/30 backdrop-blur-xl border border-white/5 rounded-3xl p-6 md:p-10 relative">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeTab}
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -15 }}
+                transition={{ duration: 0.3 }}
+                className="space-y-8 font-sans leading-relaxed"
+              >
+                
+                {activeTab === 'child-safety' && (
+                  <>
+                    <div>
+                      <div className="flex items-center gap-3 mb-2">
+                        <span className="bg-brand-primary/10 text-brand-primary border border-brand-primary/20 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">
+                          Policy Compliance
+                        </span>
+                        <span className="text-xs text-brand-on-surface-variant/60 font-mono">
+                          Last Updated: July 2026
+                        </span>
+                      </div>
+                      <h2 className="font-geist text-3xl font-bold text-white tracking-tight">
+                        Child Safety Standards
+                      </h2>
+                    </div>
+
+                    <section className="bg-brand-primary-container/10 border border-brand-primary-container/30 p-5 rounded-2xl">
+                      <h3 className="text-brand-primary font-bold mb-2">Our Commitment</h3>
+                      <p className="text-brand-on-background/90 text-sm">
+                        PRIDE is committed to providing a safe, respectful, and inclusive environment for adults. We maintain a zero-tolerance policy toward Child Sexual Abuse and Exploitation (CSAE), Child Sexual Abuse Material (CSAM), grooming, and any activity that exploits or endangers children.
+                      </p>
+                    </section>
+
+                    <section className="space-y-4">
+                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                        Zero-Tolerance Policy
+                      </h3>
+                      <p className="text-brand-on-surface-variant text-sm">
+                        The following activities are strictly prohibited within the PRIDE ecosystem:
+                      </p>
+                      <ul className="space-y-3">
+                        {[
+                          "Uploading, sharing, requesting, or distributing Child Sexual Abuse Material (CSAM).",
+                          "Grooming or attempting to exploit minors.",
+                          "Using PRIDE to facilitate child exploitation.",
+                          "Soliciting or encouraging minors to engage in sexual activity.",
+                          "Impersonating minors or misrepresenting age.",
+                          "Promoting organizations or content that exploit children."
+                        ].map((item, idx) => (
+                          <li key={idx} className="flex gap-3 text-sm text-brand-on-surface-variant">
+                            <span className="text-brand-primary font-semibold select-none">•</span>
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="bg-red-500/10 border border-red-500/20 p-4 rounded-xl text-red-300 text-xs">
+                        Any account found engaging in these activities will be permanently suspended and, where appropriate, reported to relevant law enforcement authorities and child protection organizations.
+                      </div>
+                    </section>
+
+                    <section className="space-y-3">
+                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                        Age Requirement
+                      </h3>
+                      <ul className="space-y-2 text-sm text-brand-on-surface-variant">
+                        <li className="flex gap-2">
+                          <span className="text-brand-primary">•</span>
+                          <span>PRIDE is intended only for users who are 18 years of age or older.</span>
+                        </li>
+                        <li className="flex gap-2">
+                          <span className="text-brand-primary">•</span>
+                          <span>Anyone under 18 is prohibited from creating an account or using the application.</span>
+                        </li>
+                        <li className="flex gap-2">
+                          <span className="text-brand-primary">•</span>
+                          <span>Accounts suspected of belonging to minors may be removed immediately.</span>
+                        </li>
+                      </ul>
+                    </section>
+
+                    <section className="space-y-3">
+                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                        Reporting
+                      </h3>
+                      <p className="text-brand-on-surface-variant text-sm">
+                        Users can report the following items directly in the app or via email:
+                      </p>
+                      <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
+                        {["Underage users", "Grooming", "Child exploitation", "Illegal content", "Safety concerns"].map((item, idx) => (
+                          <div key={idx} className="bg-brand-surface-container-high/50 border border-white/5 px-4 py-2.5 rounded-xl text-xs font-semibold text-brand-on-surface-variant text-center">
+                            {item}
+                          </div>
+                        ))}
+                      </div>
+                      <p className="text-brand-on-surface-variant/80 text-xs italic mt-2">
+                        Reports are reviewed promptly by our moderation team.
+                      </p>
+                    </section>
+
+                    <section className="space-y-3">
+                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                        Content Moderation
+                      </h3>
+                      <p className="text-brand-on-surface-variant text-sm">
+                        PRIDE uses:
+                      </p>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                        {[
+                          "User reporting tools",
+                          "Human moderation",
+                          "Automated detection systems",
+                          "Account review procedures"
+                        ].map((m, idx) => (
+                          <div key={idx} className="bg-brand-surface-container-high/30 p-3 rounded-xl border border-white/5 flex gap-2.5 items-center">
+                            <span className="w-1.5 h-1.5 rounded-full bg-brand-primary shrink-0"></span>
+                            <span className="text-brand-on-surface-variant/90 text-xs">{m}</span>
+                          </div>
+                        ))}
+                      </div>
+                      <p className="text-brand-on-surface-variant text-sm mt-2">
+                        to detect and remove policy-violating content.
+                      </p>
+                    </section>
+
+                    <section className="space-y-3">
+                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                        Cooperation with Authorities
+                      </h3>
+                      <p className="text-brand-on-surface-variant text-sm">
+                        When legally required, PRIDE cooperates with law enforcement agencies investigating child exploitation.
+                      </p>
+                    </section>
+
+                    <section className="space-y-4 pt-4 border-t border-white/5">
+                      <h3 className="font-geist text-lg font-bold text-white">
+                        Child Safety Contact
+                      </h3>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="bg-brand-surface-container-high/30 border border-white/5 p-4 rounded-2xl relative group">
+                          <span className="text-[10px] uppercase font-bold text-brand-on-surface-variant/50 block">Developer Entity</span>
+                          <span className="text-white font-semibold text-sm">Pride Sanctuary</span>
+                        </div>
+                        <div className="bg-brand-surface-container-high/30 border border-white/5 p-4 rounded-2xl relative group flex justify-between items-center">
+                          <div>
+                            <span className="text-[10px] uppercase font-bold text-brand-on-surface-variant/50 block">Dedicated Email</span>
+                            <span className="text-brand-primary font-mono text-xs select-all">childsafety@pridesanctuary.community</span>
+                          </div>
+                          <button
+                            onClick={() => handleCopyEmail('childsafety@pridesanctuary.community')}
+                            className="text-brand-on-surface-variant/50 hover:text-brand-primary p-2 transition-colors cursor-pointer"
+                            title="Copy Email"
+                          >
+                            {copiedEmail === 'childsafety@pridesanctuary.community' ? <Check size={16} className="text-brand-tertiary" /> : <Clipboard size={16} />}
+                          </button>
+                        </div>
+                      </div>
+                    </section>
+                  </>
+                )}
+
+                {activeTab === 'privacy-policy' && (
+                  <>
+                    <div>
+                      <div className="flex items-center gap-3 mb-2">
+                        <span className="bg-brand-primary/10 text-brand-primary border border-brand-primary/20 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">
+                          Legal Document
+                        </span>
+                        <span className="text-xs text-brand-on-surface-variant/60 font-mono">
+                          Last Updated: July 2026
+                        </span>
+                      </div>
+                      <h2 className="font-geist text-3xl font-bold text-white tracking-tight">
+                        Privacy Policy
+                      </h2>
+                    </div>
+
+                    <section className="space-y-3">
+                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                        Information We Collect
+                      </h3>
+                      <p className="text-brand-on-surface-variant text-sm">
+                        To provide a safe and optimal match experience, PRIDE collects:
+                      </p>
+                      <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
+                        {[
+                          "Name", "Email Address", "Profile Information",
+                          "Photos uploaded by users", "Device Information", "IP Address",
+                          "Usage Analytics", "Subscription Information"
+                        ].map((info, idx) => (
+                          <div key={idx} className="bg-brand-surface-container-high/40 border border-white/5 px-3 py-2.5 rounded-xl text-xs font-medium text-brand-on-surface-variant">
+                            • {info}
+                          </div>
+                        ))}
+                      </div>
+                    </section>
+
+                    <section className="space-y-3">
+                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                        How We Use Your Information
+                      </h3>
+                      <p className="text-brand-on-surface-variant text-sm">
+                        We use your information to:
+                      </p>
+                      <ul className="space-y-2 text-sm text-brand-on-surface-variant">
+                        {[
+                          "Provide our services",
+                          "Match users",
+                          "Improve safety",
+                          "Detect fraud",
+                          "Moderate content",
+                          "Process subscriptions",
+                          "Improve the application"
+                        ].map((use, idx) => (
+                          <li key={idx} className="flex gap-2">
+                            <span className="text-brand-primary">•</span>
+                            <span>{use}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+
+                    <section className="space-y-3">
+                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                        Content Moderation
+                      </h3>
+                      <p className="text-brand-on-surface-variant text-sm">
+                        Uploaded content may be reviewed to:
+                      </p>
+                      <ul className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs text-brand-on-surface-variant">
+                        {["Detect spam", "Prevent abuse", "Remove illegal content", "Protect user safety", "Enforce our policies"].map((item, idx) => (
+                          <li key={idx} className="bg-brand-surface-container-high/20 border border-white/5 px-3 py-2 rounded-lg flex items-center gap-2">
+                            <span className="w-1.5 h-1.5 rounded-full bg-brand-primary"></span>
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+
+                    <section className="space-y-3 bg-brand-surface-container-high/40 border border-white/5 p-5 rounded-2xl">
+                      <h3 className="font-geist text-lg font-bold text-white flex items-center gap-2">
+                        <ShieldAlert size={18} className="text-brand-primary" />
+                        Child Safety
+                      </h3>
+                      <p className="text-brand-on-surface-variant text-xs leading-relaxed">
+                        PRIDE is for adults aged 18+ only. Accounts suspected of belonging to minors may be removed. Any CSAE-related content is immediately removed and may be reported to appropriate authorities.
+                      </p>
+                    </section>
+
+                    <section className="space-y-3">
+                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                        Data Sharing
+                      </h3>
+                      <p className="text-brand-on-surface-variant text-sm">
+                        We do not sell your personal information. We may share information:
+                      </p>
+                      <ul className="space-y-2 text-sm text-brand-on-surface-variant">
+                        <li className="flex gap-2"><span className="text-brand-primary">•</span><span>With service providers</span></li>
+                        <li className="flex gap-2"><span className="text-brand-primary">•</span><span>When legally required</span></li>
+                        <li className="flex gap-2"><span className="text-brand-primary">•</span><span>During fraud investigations</span></li>
+                        <li className="flex gap-2"><span className="text-brand-primary">•</span><span>To protect user safety</span></li>
+                      </ul>
+                    </section>
+
+                    <section className="space-y-3">
+                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                        Data Security
+                      </h3>
+                      <p className="text-brand-on-surface-variant text-sm">
+                        We use reasonable technical and organizational measures to protect your data.
+                      </p>
+                    </section>
+
+                    <section className="space-y-3 pt-4 border-t border-white/5 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                      <div>
+                        <h4 className="text-white font-bold text-sm">Contact</h4>
+                        <p className="text-brand-on-surface-variant/60 text-xs">For privacy operations questions.</p>
+                      </div>
+                      <div className="bg-brand-surface-container-high/30 border border-white/5 px-4 py-2 rounded-xl flex items-center gap-3">
+                        <span className="text-xs font-mono text-brand-primary select-all">support@pridesanctuary.community</span>
+                        <button
+                          onClick={() => handleCopyEmail('support@pridesanctuary.community')}
+                          className="text-brand-on-surface-variant/50 hover:text-brand-primary p-1.5 transition-colors cursor-pointer"
+                          title="Copy Email"
+                        >
+                          {copiedEmail === 'support@pridesanctuary.community' ? <Check size={14} className="text-brand-tertiary" /> : <Clipboard size={14} />}
+                        </button>
+                      </div>
+                    </section>
+                  </>
+                )}
+
+                {activeTab === 'terms' && (
+                  <>
+                    <div>
+                      <div className="flex items-center gap-3 mb-2">
+                        <span className="bg-brand-primary/10 text-brand-primary border border-brand-primary/20 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">
+                          Agreement
+                        </span>
+                        <span className="text-xs text-brand-on-surface-variant/60 font-mono">
+                          Last Updated: July 2026
+                        </span>
+                      </div>
+                      <h2 className="font-geist text-3xl font-bold text-white tracking-tight">
+                        Terms of Service
+                      </h2>
+                    </div>
+
+                    <p className="text-brand-on-surface-variant text-sm">
+                      By using PRIDE, you agree to these Terms.
+                    </p>
+
+                    <section className="space-y-3">
+                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                        Eligibility
+                      </h3>
+                      <p className="text-brand-on-surface-variant text-sm">
+                        You must:
+                      </p>
+                      <ul className="space-y-2 text-sm text-brand-on-surface-variant">
+                        <li className="flex gap-2"><span className="text-brand-primary">•</span><span>Be at least 18 years old.</span></li>
+                        <li className="flex gap-2"><span className="text-brand-primary">•</span><span>Provide accurate information.</span></li>
+                        <li className="flex gap-2"><span className="text-brand-primary">•</span><span>Comply with applicable laws.</span></li>
+                      </ul>
+                    </section>
+
+                    <section className="space-y-3">
+                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                        Prohibited Conduct
+                      </h3>
+                      <p className="text-brand-on-surface-variant text-sm">
+                        Users may not:
+                      </p>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs text-brand-on-surface-variant">
+                        {[
+                          "Harass others",
+                          "Share illegal content",
+                          "Upload copyrighted material without permission",
+                          "Spam",
+                          "Impersonate others",
+                          "Share explicit illegal material",
+                          "Engage in fraud",
+                          "Promote violence",
+                          "Use automated bots",
+                          "Violate child safety policies"
+                        ].map((cond, idx) => (
+                          <div key={idx} className="bg-brand-surface-container-high/30 border border-white/5 p-3 rounded-xl flex gap-2 items-center">
+                            <span className="w-1.5 h-1.5 rounded-full bg-red-400 shrink-0"></span>
+                            <span>{cond}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </section>
+
+                    <section className="space-y-3 bg-red-950/20 border border-red-900/30 p-5 rounded-2xl">
+                      <h3 className="font-geist text-lg font-bold text-red-300 flex items-center gap-2">
+                        <ShieldAlert size={18} />
+                        Child Safety
+                      </h3>
+                      <p className="text-red-200/90 text-xs">
+                        PRIDE has zero tolerance for CSAE, CSAM, grooming, child exploitation. Violations result in permanent account termination and may be reported to law enforcement.
+                      </p>
+                    </section>
+
+                    <section className="space-y-3">
+                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                        Account Suspension
+                      </h3>
+                      <p className="text-brand-on-surface-variant text-sm">
+                        We may suspend or terminate accounts that violate these Terms.
+                      </p>
+                    </section>
+
+                    <section className="space-y-3">
+                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                        Disclaimer
+                      </h3>
+                      <p className="text-brand-on-surface-variant text-sm italic">
+                        The service is provided "as is" without warranties.
+                      </p>
+                    </section>
+
+                    <section className="space-y-3 pt-4 border-t border-white/5 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                      <div>
+                        <h4 className="text-white font-bold text-sm">Contact</h4>
+                        <p className="text-brand-on-surface-variant/60 text-xs">For legal claims or copyright disputes.</p>
+                      </div>
+                      <div className="bg-brand-surface-container-high/30 border border-white/5 px-4 py-2 rounded-xl flex items-center gap-3">
+                        <span className="text-xs font-mono text-brand-primary select-all">legal@pridesanctuary.community</span>
+                        <button
+                          onClick={() => handleCopyEmail('legal@pridesanctuary.community')}
+                          className="text-brand-on-surface-variant/50 hover:text-brand-primary p-1.5 transition-colors cursor-pointer"
+                          title="Copy Email"
+                        >
+                          {copiedEmail === 'legal@pridesanctuary.community' ? <Check size={14} className="text-brand-tertiary" /> : <Clipboard size={14} />}
+                        </button>
+                      </div>
+                    </section>
+                  </>
+                )}
+
+                {activeTab === 'community-guidelines' && (
+                  <>
+                    <div>
+                      <div className="flex items-center gap-3 mb-2">
+                        <span className="bg-brand-primary/10 text-brand-primary border border-brand-primary/20 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">
+                          Community Standards
+                        </span>
+                        <span className="text-xs text-brand-on-surface-variant/60 font-mono">
+                          Safety First
+                        </span>
+                      </div>
+                      <h2 className="font-geist text-3xl font-bold text-white tracking-tight">
+                        Community Guidelines
+                      </h2>
+                    </div>
+
+                    <p className="text-brand-on-surface-variant text-sm font-semibold text-brand-primary">
+                      Help us keep PRIDE safe.
+                    </p>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      
+                      <div className="bg-brand-surface-container-high/20 border border-white/5 p-4 rounded-xl space-y-1">
+                        <h4 className="text-white font-bold text-sm">Be Respectful</h4>
+                        <p className="text-brand-on-surface-variant/80 text-xs">Treat everyone with kindness.</p>
+                      </div>
+
+                      <div className="bg-brand-surface-container-high/20 border border-white/5 p-4 rounded-xl space-y-1">
+                        <h4 className="text-white font-bold text-sm">No Hate Speech</h4>
+                        <p className="text-brand-on-surface-variant/80 text-xs">Discrimination based on race, religion, nationality, disability, gender identity, or sexual orientation is prohibited.</p>
+                      </div>
+
+                      <div className="bg-brand-surface-container-high/20 border border-white/5 p-4 rounded-xl space-y-1">
+                        <h4 className="text-white font-bold text-sm">No Harassment</h4>
+                        <p className="text-brand-on-surface-variant/80 text-xs">Bullying, threats, stalking, or intimidation are prohibited.</p>
+                      </div>
+
+                      <div className="bg-brand-surface-container-high/20 border border-white/5 p-4 rounded-xl space-y-1">
+                        <h4 className="text-white font-bold text-sm">No Fake Profiles</h4>
+                        <p className="text-brand-on-surface-variant/80 text-xs">Impersonation is not allowed.</p>
+                      </div>
+
+                      <div className="bg-brand-surface-container-high/20 border border-white/5 p-4 rounded-xl space-y-1">
+                        <h4 className="text-white font-bold text-sm">No Scams</h4>
+                        <p className="text-brand-on-surface-variant/80 text-xs">Fraud, phishing, or financial scams are prohibited.</p>
+                      </div>
+
+                      <div className="bg-brand-surface-container-high/20 border border-white/5 p-4 rounded-xl space-y-1">
+                        <h4 className="text-white font-bold text-sm">No Illegal Content</h4>
+                        <p className="text-brand-on-surface-variant/80 text-xs">Illegal content of any kind is prohibited.</p>
+                      </div>
+
+                    </div>
+
+                    <section className="bg-brand-surface-container-high/30 border border-white/5 p-4 rounded-xl space-y-2">
+                      <h4 className="text-white font-bold text-sm">Adult Platform</h4>
+                      <p className="text-brand-on-surface-variant text-xs">
+                        PRIDE is for adults aged 18+ only.
+                      </p>
+                    </section>
+
+                    <section className="bg-red-950/10 border border-red-900/20 p-5 rounded-2xl">
+                      <h4 className="text-red-300 font-bold text-sm mb-1">Child Safety</h4>
+                      <p className="text-red-200/80 text-xs">
+                        We maintain a zero-tolerance policy for child exploitation, grooming, CSAM, CSAE. Violations are permanently banned and may be reported to authorities.
+                      </p>
+                    </section>
+
+                    <section className="space-y-3 pt-4 border-t border-white/5 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                      <div>
+                        <h4 className="text-white font-bold text-sm">Reporting</h4>
+                        <p className="text-brand-on-surface-variant/60 text-xs">Use the in-app Report feature or email support.</p>
+                      </div>
+                      <div className="bg-brand-surface-container-high/30 border border-white/5 px-4 py-2 rounded-xl flex items-center gap-3">
+                        <span className="text-xs font-mono text-brand-primary select-all">support@pridesanctuary.community</span>
+                        <button
+                          onClick={() => handleCopyEmail('support@pridesanctuary.community')}
+                          className="text-brand-on-surface-variant/50 hover:text-brand-primary p-1.5 transition-colors cursor-pointer"
+                          title="Copy Email"
+                        >
+                          {copiedEmail === 'support@pridesanctuary.community' ? <Check size={14} className="text-brand-tertiary" /> : <Clipboard size={14} />}
+                        </button>
+                      </div>
+                    </section>
+                  </>
+                )}
+
+                {activeTab === 'contact' && (
+                  <>
+                    <div>
+                      <div className="flex items-center gap-3 mb-2">
+                        <span className="bg-brand-primary/10 text-brand-primary border border-brand-primary/20 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">
+                          Support Center
+                        </span>
+                        <span className="text-xs text-brand-on-surface-variant/60 font-mono">
+                          Response time &lt; 48 hours
+                        </span>
+                      </div>
+                      <h2 className="font-geist text-3xl font-bold text-white tracking-tight">
+                        Contact PRIDE
+                      </h2>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {[
+                        { title: "General Support", email: "support@pridesanctuary.community" },
+                        { title: "Child Safety", email: "childsafety@pridesanctuary.community" },
+                        { title: "Privacy", email: "privacy@pridesanctuary.community" },
+                        { title: "Legal", email: "legal@pridesanctuary.community" }
+                      ].map((dept, idx) => (
+                        <div key={idx} className="bg-brand-surface-container-high/20 border border-white/5 p-5 rounded-2xl flex flex-col justify-between gap-4">
+                          <div>
+                            <h4 className="text-white font-bold text-sm mb-1">{dept.title}</h4>
+                          </div>
+                          <div className="bg-brand-surface-container-lowest/50 border border-white/5 p-3 rounded-xl flex items-center justify-between">
+                            <span className="text-xs font-mono text-brand-primary select-all overflow-hidden text-ellipsis whitespace-nowrap">{dept.email}</span>
+                            <button
+                              onClick={() => handleCopyEmail(dept.email)}
+                              className="text-brand-on-surface-variant/50 hover:text-brand-primary p-1.5 transition-colors cursor-pointer shrink-0 ml-2"
+                              title="Copy Email"
+                            >
+                              {copiedEmail === dept.email ? <Check size={14} className="text-brand-tertiary" /> : <Clipboard size={14} />}
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <section className="bg-brand-surface-container-high/30 border border-white/5 p-5 rounded-2xl space-y-1">
+                      <h4 className="text-white font-bold text-sm">Response Time</h4>
+                      <p className="text-brand-on-surface-variant/80 text-xs">
+                        We aim to respond within 48 hours.
+                      </p>
+                    </section>
+                  </>
+                )}
+
+              </motion.div>
+            </AnimatePresence>
+          </main>
+
+        </div>
+
+      </div>
+    </div>
+  );
+}
