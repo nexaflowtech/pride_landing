@@ -268,14 +268,14 @@ export default function LegalPages() {
                         <div className="bg-brand-surface-container-high/30 border border-white/5 p-4 rounded-2xl relative group flex justify-between items-center">
                           <div>
                             <span className="text-[10px] uppercase font-bold text-brand-on-surface-variant/50 block">Dedicated Email</span>
-                            <span className="text-brand-primary font-mono text-xs select-all">childsafety@pridesanctuary.community</span>
+                            <span className="text-brand-primary font-mono text-xs select-all">info@nexaflowtech.com</span>
                           </div>
                           <button
-                            onClick={() => handleCopyEmail('childsafety@pridesanctuary.community')}
+                            onClick={() => handleCopyEmail('info@nexaflowtech.com')}
                             className="text-brand-on-surface-variant/50 hover:text-brand-primary p-2 transition-colors cursor-pointer"
                             title="Copy Email"
                           >
-                            {copiedEmail === 'childsafety@pridesanctuary.community' ? <Check size={16} className="text-brand-tertiary" /> : <Clipboard size={16} />}
+                            {copiedEmail === 'info@nexaflowtech.com' ? <Check size={16} className="text-brand-tertiary" /> : <Clipboard size={16} />}
                           </button>
                         </div>
                       </div>
@@ -628,10 +628,10 @@ export default function LegalPages() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {[
-                        { title: "General Support", email: "support@pridesanctuary.community" },
-                        { title: "Child Safety", email: "childsafety@pridesanctuary.community" },
-                        { title: "Privacy", email: "privacy@pridesanctuary.community" },
-                        { title: "Legal", email: "legal@pridesanctuary.community" }
+                        { title: "General Support", email: "info@nexaflowtech.com" },
+                        { title: "Child Safety", email: "info@nexaflowtech.com" },
+                        { title: "Privacy", email: "info@nexaflowtech.com" },
+                        { title: "Legal", email: "info@nexaflowtech.com" }
                       ].map((dept, idx) => (
                         <div key={idx} className="bg-brand-surface-container-high/20 border border-white/5 p-5 rounded-2xl flex flex-col justify-between gap-4">
                           <div>
