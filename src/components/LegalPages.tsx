@@ -8,20 +8,28 @@ import { motion, AnimatePresence } from 'motion/react';
 import { ShieldAlert, FileText, Scale, Users, Mail, Clipboard, Check, ChevronRight, ArrowLeft } from 'lucide-react';
 import { navigateTo } from '../utils';
 
+const CONTACT_EMAIL = 'info@nexaflowtech.com';
+const COMPANY_NAME = 'Nexaflow Tech Private Limited';
+
 interface PageItem {
   id: string;
   label: string;
   path: string;
+  aliases?: string[];
   icon: any;
 }
 
 const PAGES: PageItem[] = [
   { id: 'child-safety', label: 'Child Safety Standards', path: '/child-safety', icon: ShieldAlert },
-  { id: 'privacy-policy', label: 'Privacy Policy', path: '/privacy-policy', icon: FileText },
+  { id: 'privacy-policy', label: 'Privacy Policy', path: '/privacy', aliases: ['/privacy-policy'], icon: FileText },
   { id: 'terms', label: 'Terms of Service', path: '/terms', icon: Scale },
   { id: 'community-guidelines', label: 'Community Guidelines', path: '/community-guidelines', icon: Users },
   { id: 'contact', label: 'Contact Us', path: '/contact', icon: Mail },
 ];
+
+function normalizePath(path: string): string {
+  return path.length > 1 ? path.replace(/\/+$/, '') : path;
+}
 
 export default function LegalPages() {
   const [activeTab, setActiveTab] = useState('child-safety');
@@ -30,8 +38,10 @@ export default function LegalPages() {
   // Sync active page with the URL pathname
   useEffect(() => {
     const handleLocationChange = () => {
-      const path = window.location.pathname;
-      const matchedPage = PAGES.find(p => p.path === path);
+      const path = normalizePath(window.location.pathname);
+      const matchedPage = PAGES.find(
+        (p) => p.path === path || (p.aliases && p.aliases.includes(path))
+      );
       if (matchedPage) {
         setActiveTab(matchedPage.id);
         document.title = `${matchedPage.label} | Pride - LGBTQ+ Sanctuary`;
@@ -50,6 +60,25 @@ export default function LegalPages() {
       setCopiedEmail(null);
     }, 2000);
   };
+
+  const renderEmailBadge = (email = CONTACT_EMAIL) => (
+    <div className="bg-brand-surface-container-high/30 border border-white/5 px-4 py-2 rounded-xl flex items-center gap-3">
+      <a
+        href={`mailto:${email}`}
+        className="text-xs font-mono text-brand-primary select-all hover:underline"
+      >
+        {email}
+      </a>
+      <button
+        onClick={() => handleCopyEmail(email)}
+        className="text-brand-on-surface-variant/50 hover:text-brand-primary p-1.5 transition-colors cursor-pointer"
+        title="Copy Email"
+        type="button"
+      >
+        {copiedEmail === email ? <Check size={14} className="text-brand-tertiary" /> : <Clipboard size={14} />}
+      </button>
+    </div>
+  );
 
   const handleTabChange = (page: PageItem) => {
     setActiveTab(page.id);
@@ -81,7 +110,7 @@ export default function LegalPages() {
             PRIDE Document Center
           </h1>
           <p className="text-brand-on-surface-variant text-sm md:text-base mt-3 max-w-2xl leading-relaxed">
-            Welcome to the PRIDE Legal Hub. Below are our official guidelines, child protection standards, terms of service, and policies designed to protect our community and satisfy Google Play standards.
+            Welcome to the PRIDE Legal Hub operated by {COMPANY_NAME}. Below are our official guidelines, child protection standards, terms of service, and privacy policies designed to protect our community and meet Apple App Store and Google Play standards.
           </p>
         </header>
 
@@ -141,7 +170,7 @@ export default function LegalPages() {
                           Policy Compliance
                         </span>
                         <span className="text-xs text-brand-on-surface-variant/60 font-mono">
-                          Last Updated: July 2026
+                          Last Updated: November 2026
                         </span>
                       </div>
                       <h2 className="font-geist text-3xl font-bold text-white tracking-tight">
@@ -263,19 +292,20 @@ export default function LegalPages() {
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div className="bg-brand-surface-container-high/30 border border-white/5 p-4 rounded-2xl relative group">
                           <span className="text-[10px] uppercase font-bold text-brand-on-surface-variant/50 block">Developer Entity</span>
-                          <span className="text-white font-semibold text-sm">Pride Sanctuary</span>
+                          <span className="text-white font-semibold text-sm">{COMPANY_NAME}</span>
                         </div>
                         <div className="bg-brand-surface-container-high/30 border border-white/5 p-4 rounded-2xl relative group flex justify-between items-center">
                           <div>
                             <span className="text-[10px] uppercase font-bold text-brand-on-surface-variant/50 block">Dedicated Email</span>
-                            <span className="text-brand-primary font-mono text-xs select-all">info@nexaflowtech.com</span>
+                            <a href={`mailto:${CONTACT_EMAIL}`} className="text-brand-primary font-mono text-xs select-all hover:underline">{CONTACT_EMAIL}</a>
                           </div>
                           <button
-                            onClick={() => handleCopyEmail('info@nexaflowtech.com')}
+                            onClick={() => handleCopyEmail(CONTACT_EMAIL)}
                             className="text-brand-on-surface-variant/50 hover:text-brand-primary p-2 transition-colors cursor-pointer"
                             title="Copy Email"
+                            type="button"
                           >
-                            {copiedEmail === 'info@nexaflowtech.com' ? <Check size={16} className="text-brand-tertiary" /> : <Clipboard size={16} />}
+                            {copiedEmail === CONTACT_EMAIL ? <Check size={16} className="text-brand-tertiary" /> : <Clipboard size={16} />}
                           </button>
                         </div>
                       </div>
@@ -291,12 +321,15 @@ export default function LegalPages() {
                           Legal Document
                         </span>
                         <span className="text-xs text-brand-on-surface-variant/60 font-mono">
-                          Last Updated: July 2026
+                          Last Updated: November 2026
                         </span>
                       </div>
                       <h2 className="font-geist text-3xl font-bold text-white tracking-tight">
                         Privacy Policy
                       </h2>
+                      <p className="text-brand-on-surface-variant text-sm mt-3">
+                        Pride is operated by <span className="text-white font-semibold">{COMPANY_NAME}</span>. This Privacy Policy explains how we collect, use, share, and protect your information across our iOS app, Android app, and website.
+                      </p>
                     </div>
 
                     <section className="space-y-3">
@@ -361,6 +394,69 @@ export default function LegalPages() {
                       </ul>
                     </section>
 
+                    <section className="space-y-4 bg-brand-surface-container-high/30 border border-brand-primary/20 p-5 md:p-6 rounded-2xl">
+                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                        Advertising and Meta
+                      </h3>
+                      <p className="text-brand-on-surface-variant text-sm leading-relaxed">
+                        Pride is operated by {COMPANY_NAME}. We advertise Pride on Meta's services, such as Facebook and Instagram, and use the Facebook SDK, provided by Meta Platforms, to measure how well those ads work and to improve who sees them.
+                      </p>
+
+                      <div className="space-y-2">
+                        <h4 className="font-geist text-base font-bold text-white">What Meta may receive</h4>
+                        <ul className="space-y-2 text-sm text-brand-on-surface-variant">
+                          <li className="flex gap-2">
+                            <span className="text-brand-primary">•</span>
+                            <span>Device identifiers, including your device's advertising identifier if you allow tracking</span>
+                          </li>
+                          <li className="flex gap-2">
+                            <span className="text-brand-primary">•</span>
+                            <span>App activity, such as installing the app, completing registration, and purchasing a subscription</span>
+                          </li>
+                          <li className="flex gap-2">
+                            <span className="text-brand-primary">•</span>
+                            <span>Device and network information, such as device model, operating system, language, and IP address</span>
+                          </li>
+                        </ul>
+                        <p className="text-brand-on-surface-variant text-sm leading-relaxed pt-1">
+                          We do not send Meta your sexual orientation, profile details, photos, messages, or precise location. However, Meta can learn that you use Pride, which is a dating app for gay, bisexual, and queer people. This may suggest your sexual orientation.
+                        </p>
+                      </div>
+
+                      <div className="space-y-2">
+                        <h4 className="font-geist text-base font-bold text-white">Your choice</h4>
+                        <p className="text-brand-on-surface-variant text-sm leading-relaxed">
+                          On iOS, we ask your permission before tracking you. If you decline, you can still use Pride, and we do not send Meta data for tracking.
+                        </p>
+                        <p className="text-brand-on-surface-variant text-sm leading-relaxed">
+                          You can change your choice at any time in <span className="text-white font-medium">Settings &gt; Privacy &amp; Security &gt; Tracking</span>. You can also manage ad preferences in your Meta account.
+                        </p>
+                      </div>
+
+                      <div className="space-y-2">
+                        <h4 className="font-geist text-base font-bold text-white">Legal basis and withdrawal</h4>
+                        <p className="text-brand-on-surface-variant text-sm leading-relaxed">
+                          Where the law requires it, we share this data only with your consent. You can withdraw consent at any time. Withdrawal does not affect processing that happened before it.
+                        </p>
+                      </div>
+
+                      <div className="space-y-2">
+                        <h4 className="font-geist text-base font-bold text-white">Meta's use of data</h4>
+                        <p className="text-brand-on-surface-variant text-sm leading-relaxed">
+                          Meta handles data under its own privacy policy:{' '}
+                          <a
+                            href="https://www.facebook.com/privacy/policy"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-brand-primary underline hover:text-white transition-colors break-all"
+                          >
+                            https://www.facebook.com/privacy/policy
+                          </a>
+                          . Data may be processed outside your country.
+                        </p>
+                      </div>
+                    </section>
+
                     <section className="space-y-3 bg-brand-surface-container-high/40 border border-white/5 p-5 rounded-2xl">
                       <h3 className="font-geist text-lg font-bold text-white flex items-center gap-2">
                         <ShieldAlert size={18} className="text-brand-primary" />
@@ -376,7 +472,7 @@ export default function LegalPages() {
                         Data Sharing
                       </h3>
                       <p className="text-brand-on-surface-variant text-sm">
-                        We do not sell your personal information. We may share information:
+                        We do not sell your personal information. Except as described in Advertising and Meta above (subject to your permission and consent where required), we may share information:
                       </p>
                       <ul className="space-y-2 text-sm text-brand-on-surface-variant">
                         <li className="flex gap-2"><span className="text-brand-primary">•</span><span>With service providers</span></li>
@@ -388,28 +484,19 @@ export default function LegalPages() {
 
                     <section className="space-y-3">
                       <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
-                        Data Security
+                        Data Security &amp; Deletion
                       </h3>
                       <p className="text-brand-on-surface-variant text-sm">
-                        We use reasonable technical and organizational measures to protect your data.
+                        We use reasonable technical and organizational measures to protect your data. You can request access to or deletion of your account and personal data at any time through the app or by contacting us.
                       </p>
                     </section>
 
                     <section className="space-y-3 pt-4 border-t border-white/5 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                       <div>
                         <h4 className="text-white font-bold text-sm">Contact</h4>
-                        <p className="text-brand-on-surface-variant/60 text-xs">For privacy operations questions.</p>
+                        <p className="text-brand-on-surface-variant/60 text-xs">For privacy requests, including deletion, email {CONTACT_EMAIL}.</p>
                       </div>
-                      <div className="bg-brand-surface-container-high/30 border border-white/5 px-4 py-2 rounded-xl flex items-center gap-3">
-                        <span className="text-xs font-mono text-brand-primary select-all">support@pridesanctuary.community</span>
-                        <button
-                          onClick={() => handleCopyEmail('support@pridesanctuary.community')}
-                          className="text-brand-on-surface-variant/50 hover:text-brand-primary p-1.5 transition-colors cursor-pointer"
-                          title="Copy Email"
-                        >
-                          {copiedEmail === 'support@pridesanctuary.community' ? <Check size={14} className="text-brand-tertiary" /> : <Clipboard size={14} />}
-                        </button>
-                      </div>
+                      {renderEmailBadge(CONTACT_EMAIL)}
                     </section>
                   </>
                 )}
@@ -422,7 +509,7 @@ export default function LegalPages() {
                           Agreement
                         </span>
                         <span className="text-xs text-brand-on-surface-variant/60 font-mono">
-                          Last Updated: July 2026
+                          Last Updated: November 2026
                         </span>
                       </div>
                       <h2 className="font-geist text-3xl font-bold text-white tracking-tight">
@@ -431,7 +518,7 @@ export default function LegalPages() {
                     </div>
 
                     <p className="text-brand-on-surface-variant text-sm">
-                      By using PRIDE, you agree to these Terms.
+                      By using PRIDE, operated by <span className="text-white font-semibold">{COMPANY_NAME}</span>, you agree to these Terms.
                     </p>
 
                     <section className="space-y-3">
@@ -445,6 +532,22 @@ export default function LegalPages() {
                         <li className="flex gap-2"><span className="text-brand-primary">•</span><span>Be at least 18 years old.</span></li>
                         <li className="flex gap-2"><span className="text-brand-primary">•</span><span>Provide accurate information.</span></li>
                         <li className="flex gap-2"><span className="text-brand-primary">•</span><span>Comply with applicable laws.</span></li>
+                      </ul>
+                    </section>
+
+                    <section className="space-y-3">
+                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                        Subscriptions &amp; In-App Purchases
+                      </h3>
+                      <p className="text-brand-on-surface-variant text-sm">
+                        PRIDE offers optional auto-renewable monthly subscriptions, including Pride Plus and Pride Gold:
+                      </p>
+                      <ul className="space-y-2 text-sm text-brand-on-surface-variant">
+                        <li className="flex gap-2"><span className="text-brand-primary">•</span><span>Payment is charged to your Apple App Store or Google Play account upon confirmation of purchase.</span></li>
+                        <li className="flex gap-2"><span className="text-brand-primary">•</span><span>Subscriptions automatically renew each billing period unless auto-renew is turned off at least 24 hours before the end of the current period.</span></li>
+                        <li className="flex gap-2"><span className="text-brand-primary">•</span><span>Your account is charged for renewal within 24 hours prior to the end of the current period.</span></li>
+                        <li className="flex gap-2"><span className="text-brand-primary">•</span><span>You can manage or cancel your subscription at any time in your Apple Account or Google Play subscription settings.</span></li>
+                        <li className="flex gap-2"><span className="text-brand-primary">•</span><span>Refunds are processed by the Apple App Store or Google Play Store under their respective policies.</span></li>
                       </ul>
                     </section>
 
@@ -507,18 +610,9 @@ export default function LegalPages() {
                     <section className="space-y-3 pt-4 border-t border-white/5 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                       <div>
                         <h4 className="text-white font-bold text-sm">Contact</h4>
-                        <p className="text-brand-on-surface-variant/60 text-xs">For legal claims or copyright disputes.</p>
+                        <p className="text-brand-on-surface-variant/60 text-xs">For legal claims, billing inquiries, or copyright disputes.</p>
                       </div>
-                      <div className="bg-brand-surface-container-high/30 border border-white/5 px-4 py-2 rounded-xl flex items-center gap-3">
-                        <span className="text-xs font-mono text-brand-primary select-all">legal@pridesanctuary.community</span>
-                        <button
-                          onClick={() => handleCopyEmail('legal@pridesanctuary.community')}
-                          className="text-brand-on-surface-variant/50 hover:text-brand-primary p-1.5 transition-colors cursor-pointer"
-                          title="Copy Email"
-                        >
-                          {copiedEmail === 'legal@pridesanctuary.community' ? <Check size={14} className="text-brand-tertiary" /> : <Clipboard size={14} />}
-                        </button>
-                      </div>
+                      {renderEmailBadge(CONTACT_EMAIL)}
                     </section>
                   </>
                 )}
@@ -596,16 +690,7 @@ export default function LegalPages() {
                         <h4 className="text-white font-bold text-sm">Reporting</h4>
                         <p className="text-brand-on-surface-variant/60 text-xs">Use the in-app Report feature or email support.</p>
                       </div>
-                      <div className="bg-brand-surface-container-high/30 border border-white/5 px-4 py-2 rounded-xl flex items-center gap-3">
-                        <span className="text-xs font-mono text-brand-primary select-all">support@pridesanctuary.community</span>
-                        <button
-                          onClick={() => handleCopyEmail('support@pridesanctuary.community')}
-                          className="text-brand-on-surface-variant/50 hover:text-brand-primary p-1.5 transition-colors cursor-pointer"
-                          title="Copy Email"
-                        >
-                          {copiedEmail === 'support@pridesanctuary.community' ? <Check size={14} className="text-brand-tertiary" /> : <Clipboard size={14} />}
-                        </button>
-                      </div>
+                      {renderEmailBadge(CONTACT_EMAIL)}
                     </section>
                   </>
                 )}
@@ -624,25 +709,29 @@ export default function LegalPages() {
                       <h2 className="font-geist text-3xl font-bold text-white tracking-tight">
                         Contact PRIDE
                       </h2>
+                      <p className="text-brand-on-surface-variant text-sm mt-2">
+                        Operated by {COMPANY_NAME}.
+                      </p>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {[
-                        { title: "General Support", email: "info@nexaflowtech.com" },
-                        { title: "Child Safety", email: "info@nexaflowtech.com" },
-                        { title: "Privacy", email: "info@nexaflowtech.com" },
-                        { title: "Legal", email: "info@nexaflowtech.com" }
+                        { title: "General Support", email: CONTACT_EMAIL },
+                        { title: "Child Safety", email: CONTACT_EMAIL },
+                        { title: "Privacy & Data Deletion", email: CONTACT_EMAIL },
+                        { title: "Legal & Subscriptions", email: CONTACT_EMAIL }
                       ].map((dept, idx) => (
                         <div key={idx} className="bg-brand-surface-container-high/20 border border-white/5 p-5 rounded-2xl flex flex-col justify-between gap-4">
                           <div>
                             <h4 className="text-white font-bold text-sm mb-1">{dept.title}</h4>
                           </div>
                           <div className="bg-brand-surface-container-lowest/50 border border-white/5 p-3 rounded-xl flex items-center justify-between">
-                            <span className="text-xs font-mono text-brand-primary select-all overflow-hidden text-ellipsis whitespace-nowrap">{dept.email}</span>
+                            <a href={`mailto:${dept.email}`} className="text-xs font-mono text-brand-primary select-all overflow-hidden text-ellipsis whitespace-nowrap hover:underline">{dept.email}</a>
                             <button
                               onClick={() => handleCopyEmail(dept.email)}
                               className="text-brand-on-surface-variant/50 hover:text-brand-primary p-1.5 transition-colors cursor-pointer shrink-0 ml-2"
                               title="Copy Email"
+                              type="button"
                             >
                               {copiedEmail === dept.email ? <Check size={14} className="text-brand-tertiary" /> : <Clipboard size={14} />}
                             </button>

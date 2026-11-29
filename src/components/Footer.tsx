@@ -26,7 +26,7 @@ export default function Footer() {
             </span>
           </div>
           <p className="text-brand-on-surface-variant text-xs text-center md:text-left opacity-80 max-w-xs font-sans">
-            © {currentYear} Pride. A secure sanctuary waitlist for every beautiful identity, advocate, and ally.
+            © {currentYear} Pride by Nexaflow Tech Private Limited. A safe, inclusive digital sanctuary for every beautiful identity, advocate, and ally.
           </p>
         </div>
 
@@ -34,10 +34,10 @@ export default function Footer() {
         <div className="flex flex-wrap justify-center gap-6 md:gap-10">
           <a
             className="text-brand-on-surface-variant text-xs hover:text-brand-primary transition-colors font-medium font-sans cursor-pointer"
-            href="/privacy-policy"
+            href="/privacy"
             onClick={(e) => {
               e.preventDefault();
-              navigateTo('/privacy-policy');
+              navigateTo('/privacy');
             }}
           >
             Privacy Policy
@@ -87,14 +87,14 @@ export default function Footer() {
         {/* Dynamic Buttons */}
         <div className="flex gap-4">
           <a
-            href="mailto:contact@pridesanctuary.community"
+            href="mailto:info@nexaflowtech.com"
             className="w-10 h-10 rounded-full glass-card flex items-center justify-center text-white/80 hover:text-brand-primary hover:border-brand-primary/40 transition-all cursor-pointer"
             aria-label="Email"
           >
             <Mail size={16} />
           </a>
           <a
-            href="https://pridesanctuary.community"
+            href="https://pride.nexaflowtech.com"
             target="_blank"
             rel="noopener noreferrer"
             className="w-10 h-10 rounded-full glass-card flex items-center justify-center text-white/80 hover:text-brand-primary hover:border-brand-primary/40 transition-all cursor-pointer"

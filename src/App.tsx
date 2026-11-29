@@ -30,7 +30,8 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  const isLegal = ['/privacy-policy', '/terms', '/community-guidelines', '/child-safety', '/contact'].includes(currentPath);
+  const normalizedPath = currentPath.length > 1 ? currentPath.replace(/\/+$/, '') : currentPath;
+  const isLegal = ['/privacy', '/privacy-policy', '/terms', '/community-guidelines', '/child-safety', '/contact'].includes(normalizedPath);
 
   // Scroll to hash-linked landing page sections when navigating from subpages
   useEffect(() => {

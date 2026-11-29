@@ -14,11 +14,11 @@ export default function FaqAndBeta() {
   const faqs = [
     {
       question: 'When is the official launch?',
-      answer: 'We are currently in a closed beta phase. Our public launch is slated for Q3 2024. Waitlist members will be invited in waves based on their position.',
+      answer: 'Pride is live on Google Play and rolling out on iOS. Join the waitlist or download the app directly using the Download Now button above.',
     },
     {
       question: 'Is Pride free to use?',
-      answer: "The core community experience will always be free. We will offer premium features (Pride+) for users who want to support the platform's growth and safety efforts.",
+      answer: "The core community experience will always be free. We offer optional Pride Plus and Pride Gold monthly subscriptions for users who want premium features and wish to support the platform's growth and safety efforts.",
     },
     {
       question: 'What makes Pride different from other apps?',

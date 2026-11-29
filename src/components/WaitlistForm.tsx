@@ -8,6 +8,7 @@ import { CheckCircle, Sparkles, User, Mail, Globe, ArrowRight, Share2, Zap, Load
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faGooglePlay } from '@fortawesome/free-brands-svg-icons';
 import DownloadModal from './DownloadModal';
+import { navigateTo } from '../utils';
 
 // ─── All Countries List ────────────────────────────────────────────────────
 const ALL_COUNTRIES = [
@@ -315,7 +316,29 @@ export default function WaitlistForm({ id = 'waitlist' }: WaitlistFormProps) {
                 </button>
 
                 <p className="text-center text-[11px] text-brand-on-surface-variant/70 leading-relaxed max-w-sm mx-auto">
-                  By joining, you agree to our respectful community terms, our Privacy Guidelines, and access codes.
+                  By joining, you agree to our{' '}
+                  <a
+                    href="/terms"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateTo('/terms');
+                    }}
+                    className="text-brand-primary hover:underline"
+                  >
+                    Terms of Service
+                  </a>{' '}
+                  and{' '}
+                  <a
+                    href="/privacy"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateTo('/privacy');
+                    }}
+                    className="text-brand-primary hover:underline"
+                  >
+                    Privacy Policy
+                  </a>
+                  .
                 </p>
               </form>
             </>
