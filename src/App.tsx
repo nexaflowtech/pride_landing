@@ -31,10 +31,21 @@ export default function App() {
   }, []);
 
   const normalizedPath = currentPath.length > 1 ? currentPath.replace(/\/+$/, '') : currentPath;
-  const isLegal = ['/privacy', '/privacy-policy', '/terms', '/community-guidelines', '/child-safety', '/contact'].includes(normalizedPath);
+  const isLegal = [
+    '/privacy',
+    '/privacy-policy',
+    '/terms',
+    '/community-guidelines',
+    '/child-safety',
+    '/delete-account',
+    '/contact',
+  ].includes(normalizedPath);
 
-  // Scroll to hash-linked landing page sections when navigating from subpages
+  // Restore home document title and scroll to hash-linked sections when returning from legal pages
   useEffect(() => {
+    if (!isLegal) {
+      document.title = 'Pride | A Sanctuary for Every Identity';
+    }
     const hash = window.location.hash;
     if (hash && !isLegal) {
       const timer = setTimeout(() => {
@@ -95,7 +106,7 @@ export default function App() {
               <div className="absolute inset-0 bg-brand-primary/10 animate-flow ribbon-gradient opacity-15 pointer-events-none"></div>
               
               <div className="max-w-7xl mx-auto px-6 md:px-16 relative z-10 text-center">
-                <h2 className="font-font-geist text-[40px] md:text-6xl font-extrabold mb-6 text-white tracking-tight">
+                <h2 className="font-geist text-[40px] md:text-6xl font-extrabold mb-6 text-white tracking-tight">
                   Your Community Is Waiting
                 </h2>
                 <p className="font-sans text-brand-on-surface-variant text-lg mb-12 max-w-xl mx-auto leading-relaxed">
@@ -104,7 +115,7 @@ export default function App() {
                 
                 <button
                   onClick={scrollToWaitlist}
-                  className="bg-brand-primary text-brand-on-surface font-geist text-base font-bold bg-gradient-to-r from-brand-primary to-[#ff4992] text-brand-on-primary-container px-12 py-5 rounded-2xl hover:scale-105 active:scale-95 transition-all shadow-2xl shadow-brand-primary/30 cursor-pointer"
+                  className="font-geist text-base font-bold bg-gradient-to-r from-brand-primary to-[#ff4992] text-brand-on-primary-container px-12 py-5 rounded-2xl hover:scale-105 active:scale-95 transition-all shadow-2xl shadow-brand-primary/30 cursor-pointer"
                 >
                   Join Now
                 </button>

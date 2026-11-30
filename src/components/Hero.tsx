@@ -4,6 +4,7 @@
  */
 
 import { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { Play, Sparkles, Shield, Users, Heart, Award, Volume2, VolumeX, X } from 'lucide-react';
 import { handleSpotlightMouseMove, handleMagneticMouseMove, handleMagneticMouseLeave } from '../utils';
@@ -50,10 +51,18 @@ export default function Hero() {
     };
   }, []);
 
-  // Lock body scroll when modal is open
+  // Lock body scroll and support Escape key when video modal is open
   useEffect(() => {
     if (isVideoOpen) {
       document.body.style.overflow = 'hidden';
+      const handleKeyDown = (e: KeyboardEvent) => {
+        if (e.key === 'Escape') setIsVideoOpen(false);
+      };
+      window.addEventListener('keydown', handleKeyDown);
+      return () => {
+        document.body.style.overflow = '';
+        window.removeEventListener('keydown', handleKeyDown);
+      };
     } else {
       document.body.style.overflow = '';
     }
@@ -97,12 +106,12 @@ export default function Hero() {
             <span className="flex h-2.5 w-2.5 rounded-full bg-brand-primary-container animate-ping absolute left-4"></span>
             <span className="flex h-2.5 w-2.5 rounded-full bg-brand-primary-container relative"></span>
             <span className="font-geist text-xs font-bold text-brand-primary tracking-widest pl-1">
-              JOIN 10,000+ ON THE WAITLIST
+              LIVE ON GOOGLE PLAY · iOS COMING SOON · 18+
             </span>
           </div>
 
           {/* Heading */}
-          <h1 className="font-font-geist text-[48px] md:text-7xl font-extrabold mb-6 leading-[1.1] tracking-tight text-white">
+          <h1 className="font-geist text-[48px] md:text-7xl font-extrabold mb-6 leading-[1.1] tracking-tight text-white">
             Where{' '}
             <span className="mask-text ribbon-gradient animate-flow inline-block">
               Pride
@@ -112,7 +121,7 @@ export default function Hero() {
 
           {/* Subtext */}
           <p className="font-sans text-lg text-brand-on-surface-variant mb-10 max-w-xl leading-relaxed">
-            Connect with people who understand you. Build friendships, discover communities, and create meaningful relationships in a safe, authentic LGBTQ+ digital sanctuary.
+            Connect with people who understand you. Build friendships, discover communities, and create meaningful relationships in a safe, 18+ authentic LGBTQ+ digital sanctuary.
           </p>
 
           {/* Action Buttons */}
@@ -213,96 +222,103 @@ export default function Hero() {
       </div>
 
       {/* Watch Film Modal */}
-      <AnimatePresence>
-        {isVideoOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setIsVideoOpen(false)}
-            className="fixed inset-0 bg-black/90 backdrop-blur-md z-[100] flex items-center justify-center p-4 cursor-pointer"
-          >
+      {createPortal(
+        <AnimatePresence>
+          {isVideoOpen && (
             <motion.div
-              initial={{ scale: 0.95 }}
-              animate={{ scale: 1 }}
-              exit={{ scale: 0.95 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-5xl glass-card rounded-3xl overflow-hidden bg-[#1e0f13]/95 border border-white/10 p-4 md:p-6 flex flex-col lg:flex-row gap-6 shadow-2xl cursor-default"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsVideoOpen(false)}
+              className="fixed inset-0 bg-black/90 backdrop-blur-md z-[200] flex items-center justify-center p-4 cursor-pointer"
             >
-              {/* Left Column: Video Player */}
-              <div className="flex-1 relative aspect-video rounded-2xl overflow-hidden bg-black/50 border border-white/5 flex items-center justify-center">
-                <video
-                  key={activeVideo}
-                  src={activeVideo}
-                  autoPlay
-                  controls
-                  muted={isMuted}
-                  className="w-full h-full"
-                />
-                
-                {/* Header overlay for close button */}
-                <div className="absolute top-4 left-4 right-4 flex justify-between items-center pointer-events-none z-10">
-                  <span className="font-geist text-xs tracking-widest font-bold text-brand-primary bg-black/50 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/5">
-                    PRIDE SPOTLIGHT
-                  </span>
-                  <button
-                    onClick={() => setIsVideoOpen(false)}
-                    className="p-2 rounded-full bg-black/50 backdrop-blur-md hover:bg-white/10 text-white transition-colors cursor-pointer border border-white/5 pointer-events-auto"
-                  >
-                    <X size={18} />
-                  </button>
-                </div>
-              </div>
-
-              {/* Right Column: Playlist */}
-              <div className="w-full lg:w-72 flex flex-col shrink-0 text-left">
-                <div className="flex justify-between items-center mb-4 pb-2 border-b border-white/5">
-                  <span className="font-geist text-xs font-bold text-brand-on-surface-variant tracking-wider uppercase">
-                    WATCH FILM PLAYLIST
-                  </span>
-                  <button
-                    onClick={() => setIsMuted(!isMuted)}
-                    className="text-xs text-brand-primary font-geist flex items-center gap-1.5 cursor-pointer bg-brand-primary/10 hover:bg-brand-primary/25 px-2.5 py-1 rounded-full transition-all border border-brand-primary/20"
-                  >
-                    {isMuted ? <VolumeX size={14} /> : <Volume2 size={14} />} {isMuted ? "Unmute" : "Mute"}
-                  </button>
+              <motion.div
+                initial={{ scale: 0.95 }}
+                animate={{ scale: 1 }}
+                exit={{ scale: 0.95 }}
+                onClick={(e) => e.stopPropagation()}
+                className="relative w-full max-w-5xl glass-card rounded-3xl overflow-hidden bg-[#1e0f13]/95 border border-white/10 p-4 md:p-6 flex flex-col lg:flex-row gap-6 shadow-2xl cursor-default"
+              >
+                {/* Left Column: Video Player */}
+                <div className="flex-1 relative aspect-video rounded-2xl overflow-hidden bg-black/50 border border-white/5 flex items-center justify-center">
+                  <video
+                    key={activeVideo}
+                    src={activeVideo}
+                    autoPlay
+                    controls
+                    muted={isMuted}
+                    className="w-full h-full"
+                  />
+                  
+                  {/* Header overlay for close button */}
+                  <div className="absolute top-4 left-4 right-4 flex justify-between items-center pointer-events-none z-10">
+                    <span className="font-geist text-xs tracking-widest font-bold text-brand-primary bg-black/50 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/5">
+                      PRIDE SPOTLIGHT
+                    </span>
+                    <button
+                      type="button"
+                      aria-label="Close film modal"
+                      onClick={() => setIsVideoOpen(false)}
+                      className="p-2 rounded-full bg-black/60 backdrop-blur-md hover:bg-white/20 text-white transition-colors cursor-pointer border border-white/10 pointer-events-auto"
+                    >
+                      <X size={18} />
+                    </button>
+                  </div>
                 </div>
 
-                <div className="flex flex-col gap-3">
-                  {videos.map((vid, idx) => {
-                    const isActive = activeVideo === vid.src;
-                    return (
-                      <button
-                        key={vid.id}
-                        onClick={() => setActiveVideo(vid.src)}
-                        className={`w-full p-3 rounded-xl text-left transition-all border flex gap-3.5 items-center group cursor-pointer ${
-                          isActive
-                            ? 'bg-brand-primary/15 border-brand-primary text-white shadow-lg shadow-brand-primary/5'
-                            : 'bg-white/5 border-white/5 text-brand-on-surface-variant hover:bg-white/10 hover:border-white/10'
-                        }`}
-                      >
-                        <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
-                          isActive ? 'bg-brand-primary text-brand-on-primary-container' : 'bg-white/5 text-white/50 group-hover:text-white'
-                        }`}>
-                          <Play size={14} className={isActive ? "fill-current" : ""} />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <p className="font-geist text-sm font-semibold truncate leading-tight">
-                            {vid.title}
-                          </p>
-                          <p className="text-[10px] text-white/40 mt-1 font-mono">
-                            Video {idx + 1}
-                          </p>
-                        </div>
-                      </button>
-                    );
-                  })}
+                {/* Right Column: Playlist */}
+                <div className="w-full lg:w-72 flex flex-col shrink-0 text-left">
+                  <div className="flex justify-between items-center mb-4 pb-2 border-b border-white/5">
+                    <span className="font-geist text-xs font-bold text-brand-on-surface-variant tracking-wider uppercase">
+                      WATCH FILM PLAYLIST
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setIsMuted(!isMuted)}
+                      className="text-xs text-brand-primary font-geist flex items-center gap-1.5 cursor-pointer bg-brand-primary/10 hover:bg-brand-primary/25 px-2.5 py-1 rounded-full transition-all border border-brand-primary/20"
+                    >
+                      {isMuted ? <VolumeX size={14} /> : <Volume2 size={14} />} {isMuted ? "Unmute" : "Mute"}
+                    </button>
+                  </div>
+
+                  <div className="flex flex-col gap-3">
+                    {videos.map((vid, idx) => {
+                      const isActive = activeVideo === vid.src;
+                      return (
+                        <button
+                          key={vid.id}
+                          type="button"
+                          onClick={() => setActiveVideo(vid.src)}
+                          className={`w-full p-3 rounded-xl text-left transition-all border flex gap-3.5 items-center group cursor-pointer ${
+                            isActive
+                              ? 'bg-brand-primary/15 border-brand-primary text-white shadow-lg shadow-brand-primary/5'
+                              : 'bg-white/5 border-white/5 text-brand-on-surface-variant hover:bg-white/10 hover:border-white/10'
+                          }`}
+                        >
+                          <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
+                            isActive ? 'bg-brand-primary text-brand-on-primary-container' : 'bg-white/5 text-white/50 group-hover:text-white'
+                          }`}>
+                            <Play size={14} className={isActive ? "fill-current" : ""} />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <p className="font-geist text-sm font-semibold truncate leading-tight">
+                              {vid.title}
+                            </p>
+                            <p className="text-[10px] text-white/40 mt-1 font-mono">
+                              Video {idx + 1}
+                            </p>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
+              </motion.div>
             </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
 
       {/* Download confirmation modal */}
       <DownloadModal

@@ -211,7 +211,7 @@ export default function WaitlistForm({ id = 'waitlist' }: WaitlistFormProps) {
           {!isJoined ? (
             /* ── WAITLIST FORM ─────────────────────────────────────────── */
             <>
-              <h2 className="font-font-geist text-4xl md:text-5xl font-extrabold mb-4 text-white tracking-tight">
+              <h2 className="font-geist text-4xl md:text-5xl font-extrabold mb-4 text-white tracking-tight">
                 Join the Movement
               </h2>
               <p className="font-sans text-brand-on-surface-variant mb-10 text-base max-w-xl mx-auto">
@@ -316,7 +316,7 @@ export default function WaitlistForm({ id = 'waitlist' }: WaitlistFormProps) {
                 </button>
 
                 <p className="text-center text-[11px] text-brand-on-surface-variant/70 leading-relaxed max-w-sm mx-auto">
-                  By joining, you agree to our{' '}
+                  By joining, you confirm you are 18+ and agree to our{' '}
                   <a
                     href="/terms"
                     onClick={(e) => {
@@ -347,7 +347,7 @@ export default function WaitlistForm({ id = 'waitlist' }: WaitlistFormProps) {
             <div className="space-y-8 text-left animate-fadeIn">
               <div className="flex items-center justify-between border-b border-white/10 pb-6">
                 <div>
-                  <h3 className="font-font-geist text-2xl font-bold text-white">
+                  <h3 className="font-geist text-2xl font-bold text-white">
                     Hurrah! You are on the waitlist 🎉
                   </h3>
                   <p className="text-sm font-sans text-brand-on-surface-variant mt-1">
@@ -368,7 +368,7 @@ export default function WaitlistForm({ id = 'waitlist' }: WaitlistFormProps) {
                   <p className="text-xs text-brand-on-surface-variant font-mono uppercase tracking-widest">
                     Your Queue Position
                   </p>
-                  <p className="text-3xl font-font-geist font-extrabold text-brand-primary mt-2">
+                  <p className="text-3xl font-geist font-extrabold text-brand-primary mt-2">
                     #{userPosition.toLocaleString()}
                   </p>
                   <p className="text-[10px] text-white/50 mt-1 font-mono">Ahead of 43,109 others</p>
@@ -378,7 +378,7 @@ export default function WaitlistForm({ id = 'waitlist' }: WaitlistFormProps) {
                   <p className="text-xs text-brand-on-surface-variant font-mono uppercase tracking-widest">
                     Invitation Ticket
                   </p>
-                  <p className="text-3xl font-font-geist font-extrabold text-white mt-2">
+                  <p className="text-3xl font-geist font-extrabold text-white mt-2">
                     {ticketNumber}
                   </p>
                   <p className="text-[10px] text-white/50 mt-1 font-mono">Save for login credentials</p>
@@ -388,7 +388,7 @@ export default function WaitlistForm({ id = 'waitlist' }: WaitlistFormProps) {
                   <p className="text-xs text-brand-on-surface-variant font-mono uppercase tracking-widest">
                     Priority Points
                   </p>
-                  <p className="text-3xl font-font-geist font-extrabold text-brand-tertiary mt-2">
+                  <p className="text-3xl font-geist font-extrabold text-brand-tertiary mt-2">
                     {points} PTS
                   </p>
                   <p className="text-[10px] text-white/50 mt-1 font-mono">Climb up with polls below</p>
@@ -399,7 +399,7 @@ export default function WaitlistForm({ id = 'waitlist' }: WaitlistFormProps) {
               {!hasAnsweredPoll ? (
                 <div className="bg-[#241318] p-6 rounded-2xl border border-brand-primary-container/20 relative overflow-hidden">
                   <div className="relative z-10">
-                    <h4 className="text-sm font-font-geist font-extrabold text-brand-primary mb-2 flex items-center gap-1.5">
+                    <h4 className="text-sm font-geist font-extrabold text-brand-primary mb-2 flex items-center gap-1.5">
                       <Zap size={14} /> Waitlist Climber Challenge
                     </h4>
                     <p className="text-xs text-white/80 leading-relaxed mb-4">
@@ -426,7 +426,7 @@ export default function WaitlistForm({ id = 'waitlist' }: WaitlistFormProps) {
                 <div className="bg-[#1b2b1d] p-5 rounded-2xl border border-brand-tertiary/20 flex items-center gap-4">
                   <CheckCircle className="text-brand-tertiary" size={24} />
                   <div>
-                    <h4 className="text-sm font-font-geist font-bold text-brand-tertiary">
+                    <h4 className="text-sm font-geist font-bold text-brand-tertiary">
                       Skipped 120 places ahead successfully!
                     </h4>
                     <p className="text-xs text-white/70">

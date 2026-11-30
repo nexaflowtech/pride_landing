@@ -4,7 +4,7 @@
  */
 
 import { Shield, Lock, Users2 } from 'lucide-react';
-import { handleSpotlightMouseMove } from '../utils';
+import { handleSpotlightMouseMove, navigateTo } from '../utils';
 
 export default function SafetySection() {
   return (
@@ -23,12 +23,12 @@ export default function SafetySection() {
               <span>RADICAL PROTECTION</span>
             </div>
             
-            <h2 className="font-font-geist text-4xl md:text-5xl font-extrabold mb-6 text-white leading-tight">
+            <h2 className="font-geist text-4xl md:text-5xl font-extrabold mb-6 text-white leading-tight">
               Safety is Our Baseline, Not a Feature.
             </h2>
             
             <p className="font-sans text-brand-on-surface-variant text-lg mb-10 leading-relaxed">
-              We employ a strict zero-tolerance policy for hate speech, harassment, tokenization, and discrimination. Our ecosystem relies on highly specialized filtration mechanisms integrated with compassionate, empathetic human reviewers who understand our language, safety requirements, and culture.
+              Pride is an 18+ adults-only community with zero tolerance for nudity, sexually explicit content, hate speech, harassment, or child exploitation. Block or report abusive accounts directly in-app anytime.
             </p>
 
             {/* Check list */}
@@ -42,9 +42,9 @@ export default function SafetySection() {
                   <Lock size={20} />
                 </div>
                 <div>
-                  <h5 className="font-font-geist text-base font-bold text-white mb-1">Encrypted by Design</h5>
+                  <h5 className="font-geist text-base font-bold text-white mb-1">Privacy &amp; Data Control</h5>
                   <p className="font-sans text-xs text-brand-on-surface-variant leading-relaxed">
-                    Your personal chat history, matches, and identity choices are strictly encrypted. They belong only to you.
+                    Control tracking permission on iOS, remove sensitive profile details anytime, or delete your account in Settings &gt; Delete account.
                   </p>
                 </div>
               </div>
@@ -58,12 +58,55 @@ export default function SafetySection() {
                   <Users2 size={20} />
                 </div>
                 <div>
-                  <h5 className="font-font-geist text-base font-bold text-white mb-1">Human Moderation</h5>
+                  <h5 className="font-geist text-base font-bold text-white mb-1">24h Moderation &amp; Blocking</h5>
                   <p className="font-sans text-xs text-brand-on-surface-variant leading-relaxed">
-                    Support collectives comprised of members from our communities who actually understand cultural subtleties.
+                    Block anyone from their profile or chat, and report profiles, messages, photos, or posts. Our team acts on abuse reports within 24 hours.
                   </p>
                 </div>
               </div>
+            </div>
+
+            <div className="mt-8 flex flex-wrap gap-3 text-xs font-semibold">
+              <a
+                href="/community-guidelines"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateTo('/community-guidelines');
+                }}
+                className="px-4 py-2 rounded-full bg-white/5 hover:bg-brand-primary/15 border border-white/10 text-brand-on-surface-variant hover:text-brand-primary transition-colors"
+              >
+                Community Guidelines
+              </a>
+              <a
+                href="/child-safety"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateTo('/child-safety');
+                }}
+                className="px-4 py-2 rounded-full bg-white/5 hover:bg-brand-primary/15 border border-white/10 text-brand-on-surface-variant hover:text-brand-primary transition-colors"
+              >
+                Child Safety Standards
+              </a>
+              <a
+                href="/privacy"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateTo('/privacy');
+                }}
+                className="px-4 py-2 rounded-full bg-white/5 hover:bg-brand-primary/15 border border-white/10 text-brand-on-surface-variant hover:text-brand-primary transition-colors"
+              >
+                Privacy Policy
+              </a>
+              <a
+                href="/delete-account"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateTo('/delete-account');
+                }}
+                className="px-4 py-2 rounded-full bg-white/5 hover:bg-brand-primary/15 border border-white/10 text-brand-on-surface-variant hover:text-brand-primary transition-colors"
+              >
+                Delete Account
+              </a>
             </div>
           </div>
         </div>

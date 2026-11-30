@@ -22,7 +22,7 @@ export default function IdentityShowcase() {
   return (
     <section className="py-24 overflow-hidden relative">
       <div className="max-w-7xl mx-auto px-6 md:px-16 mb-12">
-        <h2 className="font-font-geist text-4xl md:text-5xl font-extrabold text-center text-white tracking-tight">
+        <h2 className="font-geist text-4xl md:text-5xl font-extrabold text-center text-white tracking-tight">
           A Place Where Everyone Belongs
         </h2>
         <p className="font-sans text-brand-on-surface-variant text-center max-w-xl mx-auto mt-4 text-sm">

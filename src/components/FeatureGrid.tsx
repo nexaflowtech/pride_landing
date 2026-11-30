@@ -61,7 +61,7 @@ export default function FeatureGrid() {
           <label className="font-geist text-xs font-bold text-brand-primary tracking-widest uppercase mb-3 block">
             Ecosystem Core
           </label>
-          <h2 className="font-font-geist text-4xl md:text-5xl font-extrabold mb-4 text-white">
+          <h2 className="font-geist text-4xl md:text-5xl font-extrabold mb-4 text-white">
             More Than Just Swiping
           </h2>
           <p className="font-sans text-brand-on-surface-variant max-w-2xl mx-auto">
@@ -87,7 +87,7 @@ export default function FeatureGrid() {
                 <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform ${feat.colorClass}`}>
                   <IconComponent size={30} />
                 </div>
-                <h3 className="font-font-geist text-xl font-bold mb-2 text-white flex justify-between items-center">
+                <h3 className="font-geist text-xl font-bold mb-2 text-white flex justify-between items-center">
                   {feat.title}
                 </h3>
                 <p className="font-sans text-sm text-brand-on-surface-variant leading-relaxed">

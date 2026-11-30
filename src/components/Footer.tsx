@@ -26,12 +26,12 @@ export default function Footer() {
             </span>
           </div>
           <p className="text-brand-on-surface-variant text-xs text-center md:text-left opacity-80 max-w-xs font-sans">
-            © {currentYear} Pride by Nexaflow Tech Private Limited. A safe, inclusive digital sanctuary for every beautiful identity, advocate, and ally.
+            © {currentYear} Pride by Nexaflow Tech Private Limited. 18+ Adults Only. A safe, inclusive digital sanctuary for the LGBTQ+ community.
           </p>
         </div>
 
         {/* Links list */}
-        <div className="flex flex-wrap justify-center gap-6 md:gap-10">
+        <div className="flex flex-wrap justify-center gap-6 md:gap-8">
           <a
             className="text-brand-on-surface-variant text-xs hover:text-brand-primary transition-colors font-medium font-sans cursor-pointer"
             href="/privacy"
@@ -71,6 +71,16 @@ export default function Footer() {
             }}
           >
             Safety Center
+          </a>
+          <a
+            className="text-brand-on-surface-variant text-xs hover:text-brand-primary transition-colors font-medium font-sans cursor-pointer"
+            href="/delete-account"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateTo('/delete-account');
+            }}
+          >
+            Delete Account
           </a>
           <a
             className="text-brand-on-surface-variant text-xs hover:text-brand-primary transition-colors font-medium font-sans cursor-pointer"

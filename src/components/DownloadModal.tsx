@@ -3,10 +3,13 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faGooglePlay } from '@fortawesome/free-brands-svg-icons';
+import { faGooglePlay, faApple } from '@fortawesome/free-brands-svg-icons';
 import { X, ShieldCheck } from 'lucide-react';
+import { navigateTo } from '../utils';
 
 const DOWNLOAD_URL =
   'https://play.google.com/store/apps/details?id=com.nexaflowtech.pride';
@@ -17,13 +20,34 @@ interface DownloadModalProps {
 }
 
 export default function DownloadModal({ isOpen, onClose }: DownloadModalProps) {
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
   const handleDownload = () => {
     onClose();
     // Open the Google Play Store listing in a new tab
     window.open(DOWNLOAD_URL, '_blank', 'noopener,noreferrer');
   };
 
-  return (
+  const handleJoinIosWaitlist = () => {
+    onClose();
+    if (window.location.pathname !== '/') {
+      navigateTo('/#waitlist');
+      return;
+    }
+    const el = document.getElementById('waitlist');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  };
+
+  return createPortal(
     <AnimatePresence>
       {isOpen && (
         <motion.div
@@ -67,8 +91,9 @@ export default function DownloadModal({ isOpen, onClose }: DownloadModalProps) {
 
             {/* ── Close button ──────────────────────────────────── */}
             <button
+              type="button"
               onClick={onClose}
-              className="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-white/50 hover:text-white transition-all"
+              className="absolute top-5 right-5 z-20 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/70 hover:text-white transition-all cursor-pointer"
               aria-label="Close"
             >
               <X size={16} />
@@ -94,19 +119,21 @@ export default function DownloadModal({ isOpen, onClose }: DownloadModalProps) {
             <h3
               className="font-geist text-[22px] font-extrabold text-white text-center mb-4 tracking-tight leading-tight relative z-10"
             >
-              You're In — Exclusive Access!
+              Get the Pride App
             </h3>
 
             {/* ── Body message ──────────────────────────────────── */}
             <div
-              className="rounded-2xl border border-white/8 px-5 py-4 mb-7 relative z-10"
+              className="rounded-2xl border border-white/8 px-5 py-4 mb-6 relative z-10 space-y-2"
               style={{ background: 'rgba(255,255,255,0.04)' }}
             >
               <p className="font-sans text-[13px] text-brand-on-surface-variant text-center leading-relaxed">
-                <span className="font-bold text-white">Pride is now live on Google Play! 🎉</span>{' '}
-                Download the app directly from the Play Store and join our{' '}
-                <span className="text-brand-primary font-semibold">growing community</span>{' '}
-                of LGBTQ+ people connecting, sharing, and thriving together.
+                <span className="font-bold text-white">Pride is live on Google Play!</span>{' '}
+                Download the Android app now, or join the early-access list for the upcoming{' '}
+                <span className="text-brand-primary font-semibold">iOS App Store</span> release.
+              </p>
+              <p className="font-mono text-[11px] text-white/50 text-center">
+                18+ Adults Only · Operated by Nexaflow Tech Private Limited
               </p>
             </div>
 
@@ -126,8 +153,54 @@ export default function DownloadModal({ isOpen, onClose }: DownloadModalProps) {
               </button>
 
               <button
+                onClick={handleJoinIosWaitlist}
+                className="w-full py-3.5 rounded-2xl font-geist font-semibold text-sm flex items-center justify-center gap-2.5 bg-white/5 hover:bg-white/10 border border-white/10 text-white transition-all cursor-pointer"
+              >
+                <FontAwesomeIcon icon={faApple} className="w-4 h-4 text-brand-primary" />
+                <span>iOS App Store (Coming Soon) — Notify Me</span>
+              </button>
+
+              <div className="flex items-center justify-center gap-4 pt-2 text-[11px] text-white/50">
+                <a
+                  href="/privacy"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onClose();
+                    navigateTo('/privacy');
+                  }}
+                  className="hover:text-brand-primary transition-colors"
+                >
+                  Privacy Policy
+                </a>
+                <span>•</span>
+                <a
+                  href="/terms"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onClose();
+                    navigateTo('/terms');
+                  }}
+                  className="hover:text-brand-primary transition-colors"
+                >
+                  Terms
+                </a>
+                <span>•</span>
+                <a
+                  href="/delete-account"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onClose();
+                    navigateTo('/delete-account');
+                  }}
+                  className="hover:text-brand-primary transition-colors"
+                >
+                  Delete Account
+                </a>
+              </div>
+
+              <button
                 onClick={onClose}
-                className="w-full py-2.5 text-sm font-geist text-white/35 hover:text-white/70 transition-colors cursor-pointer"
+                className="w-full py-2 text-xs font-geist text-white/40 hover:text-white/75 transition-colors cursor-pointer"
               >
                 Maybe later
               </button>
@@ -135,6 +208,7 @@ export default function DownloadModal({ isOpen, onClose }: DownloadModalProps) {
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }

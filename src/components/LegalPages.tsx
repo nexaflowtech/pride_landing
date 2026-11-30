@@ -5,11 +5,12 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ShieldAlert, FileText, Scale, Users, Mail, Clipboard, Check, ChevronRight, ArrowLeft } from 'lucide-react';
+import { ShieldAlert, FileText, Scale, Users, Mail, Trash2, Clipboard, Check, ChevronRight, ArrowLeft } from 'lucide-react';
 import { navigateTo } from '../utils';
 
 const CONTACT_EMAIL = 'info@nexaflowtech.com';
 const COMPANY_NAME = 'Nexaflow Tech Private Limited';
+const LAST_UPDATED = 'November 30, 2026';
 
 interface PageItem {
   id: string;
@@ -24,6 +25,7 @@ const PAGES: PageItem[] = [
   { id: 'privacy-policy', label: 'Privacy Policy', path: '/privacy', aliases: ['/privacy-policy'], icon: FileText },
   { id: 'terms', label: 'Terms of Service', path: '/terms', icon: Scale },
   { id: 'community-guidelines', label: 'Community Guidelines', path: '/community-guidelines', icon: Users },
+  { id: 'delete-account', label: 'Delete Account', path: '/delete-account', icon: Trash2 },
   { id: 'contact', label: 'Contact Us', path: '/contact', icon: Mail },
 ];
 
@@ -110,7 +112,7 @@ export default function LegalPages() {
             PRIDE Document Center
           </h1>
           <p className="text-brand-on-surface-variant text-sm md:text-base mt-3 max-w-2xl leading-relaxed">
-            Welcome to the PRIDE Legal Hub operated by {COMPANY_NAME}. Below are our official guidelines, child protection standards, terms of service, and privacy policies designed to protect our community and meet Apple App Store and Google Play standards.
+            Welcome to the PRIDE Legal Hub, operated by {COMPANY_NAME}. These are our policies for keeping our community safe.
           </p>
         </header>
 
@@ -170,7 +172,7 @@ export default function LegalPages() {
                           Policy Compliance
                         </span>
                         <span className="text-xs text-brand-on-surface-variant/60 font-mono">
-                          Last Updated: November 2026
+                          Last Updated: {LAST_UPDATED}
                         </span>
                       </div>
                       <h2 className="font-geist text-3xl font-bold text-white tracking-tight">
@@ -247,7 +249,7 @@ export default function LegalPages() {
                         ))}
                       </div>
                       <p className="text-brand-on-surface-variant/80 text-xs italic mt-2">
-                        Reports are reviewed promptly by our moderation team.
+                        Reports are reviewed promptly, and we act on abuse and safety reports within 24 hours.
                       </p>
                     </section>
 
@@ -321,7 +323,7 @@ export default function LegalPages() {
                           Legal Document
                         </span>
                         <span className="text-xs text-brand-on-surface-variant/60 font-mono">
-                          Last Updated: November 2026
+                          Last Updated: {LAST_UPDATED}
                         </span>
                       </div>
                       <h2 className="font-geist text-3xl font-bold text-white tracking-tight">
@@ -332,24 +334,63 @@ export default function LegalPages() {
                       </p>
                     </div>
 
-                    <section className="space-y-3">
+                    <section className="space-y-4">
                       <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
-                        Information We Collect
+                        Information we collect
                       </h3>
-                      <p className="text-brand-on-surface-variant text-sm">
-                        To provide a safe and optimal match experience, PRIDE collects:
+                      <ul className="space-y-3 text-sm text-brand-on-surface-variant leading-relaxed">
+                        <li className="flex gap-2">
+                          <span className="text-brand-primary shrink-0">•</span>
+                          <span>
+                            <strong className="text-white">Account details:</strong> your name, email address and phone number. If you use Sign in with Apple, we receive the details you choose to share.
+                          </span>
+                        </li>
+                        <li className="flex gap-2">
+                          <span className="text-brand-primary shrink-0">•</span>
+                          <span>
+                            <strong className="text-white">Sensitive information:</strong> your sexual orientation and identity, as you describe them in your profile.
+                          </span>
+                        </li>
+                        <li className="flex gap-2">
+                          <span className="text-brand-primary shrink-0">•</span>
+                          <span>
+                            <strong className="text-white">Location:</strong> your precise location, to show people nearby and the distance between you.
+                          </span>
+                        </li>
+                        <li className="flex gap-2">
+                          <span className="text-brand-primary shrink-0">•</span>
+                          <span>
+                            <strong className="text-white">Content:</strong> your profile, bio, interests, photos and videos, messages, voice messages and community posts.
+                          </span>
+                        </li>
+                        <li className="flex gap-2">
+                          <span className="text-brand-primary shrink-0">•</span>
+                          <span>
+                            <strong className="text-white">Identifiers:</strong> your user ID and device identifiers, including your advertising identifier if you allow tracking.
+                          </span>
+                        </li>
+                        <li className="flex gap-2">
+                          <span className="text-brand-primary shrink-0">•</span>
+                          <span>
+                            <strong className="text-white">Purchases:</strong> your subscription history. Apple processes payments on iPhone (and Google Play processes payments on Android), and we do not receive your card details.
+                          </span>
+                        </li>
+                        <li className="flex gap-2">
+                          <span className="text-brand-primary shrink-0">•</span>
+                          <span>
+                            <strong className="text-white">Usage and diagnostics:</strong> how you use the app, IP address, device information and crash reports.
+                          </span>
+                        </li>
+                      </ul>
+                    </section>
+
+                    <section className="space-y-3 bg-brand-surface-container-high/30 border border-white/5 p-5 rounded-2xl">
+                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                        Sensitive information and location
+                      </h3>
+                      <p className="text-brand-on-surface-variant text-sm leading-relaxed">
+                        We use your sexual orientation and location only to run Pride, including showing and recommending profiles. Where the law requires it, we ask for your consent first. You can withdraw it by removing the information from your profile, turning off location in iPhone or device Settings, or deleting your account. Some features will not work without this information. We do not use your sexual orientation for advertising.
                       </p>
-                      <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
-                        {[
-                          "Name", "Email Address", "Profile Information",
-                          "Photos uploaded by users", "Device Information", "IP Address",
-                          "Usage Analytics", "Subscription Information"
-                        ].map((info, idx) => (
-                          <div key={idx} className="bg-brand-surface-container-high/40 border border-white/5 px-3 py-2.5 rounded-xl text-xs font-medium text-brand-on-surface-variant">
-                            • {info}
-                          </div>
-                        ))}
-                      </div>
                     </section>
 
                     <section className="space-y-3">
@@ -467,27 +508,63 @@ export default function LegalPages() {
                       </p>
                     </section>
 
-                    <section className="space-y-3">
+                    <section className="space-y-4">
                       <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
-                        Data Sharing
+                        Who receives your information
                       </h3>
-                      <p className="text-brand-on-surface-variant text-sm">
-                        We do not sell your personal information. Except as described in Advertising and Meta above (subject to your permission and consent where required), we may share information:
-                      </p>
-                      <ul className="space-y-2 text-sm text-brand-on-surface-variant">
-                        <li className="flex gap-2"><span className="text-brand-primary">•</span><span>With service providers</span></li>
-                        <li className="flex gap-2"><span className="text-brand-primary">•</span><span>When legally required</span></li>
-                        <li className="flex gap-2"><span className="text-brand-primary">•</span><span>During fraud investigations</span></li>
-                        <li className="flex gap-2"><span className="text-brand-primary">•</span><span>To protect user safety</span></li>
+                      <ul className="space-y-3 text-sm text-brand-on-surface-variant leading-relaxed">
+                        <li className="flex gap-2">
+                          <span className="text-brand-primary shrink-0">•</span>
+                          <span><strong className="text-white">Other users:</strong> they can see your profile, what you send them and what you post.</span>
+                        </li>
+                        <li className="flex gap-2">
+                          <span className="text-brand-primary shrink-0">•</span>
+                          <span><strong className="text-white">Google Firebase:</strong> hosting, database, sign-in and notifications.</span>
+                        </li>
+                        <li className="flex gap-2">
+                          <span className="text-brand-primary shrink-0">•</span>
+                          <span><strong className="text-white">Apple:</strong> payments and Sign in with Apple.</span>
+                        </li>
+                        <li className="flex gap-2">
+                          <span className="text-brand-primary shrink-0">•</span>
+                          <span><strong className="text-white">Meta:</strong> only as described under "Advertising and Meta".</span>
+                        </li>
+                        <li className="flex gap-2">
+                          <span className="text-brand-primary shrink-0">•</span>
+                          <span><strong className="text-white">Authorities:</strong> when the law requires it, or to protect someone's safety.</span>
+                        </li>
                       </ul>
+                      <p className="text-brand-on-surface-variant text-sm leading-relaxed">
+                        We do not sell your personal information. We use reasonable technical and organisational measures to protect it.
+                      </p>
                     </section>
 
                     <section className="space-y-3">
                       <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
-                        Data Security &amp; Deletion
+                        How long we keep it
                       </h3>
-                      <p className="text-brand-on-surface-variant text-sm">
-                        We use reasonable technical and organizational measures to protect your data. You can request access to or deletion of your account and personal data at any time through the app or by contacting us.
+                      <p className="text-brand-on-surface-variant text-sm leading-relaxed">
+                        We keep your information while your account is open. After you delete your account, we delete or anonymise it within 30 days. We may keep records needed for legal, safety or fraud-prevention reasons for up to 1 year (or longer if required by law).
+                      </p>
+                    </section>
+
+                    <section id="delete-account" className="space-y-3 bg-brand-surface-container-high/30 border border-brand-primary/20 p-5 rounded-2xl">
+                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                        Deleting your account and your rights
+                      </h3>
+                      <p className="text-brand-on-surface-variant text-sm leading-relaxed">
+                        To delete your account in the app, go to <span className="text-white font-semibold">Settings &gt; Delete account</span>. You can also email{' '}
+                        <a href={`mailto:${CONTACT_EMAIL}`} className="text-brand-primary hover:underline font-mono text-xs">
+                          {CONTACT_EMAIL}
+                        </a>
+                        . Deleting your account does not cancel a subscription, so cancel it in your Apple Account settings (or Google Play subscription settings).
+                      </p>
+                      <p className="text-brand-on-surface-variant text-sm leading-relaxed">
+                        You can ask to see, correct or delete your information, or withdraw consent, by emailing{' '}
+                        <a href={`mailto:${CONTACT_EMAIL}`} className="text-brand-primary hover:underline font-mono text-xs">
+                          {CONTACT_EMAIL}
+                        </a>
+                        . We reply within 30 days.
                       </p>
                     </section>
 
@@ -509,7 +586,7 @@ export default function LegalPages() {
                           Agreement
                         </span>
                         <span className="text-xs text-brand-on-surface-variant/60 font-mono">
-                          Last Updated: November 2026
+                          Last Updated: {LAST_UPDATED}
                         </span>
                       </div>
                       <h2 className="font-geist text-3xl font-bold text-white tracking-tight">
@@ -543,12 +620,47 @@ export default function LegalPages() {
                         PRIDE offers optional auto-renewable monthly subscriptions, including Pride Plus and Pride Gold:
                       </p>
                       <ul className="space-y-2 text-sm text-brand-on-surface-variant">
-                        <li className="flex gap-2"><span className="text-brand-primary">•</span><span>Payment is charged to your Apple App Store or Google Play account upon confirmation of purchase.</span></li>
+                        <li className="flex gap-2"><span className="text-brand-primary">•</span><span>Payment is charged to your Apple App Store or Google Play account upon confirmation of purchase, or when a free trial ends.</span></li>
                         <li className="flex gap-2"><span className="text-brand-primary">•</span><span>Subscriptions automatically renew each billing period unless auto-renew is turned off at least 24 hours before the end of the current period.</span></li>
                         <li className="flex gap-2"><span className="text-brand-primary">•</span><span>Your account is charged for renewal within 24 hours prior to the end of the current period.</span></li>
                         <li className="flex gap-2"><span className="text-brand-primary">•</span><span>You can manage or cancel your subscription at any time in your Apple Account or Google Play subscription settings.</span></li>
                         <li className="flex gap-2"><span className="text-brand-primary">•</span><span>Refunds are processed by the Apple App Store or Google Play Store under their respective policies.</span></li>
                       </ul>
+                    </section>
+
+                    <section className="space-y-3 bg-brand-surface-container-high/30 border border-white/5 p-5 rounded-2xl">
+                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                        Free trial and renewal
+                      </h3>
+                      <p className="text-brand-on-surface-variant text-sm leading-relaxed">
+                        In the iPhone app, new subscribers get one 3-day free trial across Pride Plus and Pride Gold. When the trial ends, your subscription renews automatically each month at the price shown in the app. To avoid being charged, cancel at least 24 hours before the trial ends. On your iPhone, go to <span className="text-white font-semibold">Settings</span>, tap your name, then <span className="text-white font-semibold">Subscriptions</span>.
+                      </p>
+                    </section>
+
+                    <section className="space-y-3 bg-red-950/20 border border-red-900/30 p-5 rounded-2xl">
+                      <h3 className="font-geist text-xl font-bold text-red-200 border-b border-red-900/30 pb-2">
+                        Zero tolerance for objectionable content and abuse
+                      </h3>
+                      <p className="text-red-100/90 text-sm">
+                        Pride has zero tolerance for objectionable content and abusive users. You may not post or send:
+                      </p>
+                      <ul className="space-y-2 text-sm text-red-100/85">
+                        {[
+                          "nudity, pornography or sexually explicit content",
+                          "hate speech, harassment, threats or violence",
+                          "content that exploits or endangers children",
+                          "scams, spam or offers of paid sexual services",
+                          "anything illegal"
+                        ].map((rule, idx) => (
+                          <li key={idx} className="flex gap-2">
+                            <span className="text-red-300 shrink-0">•</span>
+                            <span>{rule}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="text-red-100/90 text-sm leading-relaxed pt-1">
+                        We act on reports within 24 hours. We remove content that breaks these rules and suspend or permanently ban the person responsible. We may report illegal or dangerous behaviour to the authorities.
+                      </p>
                     </section>
 
                     <section className="space-y-3">
@@ -565,7 +677,6 @@ export default function LegalPages() {
                           "Upload copyrighted material without permission",
                           "Spam",
                           "Impersonate others",
-                          "Share explicit illegal material",
                           "Engage in fraud",
                           "Promote violence",
                           "Use automated bots",
@@ -625,7 +736,7 @@ export default function LegalPages() {
                           Community Standards
                         </span>
                         <span className="text-xs text-brand-on-surface-variant/60 font-mono">
-                          Safety First
+                          Last Updated: {LAST_UPDATED}
                         </span>
                       </div>
                       <h2 className="font-geist text-3xl font-bold text-white tracking-tight">
@@ -633,9 +744,30 @@ export default function LegalPages() {
                       </h2>
                     </div>
 
-                    <p className="text-brand-on-surface-variant text-sm font-semibold text-brand-primary">
+                    <p className="text-sm font-semibold text-brand-primary">
                       Help us keep PRIDE safe.
                     </p>
+
+                    <section className="space-y-3 bg-brand-surface-container-high/30 border border-white/5 p-5 rounded-2xl">
+                      <h3 className="font-geist text-lg font-bold text-white">No nudity or sexual content</h3>
+                      <p className="text-brand-on-surface-variant text-sm leading-relaxed">
+                        Do not post or send nude, pornographic or sexually explicit photos, videos or messages. Do not offer or ask for paid sexual services.
+                      </p>
+                    </section>
+
+                    <section className="space-y-3 bg-brand-surface-container-high/30 border border-white/5 p-5 rounded-2xl">
+                      <h3 className="font-geist text-lg font-bold text-white">Blocking</h3>
+                      <p className="text-brand-on-surface-variant text-sm leading-relaxed">
+                        You can block anyone from their profile or your chat. A blocked person can no longer see your profile or message you.
+                      </p>
+                    </section>
+
+                    <section className="space-y-3 bg-brand-surface-container-high/30 border border-white/5 p-5 rounded-2xl">
+                      <h3 className="font-geist text-lg font-bold text-white">What happens when rules are broken</h3>
+                      <p className="text-brand-on-surface-variant text-sm leading-relaxed">
+                        We remove content that breaks these rules. Accounts may be suspended or banned permanently. We may report illegal or dangerous behaviour to the authorities.
+                      </p>
+                    </section>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       
@@ -687,8 +819,87 @@ export default function LegalPages() {
 
                     <section className="space-y-3 pt-4 border-t border-white/5 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                       <div>
-                        <h4 className="text-white font-bold text-sm">Reporting</h4>
-                        <p className="text-brand-on-surface-variant/60 text-xs">Use the in-app Report feature or email support.</p>
+                        <h4 className="text-white font-bold text-sm mb-1">Reporting</h4>
+                        <p className="text-brand-on-surface-variant/80 text-xs leading-relaxed max-w-xl">
+                          Report a person, photo, message or post using the Report button on their profile, in chat, or on a post, or email{' '}
+                          <a href={`mailto:${CONTACT_EMAIL}`} className="text-brand-primary hover:underline font-mono">
+                            {CONTACT_EMAIL}
+                          </a>
+                          . We act on reports within 24 hours. If you are in immediate danger, contact local emergency services.
+                        </p>
+                      </div>
+                      {renderEmailBadge(CONTACT_EMAIL)}
+                    </section>
+                  </>
+                )}
+
+                {activeTab === 'delete-account' && (
+                  <>
+                    <div>
+                      <div className="flex items-center gap-3 mb-2">
+                        <span className="bg-brand-primary/10 text-brand-primary border border-brand-primary/20 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">
+                          Account &amp; Data Control
+                        </span>
+                        <span className="text-xs text-brand-on-surface-variant/60 font-mono">
+                          Last Updated: {LAST_UPDATED}
+                        </span>
+                      </div>
+                      <h2 className="font-geist text-3xl font-bold text-white tracking-tight">
+                        Delete Your Account &amp; Data
+                      </h2>
+                      <p className="text-brand-on-surface-variant text-sm mt-3">
+                        Pride is operated by <span className="text-white font-semibold">{COMPANY_NAME}</span>. You can delete your Pride account and associated personal data either directly inside the mobile app or by submitting an email request.
+                      </p>
+                    </div>
+
+                    <section className="space-y-3 bg-brand-surface-container-high/30 border border-brand-primary/20 p-5 rounded-2xl">
+                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                        Option 1: Delete inside the Pride app
+                      </h3>
+                      <ol className="space-y-2 text-sm text-brand-on-surface-variant list-decimal list-inside">
+                        <li>Open the Pride app and sign in to your account.</li>
+                        <li>Go to <span className="text-white font-semibold">Settings &gt; Delete account</span>.</li>
+                        <li>Follow the on-screen confirmation prompt to permanently delete your account.</li>
+                      </ol>
+                    </section>
+
+                    <section className="space-y-3 bg-brand-surface-container-high/30 border border-white/5 p-5 rounded-2xl">
+                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                        Option 2: Request deletion by email
+                      </h3>
+                      <p className="text-brand-on-surface-variant text-sm leading-relaxed">
+                        If you no longer have access to the app or want to request deletion of specific data, email{' '}
+                        <a href={`mailto:${CONTACT_EMAIL}`} className="text-brand-primary hover:underline font-mono text-xs">
+                          {CONTACT_EMAIL}
+                        </a>{' '}
+                        from your registered email address with the subject <span className="text-white font-medium">Account Deletion Request</span>. We reply within 30 days.
+                      </p>
+                    </section>
+
+                    <section className="space-y-3">
+                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                        What happens to your data &amp; subscriptions
+                      </h3>
+                      <ul className="space-y-2 text-sm text-brand-on-surface-variant">
+                        <li className="flex gap-2">
+                          <span className="text-brand-primary shrink-0">•</span>
+                          <span>After you delete your account, we delete or anonymise your personal information (profile, photos and videos, messages, voice messages, community posts, sexual orientation, and location data) within 30 days.</span>
+                        </li>
+                        <li className="flex gap-2">
+                          <span className="text-brand-primary shrink-0">•</span>
+                          <span>We may keep records needed for legal, safety or fraud-prevention reasons for up to 1 year (or longer if required by law).</span>
+                        </li>
+                        <li className="flex gap-2">
+                          <span className="text-brand-primary shrink-0">•</span>
+                          <span><strong className="text-white">Subscriptions:</strong> Deleting your account does not cancel an active Pride Plus or Pride Gold subscription. Cancel it in your Apple Account settings (iPhone <span className="text-white font-medium">Settings &gt; your name &gt; Subscriptions</span>) or Google Play subscription settings.</span>
+                        </li>
+                      </ul>
+                    </section>
+
+                    <section className="space-y-3 pt-4 border-t border-white/5 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                      <div>
+                        <h4 className="text-white font-bold text-sm">Privacy &amp; Deletion Support</h4>
+                        <p className="text-brand-on-surface-variant/60 text-xs">Replies within 30 days.</p>
                       </div>
                       {renderEmailBadge(CONTACT_EMAIL)}
                     </section>
@@ -743,7 +954,7 @@ export default function LegalPages() {
                     <section className="bg-brand-surface-container-high/30 border border-white/5 p-5 rounded-2xl space-y-1">
                       <h4 className="text-white font-bold text-sm">Response Time</h4>
                       <p className="text-brand-on-surface-variant/80 text-xs">
-                        We aim to respond within 48 hours.
+                        We aim to respond within 48 hours. We act on abuse reports within 24 hours.
                       </p>
                     </section>
                   </>

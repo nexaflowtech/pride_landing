@@ -18,7 +18,7 @@ export default function BentoGrid() {
           <label className="font-geist text-xs font-bold text-brand-primary tracking-widest uppercase mb-3 block">
             Craftsmanship
           </label>
-          <h2 className="font-font-geist text-4xl md:text-5xl font-extrabold mb-4 text-white">
+          <h2 className="font-geist text-4xl md:text-5xl font-extrabold mb-4 text-white">
             Crafted for Your Digital Soul
           </h2>
           <p className="font-sans text-brand-on-surface-variant max-w-2xl mx-auto">
@@ -44,14 +44,14 @@ export default function BentoGrid() {
                 </span>
               </h4>
               <p className="font-sans text-brand-on-surface-variant text-sm leading-relaxed">
-                Every member is fully vetted using visual verification and custom community vouchers. Meet genuine allies and friends, free from automated scam accounts, deceptive personas, and harmful actors.
+                Authentic 18+ community profiles backed by moderation reviews and anti-bot safeguards. Connect with genuine people free from automated scam accounts and deceptive personas.
               </p>
             </div>
             
             {/* Interactive check item preview */}
             <div className="mt-4 flex items-center gap-2 text-xs text-brand-primary/80 font-mono select-none">
               <span className="flex h-1.5 w-1.5 rounded-full bg-brand-tertiary"></span>
-              <span>Liveness verified via advanced selfie checks</span>
+              <span>18+ Adults Only · Active community moderation</span>
             </div>
 
             <div className="absolute right-0 bottom-0 top-0 w-1/3 bg-gradient-to-l from-brand-primary/10 to-transparent group-hover:w-1/2 transition-all duration-700 pointer-events-none"></div>
@@ -86,12 +86,12 @@ export default function BentoGrid() {
             <div>
               <h4 className="font-geist text-xl font-bold mb-2 text-white">Real-Time Chat</h4>
               <p className="font-sans text-brand-on-surface-variant text-sm leading-relaxed">
-                Encrypted messages with advanced block protection, screenshot alerts, disappearing gallery files, and expressive custom emoji support.
+                Protected messaging and voice notes with instant block protection, in-chat abuse reporting, and expressive emoji support.
               </p>
             </div>
-            <div className="flex gap-1.5 mt-4">
+            <div className="flex gap-1.5 mt-4 items-center">
               <span className="w-2.5 h-2.5 rounded-full bg-brand-tertiary animate-pulse"></span>
-              <span className="text-[10px] text-brand-tertiary font-mono">End-to-End Encrypted</span>
+              <span className="text-[10px] text-brand-tertiary font-mono">Block &amp; Report · 24h Review</span>
             </div>
           </div>
 
