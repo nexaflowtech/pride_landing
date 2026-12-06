@@ -1,6 +1,6 @@
 # Pride
 
-> Pride is a gay dating, chat and LGBTQ+ community app for gay, bisexual, lesbian, trans, queer and non-binary adults (18+). It is made by Nexaflow Tech Private Limited (India) and is available on Google Play for Android and on the Apple App Store for iPhone.
+> Pride is a gay dating, chat and LGBTQ+ community app for gay, bisexual, lesbian, trans, queer and non-binary adults (18+). It is made by Nexaflow Tech Private Limited (India). It is used internationally and is available on Google Play for Android and on the Apple App Store for iPhone.
 
 Store name on the App Store: "Pride - Gay Dating & Chat". Android package: com.nexaflowtech.pride.
 
@@ -18,6 +18,7 @@ Store name on the App Store: "Pride - Gay Dating & Chat". Android package: com.n
 - Town Square: a public group chat for the whole Pride community, with photo sharing.
 - See who liked you and who visited your profile (paid plans).
 - Profile photo approval and selfie verification for a verified badge.
+- Explore filters: identity, age, distance and verified profiles only.
 - Profile identities written by the community: gay, lesbian, bisexual, trans, queer, non-binary, pansexual, top, bottom, versatile and more.
 
 ## Safety
@@ -36,6 +37,10 @@ Prices depend on country and store and are shown in the app before purchase.
 
 ## Guides
 
+- [LGBTQ+ dating app](https://mypride.app/lgbtq-dating-app): how Pride works for gay, lesbian, bi, trans, queer and non-binary adults
+- [Lesbian dating](https://mypride.app/lesbian-dating-app): meeting lesbian, bi and queer women with identity filters
+- [Trans and non-binary dating](https://mypride.app/trans-dating-app): identity, filters and safety tools
+- [LGBTQ+ community](https://mypride.app/lgbtq-community-app): Town Square public chat and making friends
 - [Gay dating app in India](https://mypride.app/gay-dating-app-india): meeting people, privacy, legal status and Indian pricing
 - [Gay chat app](https://mypride.app/gay-chat-app): one-to-one chat, voice and photo messages, Town Square
 - [Safety tips for gay dating](https://mypride.app/gay-dating-safety-tips): fake profiles, blackmail and extortion scams, meeting safely

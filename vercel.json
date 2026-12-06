@@ -3,24 +3,23 @@
   "outputDirectory": "dist",
   "installCommand": "npm install",
   "framework": "vite",
+  "cleanUrls": true,
+  "trailingSlash": false,
   "redirects": [
     {
       "source": "/(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "pride.nexaflowtech.com"
-        }
-      ],
+      "has": [{ "type": "host", "value": "pride.nexaflowtech.com" }],
       "destination": "https://mypride.app/$1",
       "permanent": true
-    }
-  ],
-  "rewrites": [
+    },
     {
       "source": "/(.*)",
-      "destination": "/"
-    }
-  ],
-  "cleanUrls": true
+      "has": [{ "type": "host", "value": "pride-landing.vercel.app" }],
+      "destination": "https://mypride.app/$1",
+      "permanent": true
+    },
+    { "source": "/privacy-policy", "destination": "/privacy", "permanent": true },
+    { "source": "/safety", "destination": "/gay-dating-safety-tips", "permanent": true },
+    { "source": "/index", "destination": "/", "permanent": true }
+  ]
 }

@@ -7,6 +7,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ShieldAlert, FileText, Scale, Users, Mail, Trash2, Clipboard, Check, ChevronRight, ArrowLeft } from 'lucide-react';
 import { navigateTo, setPageMeta } from '../utils';
+import { legalRouteFor } from '../routes';
 
 const CONTACT_EMAIL = 'pride.helphub@gmail.com';
 const COMPANY_NAME = 'Nexaflow Tech Private Limited';
@@ -33,20 +34,23 @@ function normalizePath(path: string): string {
   return path.length > 1 ? path.replace(/\/+$/, '') : path;
 }
 
-export default function LegalPages() {
-  const [activeTab, setActiveTab] = useState('child-safety');
+function pageForPath(path: string): PageItem | undefined {
+  const p = normalizePath(path);
+  return PAGES.find((pg) => pg.path === p || (pg.aliases && pg.aliases.includes(p)));
+}
+
+export default function LegalPages({ initialPath }: { initialPath: string }) {
+  const [activeTab, setActiveTab] = useState(() => pageForPath(initialPath)?.id ?? 'child-safety');
   const [copiedEmail, setCopiedEmail] = useState<string | null>(null);
 
   // Sync active page with the URL pathname
   useEffect(() => {
     const handleLocationChange = () => {
-      const path = normalizePath(window.location.pathname);
-      const matchedPage = PAGES.find(
-        (p) => p.path === path || (p.aliases && p.aliases.includes(path))
-      );
+      const matchedPage = pageForPath(window.location.pathname);
       if (matchedPage) {
         setActiveTab(matchedPage.id);
-        setPageMeta(`${matchedPage.label} | Pride - Gay Dating & Chat App`, matchedPage.path);
+        const meta = legalRouteFor(matchedPage.path);
+        if (meta) setPageMeta(meta);
       }
     };
 
@@ -64,7 +68,7 @@ export default function LegalPages() {
   };
 
   const renderEmailBadge = (email = CONTACT_EMAIL) => (
-    <div className="bg-brand-surface-container-high/30 border border-white/5 px-4 py-2 rounded-xl flex items-center gap-3">
+    <div className="bg-sunk border border-line px-4 py-2 rounded-xl flex items-center gap-3">
       <a
         href={`mailto:${email}`}
         className="text-xs font-mono text-brand-primary select-all hover:underline"
@@ -88,12 +92,9 @@ export default function LegalPages() {
   };
 
   return (
-    <div className="min-h-screen bg-brand-background text-brand-on-background py-24 px-6 md:px-16 relative overflow-hidden">
-      {/* Decorative Background Glows */}
-      <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-brand-primary/10 rounded-full blur-[120px] pointer-events-none -z-10 animate-pulse"></div>
-      <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-brand-secondary/10 rounded-full blur-[100px] pointer-events-none -z-10 animate-pulse" style={{ animationDelay: '2s' }}></div>
+    <div className="min-h-screen bg-paper text-ink pt-28 pb-24 px-6 md:px-8">
 
-      <div className="max-w-7xl mx-auto relative z-10">
+      <div className="max-w-6xl mx-auto">
         
         {/* Back Link to Landing Page */}
         <div className="mb-8">
@@ -108,9 +109,9 @@ export default function LegalPages() {
 
         {/* Page Title Header */}
         <header className="mb-12">
-          <h1 className="font-geist text-4xl md:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-white via-brand-primary to-brand-secondary bg-clip-text text-transparent">
+          <p className="font-geist text-4xl md:text-5xl font-semibold tracking-[-0.02em] text-ink">
             PRIDE Document Center
-          </h1>
+          </p>
           <p className="text-brand-on-surface-variant text-sm md:text-base mt-3 max-w-2xl leading-relaxed">
             Welcome to the PRIDE Legal Hub, operated by {COMPANY_NAME}. These are our policies for keeping our community safe.
           </p>
@@ -131,10 +132,10 @@ export default function LegalPages() {
                   <button
                     key={page.id}
                     onClick={() => handleTabChange(page)}
-                    className={`flex items-center gap-3 px-5 py-4 rounded-2xl text-sm font-semibold tracking-wide whitespace-nowrap cursor-pointer transition-all duration-300 snap-center ${
+                    className={`flex items-center gap-3 px-5 py-4 rounded-[10px] text-sm font-medium whitespace-nowrap cursor-pointer transition-colors duration-150 snap-center ${
                       isActive
-                        ? 'bg-gradient-to-r from-brand-surface-container-high to-brand-surface-container-highest border border-brand-primary/30 text-white shadow-lg shadow-brand-primary/5'
-                        : 'glass-card text-brand-on-surface-variant/80 hover:text-white hover:border-white/10'
+                        ? 'bg-surface border border-line-strong text-ink'
+                        : 'border border-transparent text-ink-2 hover:text-ink hover:bg-sunk'
                     }`}
                   >
                     <IconComponent
@@ -153,14 +154,14 @@ export default function LegalPages() {
           </aside>
 
           {/* Main Document Panel */}
-          <main className="w-full lg:w-3/4 bg-brand-surface-container/30 backdrop-blur-xl border border-white/5 rounded-3xl p-6 md:p-10 relative">
+          <div className="w-full lg:w-3/4 bg-surface border border-line rounded-[20px] p-6 md:p-10">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeTab}
-                initial={{ opacity: 0, y: 15 }}
+                initial={{ opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -15 }}
-                transition={{ duration: 0.3 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.15 }}
                 className="space-y-8 font-sans leading-relaxed"
               >
                 
@@ -168,27 +169,27 @@ export default function LegalPages() {
                   <>
                     <div>
                       <div className="flex items-center gap-3 mb-2">
-                        <span className="bg-brand-primary/10 text-brand-primary border border-brand-primary/20 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">
+                        <span className="bg-brand-primary/10 text-brand-primary border border-brand-primary/20 px-3 py-1 rounded-full text-xs font-semibold">
                           Policy Compliance
                         </span>
                         <span className="text-xs text-brand-on-surface-variant/60 font-mono">
                           Last Updated: {LAST_UPDATED}
                         </span>
                       </div>
-                      <h2 className="font-geist text-3xl font-bold text-white tracking-tight">
+                      <h1 className="font-geist text-3xl font-semibold text-ink tracking-tight">
                         Child Safety Standards
-                      </h2>
+                      </h1>
                     </div>
 
                     <section className="bg-brand-primary-container/10 border border-brand-primary-container/30 p-5 rounded-2xl">
-                      <h3 className="text-brand-primary font-bold mb-2">Our Commitment</h3>
+                      <h3 className="text-brand-primary font-semibold mb-2">Our Commitment</h3>
                       <p className="text-brand-on-background/90 text-sm">
                         PRIDE is committed to providing a safe, respectful, and inclusive environment for adults. We maintain a zero-tolerance policy toward Child Sexual Abuse and Exploitation (CSAE), Child Sexual Abuse Material (CSAM), grooming, and any activity that exploits or endangers children.
                       </p>
                     </section>
 
                     <section className="space-y-4">
-                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                      <h3 className="font-geist text-xl font-semibold text-ink border-b border-line pb-2">
                         Zero-Tolerance Policy
                       </h3>
                       <p className="text-brand-on-surface-variant text-sm">
@@ -209,13 +210,13 @@ export default function LegalPages() {
                           </li>
                         ))}
                       </ul>
-                      <div className="bg-red-500/10 border border-red-500/20 p-4 rounded-xl text-red-300 text-xs">
+                      <div className="bg-red-500/10 border border-red-500/20 p-4 rounded-xl text-red-700 text-xs">
                         Any account found engaging in these activities will be permanently suspended and, where appropriate, reported to relevant law enforcement authorities and child protection organizations.
                       </div>
                     </section>
 
                     <section className="space-y-3">
-                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                      <h3 className="font-geist text-xl font-semibold text-ink border-b border-line pb-2">
                         Age Requirement
                       </h3>
                       <ul className="space-y-2 text-sm text-brand-on-surface-variant">
@@ -235,7 +236,7 @@ export default function LegalPages() {
                     </section>
 
                     <section className="space-y-3">
-                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                      <h3 className="font-geist text-xl font-semibold text-ink border-b border-line pb-2">
                         Reporting
                       </h3>
                       <p className="text-brand-on-surface-variant text-sm">
@@ -243,7 +244,7 @@ export default function LegalPages() {
                       </p>
                       <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
                         {["Underage users", "Grooming", "Child exploitation", "Illegal content", "Safety concerns"].map((item, idx) => (
-                          <div key={idx} className="bg-brand-surface-container-high/50 border border-white/5 px-4 py-2.5 rounded-xl text-xs font-semibold text-brand-on-surface-variant text-center">
+                          <div key={idx} className="bg-brand-surface-container-high/50 border border-line px-4 py-2.5 rounded-xl text-xs font-semibold text-brand-on-surface-variant text-center">
                             {item}
                           </div>
                         ))}
@@ -254,7 +255,7 @@ export default function LegalPages() {
                     </section>
 
                     <section className="space-y-3">
-                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                      <h3 className="font-geist text-xl font-semibold text-ink border-b border-line pb-2">
                         Content Moderation
                       </h3>
                       <p className="text-brand-on-surface-variant text-sm">
@@ -267,7 +268,7 @@ export default function LegalPages() {
                           "Automated detection systems",
                           "Account review procedures"
                         ].map((m, idx) => (
-                          <div key={idx} className="bg-brand-surface-container-high/30 p-3 rounded-xl border border-white/5 flex gap-2.5 items-center">
+                          <div key={idx} className="bg-sunk p-3 rounded-xl border border-line flex gap-2.5 items-center">
                             <span className="w-1.5 h-1.5 rounded-full bg-brand-primary shrink-0"></span>
                             <span className="text-brand-on-surface-variant/90 text-xs">{m}</span>
                           </div>
@@ -279,7 +280,7 @@ export default function LegalPages() {
                     </section>
 
                     <section className="space-y-3">
-                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                      <h3 className="font-geist text-xl font-semibold text-ink border-b border-line pb-2">
                         Cooperation with Authorities
                       </h3>
                       <p className="text-brand-on-surface-variant text-sm">
@@ -287,18 +288,18 @@ export default function LegalPages() {
                       </p>
                     </section>
 
-                    <section className="space-y-4 pt-4 border-t border-white/5">
-                      <h3 className="font-geist text-lg font-bold text-white">
+                    <section className="space-y-4 pt-4 border-t border-line">
+                      <h3 className="font-geist text-lg font-semibold text-ink">
                         Child Safety Contact
                       </h3>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div className="bg-brand-surface-container-high/30 border border-white/5 p-4 rounded-2xl relative group">
-                          <span className="text-[10px] uppercase font-bold text-brand-on-surface-variant/50 block">Developer Entity</span>
-                          <span className="text-white font-semibold text-sm">{COMPANY_NAME}</span>
+                        <div className="bg-sunk border border-line p-4 rounded-2xl relative group">
+                          <span className="text-[10px] font-semibold text-brand-on-surface-variant/50 block">Developer Entity</span>
+                          <span className="text-ink font-semibold text-sm">{COMPANY_NAME}</span>
                         </div>
-                        <div className="bg-brand-surface-container-high/30 border border-white/5 p-4 rounded-2xl relative group flex justify-between items-center">
+                        <div className="bg-sunk border border-line p-4 rounded-2xl relative group flex justify-between items-center">
                           <div>
-                            <span className="text-[10px] uppercase font-bold text-brand-on-surface-variant/50 block">Dedicated Email</span>
+                            <span className="text-[10px] font-semibold text-brand-on-surface-variant/50 block">Dedicated Email</span>
                             <a href={`mailto:${CONTACT_EMAIL}`} className="text-brand-primary font-mono text-xs select-all hover:underline">{CONTACT_EMAIL}</a>
                           </div>
                           <button
@@ -319,73 +320,73 @@ export default function LegalPages() {
                   <>
                     <div>
                       <div className="flex items-center gap-3 mb-2">
-                        <span className="bg-brand-primary/10 text-brand-primary border border-brand-primary/20 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">
+                        <span className="bg-brand-primary/10 text-brand-primary border border-brand-primary/20 px-3 py-1 rounded-full text-xs font-semibold">
                           Legal Document
                         </span>
                         <span className="text-xs text-brand-on-surface-variant/60 font-mono">
                           Last Updated: {LAST_UPDATED}
                         </span>
                       </div>
-                      <h2 className="font-geist text-3xl font-bold text-white tracking-tight">
+                      <h1 className="font-geist text-3xl font-semibold text-ink tracking-tight">
                         Privacy Policy
-                      </h2>
+                      </h1>
                       <p className="text-brand-on-surface-variant text-sm mt-3">
-                        Pride is operated by <span className="text-white font-semibold">{COMPANY_NAME}</span>. This Privacy Policy explains how we collect, use, share, and protect your information across our iOS app, Android app, and website.
+                        Pride is operated by <span className="text-ink font-semibold">{COMPANY_NAME}</span>. This Privacy Policy explains how we collect, use, share, and protect your information across our iOS app, Android app, and website.
                       </p>
                     </div>
 
                     <section className="space-y-4">
-                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                      <h3 className="font-geist text-xl font-semibold text-ink border-b border-line pb-2">
                         Information we collect
                       </h3>
                       <ul className="space-y-3 text-sm text-brand-on-surface-variant leading-relaxed">
                         <li className="flex gap-2">
                           <span className="text-brand-primary shrink-0">•</span>
                           <span>
-                            <strong className="text-white">Account details:</strong> your name, email address and phone number. If you use Sign in with Apple, we receive the details you choose to share.
+                            <strong className="text-ink">Account details:</strong> your name, email address and phone number. If you use Sign in with Apple, we receive the details you choose to share.
                           </span>
                         </li>
                         <li className="flex gap-2">
                           <span className="text-brand-primary shrink-0">•</span>
                           <span>
-                            <strong className="text-white">Sensitive information:</strong> your sexual orientation and identity, as you describe them in your profile.
+                            <strong className="text-ink">Sensitive information:</strong> your sexual orientation and identity, as you describe them in your profile.
                           </span>
                         </li>
                         <li className="flex gap-2">
                           <span className="text-brand-primary shrink-0">•</span>
                           <span>
-                            <strong className="text-white">Location:</strong> your precise location, to show people nearby and the distance between you.
+                            <strong className="text-ink">Location:</strong> your precise location, to show people nearby and the distance between you.
                           </span>
                         </li>
                         <li className="flex gap-2">
                           <span className="text-brand-primary shrink-0">•</span>
                           <span>
-                            <strong className="text-white">Content:</strong> your profile, bio, interests, photos and videos, messages, voice messages and community posts.
+                            <strong className="text-ink">Content:</strong> your profile, bio, interests, photos and videos, messages, voice messages and community posts.
                           </span>
                         </li>
                         <li className="flex gap-2">
                           <span className="text-brand-primary shrink-0">•</span>
                           <span>
-                            <strong className="text-white">Identifiers:</strong> your user ID and device identifiers, including your advertising identifier if you allow tracking.
+                            <strong className="text-ink">Identifiers:</strong> your user ID and device identifiers, including your advertising identifier if you allow tracking.
                           </span>
                         </li>
                         <li className="flex gap-2">
                           <span className="text-brand-primary shrink-0">•</span>
                           <span>
-                            <strong className="text-white">Purchases:</strong> your subscription history. Apple processes payments on iPhone (and Google Play processes payments on Android), and we do not receive your card details.
+                            <strong className="text-ink">Purchases:</strong> your subscription history. Apple processes payments on iPhone (and Google Play processes payments on Android), and we do not receive your card details.
                           </span>
                         </li>
                         <li className="flex gap-2">
                           <span className="text-brand-primary shrink-0">•</span>
                           <span>
-                            <strong className="text-white">Usage and diagnostics:</strong> how you use the app, IP address, device information and crash reports.
+                            <strong className="text-ink">Usage and diagnostics:</strong> how you use the app, IP address, device information and crash reports.
                           </span>
                         </li>
                       </ul>
                     </section>
 
-                    <section className="space-y-3 bg-brand-surface-container-high/30 border border-white/5 p-5 rounded-2xl">
-                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                    <section className="space-y-3 bg-sunk border border-line p-5 rounded-2xl">
+                      <h3 className="font-geist text-xl font-semibold text-ink border-b border-line pb-2">
                         Sensitive information and location
                       </h3>
                       <p className="text-brand-on-surface-variant text-sm leading-relaxed">
@@ -394,7 +395,7 @@ export default function LegalPages() {
                     </section>
 
                     <section className="space-y-3">
-                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                      <h3 className="font-geist text-xl font-semibold text-ink border-b border-line pb-2">
                         How We Use Your Information
                       </h3>
                       <p className="text-brand-on-surface-variant text-sm">
@@ -419,7 +420,7 @@ export default function LegalPages() {
                     </section>
 
                     <section className="space-y-3">
-                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                      <h3 className="font-geist text-xl font-semibold text-ink border-b border-line pb-2">
                         Content Moderation
                       </h3>
                       <p className="text-brand-on-surface-variant text-sm">
@@ -427,7 +428,7 @@ export default function LegalPages() {
                       </p>
                       <ul className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs text-brand-on-surface-variant">
                         {["Detect spam", "Prevent abuse", "Remove illegal content", "Protect user safety", "Enforce our policies"].map((item, idx) => (
-                          <li key={idx} className="bg-brand-surface-container-high/20 border border-white/5 px-3 py-2 rounded-lg flex items-center gap-2">
+                          <li key={idx} className="bg-sunk border border-line px-3 py-2 rounded-lg flex items-center gap-2">
                             <span className="w-1.5 h-1.5 rounded-full bg-brand-primary"></span>
                             <span>{item}</span>
                           </li>
@@ -435,8 +436,8 @@ export default function LegalPages() {
                       </ul>
                     </section>
 
-                    <section className="space-y-4 bg-brand-surface-container-high/30 border border-brand-primary/20 p-5 md:p-6 rounded-2xl">
-                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                    <section className="space-y-4 bg-sunk border border-brand-primary/20 p-5 md:p-6 rounded-2xl">
+                      <h3 className="font-geist text-xl font-semibold text-ink border-b border-line pb-2">
                         Advertising and Meta
                       </h3>
                       <p className="text-brand-on-surface-variant text-sm leading-relaxed">
@@ -444,7 +445,7 @@ export default function LegalPages() {
                       </p>
 
                       <div className="space-y-2">
-                        <h4 className="font-geist text-base font-bold text-white">What Meta may receive</h4>
+                        <h4 className="font-geist text-base font-semibold text-ink">What Meta may receive</h4>
                         <ul className="space-y-2 text-sm text-brand-on-surface-variant">
                           <li className="flex gap-2">
                             <span className="text-brand-primary">•</span>
@@ -465,31 +466,31 @@ export default function LegalPages() {
                       </div>
 
                       <div className="space-y-2">
-                        <h4 className="font-geist text-base font-bold text-white">Your choice</h4>
+                        <h4 className="font-geist text-base font-semibold text-ink">Your choice</h4>
                         <p className="text-brand-on-surface-variant text-sm leading-relaxed">
                           On iOS, we ask your permission before tracking you. If you decline, you can still use Pride, and we do not send Meta data for tracking.
                         </p>
                         <p className="text-brand-on-surface-variant text-sm leading-relaxed">
-                          You can change your choice at any time in <span className="text-white font-medium">Settings &gt; Privacy &amp; Security &gt; Tracking</span>. You can also manage ad preferences in your Meta account.
+                          You can change your choice at any time in <span className="text-ink font-medium">Settings &gt; Privacy &amp; Security &gt; Tracking</span>. You can also manage ad preferences in your Meta account.
                         </p>
                       </div>
 
                       <div className="space-y-2">
-                        <h4 className="font-geist text-base font-bold text-white">Legal basis and withdrawal</h4>
+                        <h4 className="font-geist text-base font-semibold text-ink">Legal basis and withdrawal</h4>
                         <p className="text-brand-on-surface-variant text-sm leading-relaxed">
                           Where the law requires it, we share this data only with your consent. You can withdraw consent at any time. Withdrawal does not affect processing that happened before it.
                         </p>
                       </div>
 
                       <div className="space-y-2">
-                        <h4 className="font-geist text-base font-bold text-white">Meta's use of data</h4>
+                        <h4 className="font-geist text-base font-semibold text-ink">Meta's use of data</h4>
                         <p className="text-brand-on-surface-variant text-sm leading-relaxed">
                           Meta handles data under its own privacy policy:{' '}
                           <a
                             href="https://www.facebook.com/privacy/policy"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-brand-primary underline hover:text-white transition-colors break-all"
+                            className="text-brand-primary underline hover:text-ink transition-colors break-all"
                           >
                             https://www.facebook.com/privacy/policy
                           </a>
@@ -498,8 +499,8 @@ export default function LegalPages() {
                       </div>
                     </section>
 
-                    <section className="space-y-3 bg-brand-surface-container-high/40 border border-white/5 p-5 rounded-2xl">
-                      <h3 className="font-geist text-lg font-bold text-white flex items-center gap-2">
+                    <section className="space-y-3 bg-brand-surface-container-high/40 border border-line p-5 rounded-2xl">
+                      <h3 className="font-geist text-lg font-semibold text-ink flex items-center gap-2">
                         <ShieldAlert size={18} className="text-brand-primary" />
                         Child Safety
                       </h3>
@@ -509,29 +510,29 @@ export default function LegalPages() {
                     </section>
 
                     <section className="space-y-4">
-                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                      <h3 className="font-geist text-xl font-semibold text-ink border-b border-line pb-2">
                         Who receives your information
                       </h3>
                       <ul className="space-y-3 text-sm text-brand-on-surface-variant leading-relaxed">
                         <li className="flex gap-2">
                           <span className="text-brand-primary shrink-0">•</span>
-                          <span><strong className="text-white">Other users:</strong> they can see your profile, what you send them and what you post.</span>
+                          <span><strong className="text-ink">Other users:</strong> they can see your profile, what you send them and what you post.</span>
                         </li>
                         <li className="flex gap-2">
                           <span className="text-brand-primary shrink-0">•</span>
-                          <span><strong className="text-white">Google Firebase:</strong> hosting, database, sign-in and notifications.</span>
+                          <span><strong className="text-ink">Google Firebase:</strong> hosting, database, sign-in and notifications.</span>
                         </li>
                         <li className="flex gap-2">
                           <span className="text-brand-primary shrink-0">•</span>
-                          <span><strong className="text-white">Apple:</strong> payments and Sign in with Apple.</span>
+                          <span><strong className="text-ink">Apple:</strong> payments and Sign in with Apple.</span>
                         </li>
                         <li className="flex gap-2">
                           <span className="text-brand-primary shrink-0">•</span>
-                          <span><strong className="text-white">Meta:</strong> only as described under "Advertising and Meta".</span>
+                          <span><strong className="text-ink">Meta:</strong> only as described under "Advertising and Meta".</span>
                         </li>
                         <li className="flex gap-2">
                           <span className="text-brand-primary shrink-0">•</span>
-                          <span><strong className="text-white">Authorities:</strong> when the law requires it, or to protect someone's safety.</span>
+                          <span><strong className="text-ink">Authorities:</strong> when the law requires it, or to protect someone's safety.</span>
                         </li>
                       </ul>
                       <p className="text-brand-on-surface-variant text-sm leading-relaxed">
@@ -540,7 +541,7 @@ export default function LegalPages() {
                     </section>
 
                     <section className="space-y-3">
-                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                      <h3 className="font-geist text-xl font-semibold text-ink border-b border-line pb-2">
                         How long we keep it
                       </h3>
                       <p className="text-brand-on-surface-variant text-sm leading-relaxed">
@@ -548,12 +549,12 @@ export default function LegalPages() {
                       </p>
                     </section>
 
-                    <section id="delete-account" className="space-y-3 bg-brand-surface-container-high/30 border border-brand-primary/20 p-5 rounded-2xl">
-                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                    <section id="delete-account" className="space-y-3 bg-sunk border border-brand-primary/20 p-5 rounded-2xl">
+                      <h3 className="font-geist text-xl font-semibold text-ink border-b border-line pb-2">
                         Deleting your account and your rights
                       </h3>
                       <p className="text-brand-on-surface-variant text-sm leading-relaxed">
-                        To delete your account in the app, go to <span className="text-white font-semibold">Settings &gt; Delete account</span>. You can also email{' '}
+                        To delete your account in the app, go to <span className="text-ink font-semibold">Settings &gt; Delete account</span>. You can also email{' '}
                         <a href={`mailto:${CONTACT_EMAIL}`} className="text-brand-primary hover:underline font-mono text-xs">
                           {CONTACT_EMAIL}
                         </a>
@@ -568,9 +569,9 @@ export default function LegalPages() {
                       </p>
                     </section>
 
-                    <section className="space-y-3 pt-4 border-t border-white/5 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <section className="space-y-3 pt-4 border-t border-line flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                       <div>
-                        <h4 className="text-white font-bold text-sm">Contact</h4>
+                        <h4 className="text-ink font-semibold text-sm">Contact</h4>
                         <p className="text-brand-on-surface-variant/60 text-xs">For privacy requests, including deletion, email {CONTACT_EMAIL}.</p>
                       </div>
                       {renderEmailBadge(CONTACT_EMAIL)}
@@ -582,24 +583,24 @@ export default function LegalPages() {
                   <>
                     <div>
                       <div className="flex items-center gap-3 mb-2">
-                        <span className="bg-brand-primary/10 text-brand-primary border border-brand-primary/20 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">
+                        <span className="bg-brand-primary/10 text-brand-primary border border-brand-primary/20 px-3 py-1 rounded-full text-xs font-semibold">
                           Agreement
                         </span>
                         <span className="text-xs text-brand-on-surface-variant/60 font-mono">
                           Last Updated: {LAST_UPDATED}
                         </span>
                       </div>
-                      <h2 className="font-geist text-3xl font-bold text-white tracking-tight">
+                      <h1 className="font-geist text-3xl font-semibold text-ink tracking-tight">
                         Terms of Service
-                      </h2>
+                      </h1>
                     </div>
 
                     <p className="text-brand-on-surface-variant text-sm">
-                      By using PRIDE, operated by <span className="text-white font-semibold">{COMPANY_NAME}</span>, you agree to these Terms.
+                      By using PRIDE, operated by <span className="text-ink font-semibold">{COMPANY_NAME}</span>, you agree to these Terms.
                     </p>
 
                     <section className="space-y-3">
-                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                      <h3 className="font-geist text-xl font-semibold text-ink border-b border-line pb-2">
                         Eligibility
                       </h3>
                       <p className="text-brand-on-surface-variant text-sm">
@@ -613,7 +614,7 @@ export default function LegalPages() {
                     </section>
 
                     <section className="space-y-3">
-                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                      <h3 className="font-geist text-xl font-semibold text-ink border-b border-line pb-2">
                         Subscriptions &amp; In-App Purchases
                       </h3>
                       <p className="text-brand-on-surface-variant text-sm">
@@ -628,23 +629,23 @@ export default function LegalPages() {
                       </ul>
                     </section>
 
-                    <section className="space-y-3 bg-brand-surface-container-high/30 border border-white/5 p-5 rounded-2xl">
-                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                    <section className="space-y-3 bg-sunk border border-line p-5 rounded-2xl">
+                      <h3 className="font-geist text-xl font-semibold text-ink border-b border-line pb-2">
                         Free trial and renewal
                       </h3>
                       <p className="text-brand-on-surface-variant text-sm leading-relaxed">
-                        In the iPhone app, new subscribers get one 3-day free trial across Pride Plus and Pride Gold. When the trial ends, your subscription renews automatically each month at the price shown in the app. To avoid being charged, cancel at least 24 hours before the trial ends. On your iPhone, go to <span className="text-white font-semibold">Settings</span>, tap your name, then <span className="text-white font-semibold">Subscriptions</span>.
+                        In the iPhone app, new subscribers get one 3-day free trial across Pride Plus and Pride Gold. When the trial ends, your subscription renews automatically each month at the price shown in the app. To avoid being charged, cancel at least 24 hours before the trial ends. On your iPhone, go to <span className="text-ink font-semibold">Settings</span>, tap your name, then <span className="text-ink font-semibold">Subscriptions</span>.
                       </p>
                     </section>
 
-                    <section className="space-y-3 bg-red-950/20 border border-red-900/30 p-5 rounded-2xl">
-                      <h3 className="font-geist text-xl font-bold text-red-200 border-b border-red-900/30 pb-2">
+                    <section className="space-y-3 bg-red-50 border border-red-200 p-5 rounded-2xl">
+                      <h3 className="font-geist text-xl font-semibold text-red-200 border-b border-red-200 pb-2">
                         Zero tolerance for objectionable content and abuse
                       </h3>
-                      <p className="text-red-100/90 text-sm">
+                      <p className="text-red-800 text-sm">
                         Pride has zero tolerance for objectionable content and abusive users. You may not post or send:
                       </p>
-                      <ul className="space-y-2 text-sm text-red-100/85">
+                      <ul className="space-y-2 text-sm text-red-800">
                         {[
                           "nudity, pornography or sexually explicit content",
                           "hate speech, harassment, threats or violence",
@@ -653,18 +654,18 @@ export default function LegalPages() {
                           "anything illegal"
                         ].map((rule, idx) => (
                           <li key={idx} className="flex gap-2">
-                            <span className="text-red-300 shrink-0">•</span>
+                            <span className="text-red-700 shrink-0">•</span>
                             <span>{rule}</span>
                           </li>
                         ))}
                       </ul>
-                      <p className="text-red-100/90 text-sm leading-relaxed pt-1">
+                      <p className="text-red-800 text-sm leading-relaxed pt-1">
                         We act on reports within 24 hours. We remove content that breaks these rules and suspend or permanently ban the person responsible. We may report illegal or dangerous behaviour to the authorities.
                       </p>
                     </section>
 
                     <section className="space-y-3">
-                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                      <h3 className="font-geist text-xl font-semibold text-ink border-b border-line pb-2">
                         Prohibited Conduct
                       </h3>
                       <p className="text-brand-on-surface-variant text-sm">
@@ -682,16 +683,16 @@ export default function LegalPages() {
                           "Use automated bots",
                           "Violate child safety policies"
                         ].map((cond, idx) => (
-                          <div key={idx} className="bg-brand-surface-container-high/30 border border-white/5 p-3 rounded-xl flex gap-2 items-center">
-                            <span className="w-1.5 h-1.5 rounded-full bg-red-400 shrink-0"></span>
+                          <div key={idx} className="bg-sunk border border-line p-3 rounded-xl flex gap-2 items-center">
+                            <span className="w-1.5 h-1.5 rounded-full bg-red-600 shrink-0"></span>
                             <span>{cond}</span>
                           </div>
                         ))}
                       </div>
                     </section>
 
-                    <section className="space-y-3 bg-red-950/20 border border-red-900/30 p-5 rounded-2xl">
-                      <h3 className="font-geist text-lg font-bold text-red-300 flex items-center gap-2">
+                    <section className="space-y-3 bg-red-50 border border-red-200 p-5 rounded-2xl">
+                      <h3 className="font-geist text-lg font-semibold text-red-700 flex items-center gap-2">
                         <ShieldAlert size={18} />
                         Child Safety
                       </h3>
@@ -701,7 +702,7 @@ export default function LegalPages() {
                     </section>
 
                     <section className="space-y-3">
-                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                      <h3 className="font-geist text-xl font-semibold text-ink border-b border-line pb-2">
                         Account Suspension
                       </h3>
                       <p className="text-brand-on-surface-variant text-sm">
@@ -710,7 +711,7 @@ export default function LegalPages() {
                     </section>
 
                     <section className="space-y-3">
-                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                      <h3 className="font-geist text-xl font-semibold text-ink border-b border-line pb-2">
                         Disclaimer
                       </h3>
                       <p className="text-brand-on-surface-variant text-sm italic">
@@ -718,9 +719,9 @@ export default function LegalPages() {
                       </p>
                     </section>
 
-                    <section className="space-y-3 pt-4 border-t border-white/5 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <section className="space-y-3 pt-4 border-t border-line flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                       <div>
-                        <h4 className="text-white font-bold text-sm">Contact</h4>
+                        <h4 className="text-ink font-semibold text-sm">Contact</h4>
                         <p className="text-brand-on-surface-variant/60 text-xs">For legal claims, billing inquiries, or copyright disputes.</p>
                       </div>
                       {renderEmailBadge(CONTACT_EMAIL)}
@@ -732,38 +733,38 @@ export default function LegalPages() {
                   <>
                     <div>
                       <div className="flex items-center gap-3 mb-2">
-                        <span className="bg-brand-primary/10 text-brand-primary border border-brand-primary/20 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">
+                        <span className="bg-brand-primary/10 text-brand-primary border border-brand-primary/20 px-3 py-1 rounded-full text-xs font-semibold">
                           Community Standards
                         </span>
                         <span className="text-xs text-brand-on-surface-variant/60 font-mono">
                           Last Updated: {LAST_UPDATED}
                         </span>
                       </div>
-                      <h2 className="font-geist text-3xl font-bold text-white tracking-tight">
+                      <h1 className="font-geist text-3xl font-semibold text-ink tracking-tight">
                         Community Guidelines
-                      </h2>
+                      </h1>
                     </div>
 
                     <p className="text-sm font-semibold text-brand-primary">
                       Help us keep PRIDE safe.
                     </p>
 
-                    <section className="space-y-3 bg-brand-surface-container-high/30 border border-white/5 p-5 rounded-2xl">
-                      <h3 className="font-geist text-lg font-bold text-white">No nudity or sexual content</h3>
+                    <section className="space-y-3 bg-sunk border border-line p-5 rounded-2xl">
+                      <h3 className="font-geist text-lg font-semibold text-ink">No nudity or sexual content</h3>
                       <p className="text-brand-on-surface-variant text-sm leading-relaxed">
                         Do not post or send nude, pornographic or sexually explicit photos, videos or messages. Do not offer or ask for paid sexual services.
                       </p>
                     </section>
 
-                    <section className="space-y-3 bg-brand-surface-container-high/30 border border-white/5 p-5 rounded-2xl">
-                      <h3 className="font-geist text-lg font-bold text-white">Blocking</h3>
+                    <section className="space-y-3 bg-sunk border border-line p-5 rounded-2xl">
+                      <h3 className="font-geist text-lg font-semibold text-ink">Blocking</h3>
                       <p className="text-brand-on-surface-variant text-sm leading-relaxed">
                         You can block anyone from their profile or your chat. A blocked person can no longer see your profile or message you.
                       </p>
                     </section>
 
-                    <section className="space-y-3 bg-brand-surface-container-high/30 border border-white/5 p-5 rounded-2xl">
-                      <h3 className="font-geist text-lg font-bold text-white">What happens when rules are broken</h3>
+                    <section className="space-y-3 bg-sunk border border-line p-5 rounded-2xl">
+                      <h3 className="font-geist text-lg font-semibold text-ink">What happens when rules are broken</h3>
                       <p className="text-brand-on-surface-variant text-sm leading-relaxed">
                         We remove content that breaks these rules. Accounts may be suspended or banned permanently. We may report illegal or dangerous behaviour to the authorities.
                       </p>
@@ -771,55 +772,55 @@ export default function LegalPages() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       
-                      <div className="bg-brand-surface-container-high/20 border border-white/5 p-4 rounded-xl space-y-1">
-                        <h4 className="text-white font-bold text-sm">Be Respectful</h4>
+                      <div className="bg-sunk border border-line p-4 rounded-xl space-y-1">
+                        <h4 className="text-ink font-semibold text-sm">Be Respectful</h4>
                         <p className="text-brand-on-surface-variant/80 text-xs">Treat everyone with kindness.</p>
                       </div>
 
-                      <div className="bg-brand-surface-container-high/20 border border-white/5 p-4 rounded-xl space-y-1">
-                        <h4 className="text-white font-bold text-sm">No Hate Speech</h4>
+                      <div className="bg-sunk border border-line p-4 rounded-xl space-y-1">
+                        <h4 className="text-ink font-semibold text-sm">No Hate Speech</h4>
                         <p className="text-brand-on-surface-variant/80 text-xs">Discrimination based on race, religion, nationality, disability, gender identity, or sexual orientation is prohibited.</p>
                       </div>
 
-                      <div className="bg-brand-surface-container-high/20 border border-white/5 p-4 rounded-xl space-y-1">
-                        <h4 className="text-white font-bold text-sm">No Harassment</h4>
+                      <div className="bg-sunk border border-line p-4 rounded-xl space-y-1">
+                        <h4 className="text-ink font-semibold text-sm">No Harassment</h4>
                         <p className="text-brand-on-surface-variant/80 text-xs">Bullying, threats, stalking, or intimidation are prohibited.</p>
                       </div>
 
-                      <div className="bg-brand-surface-container-high/20 border border-white/5 p-4 rounded-xl space-y-1">
-                        <h4 className="text-white font-bold text-sm">No Fake Profiles</h4>
+                      <div className="bg-sunk border border-line p-4 rounded-xl space-y-1">
+                        <h4 className="text-ink font-semibold text-sm">No Fake Profiles</h4>
                         <p className="text-brand-on-surface-variant/80 text-xs">Impersonation is not allowed.</p>
                       </div>
 
-                      <div className="bg-brand-surface-container-high/20 border border-white/5 p-4 rounded-xl space-y-1">
-                        <h4 className="text-white font-bold text-sm">No Scams</h4>
+                      <div className="bg-sunk border border-line p-4 rounded-xl space-y-1">
+                        <h4 className="text-ink font-semibold text-sm">No Scams</h4>
                         <p className="text-brand-on-surface-variant/80 text-xs">Fraud, phishing, or financial scams are prohibited.</p>
                       </div>
 
-                      <div className="bg-brand-surface-container-high/20 border border-white/5 p-4 rounded-xl space-y-1">
-                        <h4 className="text-white font-bold text-sm">No Illegal Content</h4>
+                      <div className="bg-sunk border border-line p-4 rounded-xl space-y-1">
+                        <h4 className="text-ink font-semibold text-sm">No Illegal Content</h4>
                         <p className="text-brand-on-surface-variant/80 text-xs">Illegal content of any kind is prohibited.</p>
                       </div>
 
                     </div>
 
-                    <section className="bg-brand-surface-container-high/30 border border-white/5 p-4 rounded-xl space-y-2">
-                      <h4 className="text-white font-bold text-sm">Adult Platform</h4>
+                    <section className="bg-sunk border border-line p-4 rounded-xl space-y-2">
+                      <h4 className="text-ink font-semibold text-sm">Adult Platform</h4>
                       <p className="text-brand-on-surface-variant text-xs">
                         PRIDE is for adults aged 18+ only.
                       </p>
                     </section>
 
-                    <section className="bg-red-950/10 border border-red-900/20 p-5 rounded-2xl">
-                      <h4 className="text-red-300 font-bold text-sm mb-1">Child Safety</h4>
+                    <section className="bg-red-50 border border-red-200 p-5 rounded-2xl">
+                      <h4 className="text-red-700 font-semibold text-sm mb-1">Child Safety</h4>
                       <p className="text-red-200/80 text-xs">
                         We maintain a zero-tolerance policy for child exploitation, grooming, CSAM, CSAE. Violations are permanently banned and may be reported to authorities.
                       </p>
                     </section>
 
-                    <section className="space-y-3 pt-4 border-t border-white/5 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <section className="space-y-3 pt-4 border-t border-line flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                       <div>
-                        <h4 className="text-white font-bold text-sm mb-1">Reporting</h4>
+                        <h4 className="text-ink font-semibold text-sm mb-1">Reporting</h4>
                         <p className="text-brand-on-surface-variant/80 text-xs leading-relaxed max-w-xl">
                           Report a person, photo, message or post using the Report button on their profile, in chat, or on a post, or email{' '}
                           <a href={`mailto:${CONTACT_EMAIL}`} className="text-brand-primary hover:underline font-mono">
@@ -837,34 +838,34 @@ export default function LegalPages() {
                   <>
                     <div>
                       <div className="flex items-center gap-3 mb-2">
-                        <span className="bg-brand-primary/10 text-brand-primary border border-brand-primary/20 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">
+                        <span className="bg-brand-primary/10 text-brand-primary border border-brand-primary/20 px-3 py-1 rounded-full text-xs font-semibold">
                           Account &amp; Data Control
                         </span>
                         <span className="text-xs text-brand-on-surface-variant/60 font-mono">
                           Last Updated: {LAST_UPDATED}
                         </span>
                       </div>
-                      <h2 className="font-geist text-3xl font-bold text-white tracking-tight">
+                      <h1 className="font-geist text-3xl font-semibold text-ink tracking-tight">
                         Delete Your Account &amp; Data
-                      </h2>
+                      </h1>
                       <p className="text-brand-on-surface-variant text-sm mt-3">
-                        Pride is operated by <span className="text-white font-semibold">{COMPANY_NAME}</span>. You can delete your Pride account and associated personal data either directly inside the mobile app or by submitting an email request.
+                        Pride is operated by <span className="text-ink font-semibold">{COMPANY_NAME}</span>. You can delete your Pride account and associated personal data either directly inside the mobile app or by submitting an email request.
                       </p>
                     </div>
 
-                    <section className="space-y-3 bg-brand-surface-container-high/30 border border-brand-primary/20 p-5 rounded-2xl">
-                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                    <section className="space-y-3 bg-sunk border border-brand-primary/20 p-5 rounded-2xl">
+                      <h3 className="font-geist text-xl font-semibold text-ink border-b border-line pb-2">
                         Option 1: Delete inside the Pride app
                       </h3>
                       <ol className="space-y-2 text-sm text-brand-on-surface-variant list-decimal list-inside">
                         <li>Open the Pride app and sign in to your account.</li>
-                        <li>Go to <span className="text-white font-semibold">Settings &gt; Delete account</span>.</li>
+                        <li>Go to <span className="text-ink font-semibold">Settings &gt; Delete account</span>.</li>
                         <li>Follow the on-screen confirmation prompt to permanently delete your account.</li>
                       </ol>
                     </section>
 
-                    <section className="space-y-3 bg-brand-surface-container-high/30 border border-white/5 p-5 rounded-2xl">
-                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                    <section className="space-y-3 bg-sunk border border-line p-5 rounded-2xl">
+                      <h3 className="font-geist text-xl font-semibold text-ink border-b border-line pb-2">
                         Option 2: Request deletion by email
                       </h3>
                       <p className="text-brand-on-surface-variant text-sm leading-relaxed">
@@ -872,12 +873,12 @@ export default function LegalPages() {
                         <a href={`mailto:${CONTACT_EMAIL}`} className="text-brand-primary hover:underline font-mono text-xs">
                           {CONTACT_EMAIL}
                         </a>{' '}
-                        from your registered email address with the subject <span className="text-white font-medium">Account Deletion Request</span>. We reply within 30 days.
+                        from your registered email address with the subject <span className="text-ink font-medium">Account Deletion Request</span>. We reply within 30 days.
                       </p>
                     </section>
 
                     <section className="space-y-3">
-                      <h3 className="font-geist text-xl font-bold text-white border-b border-white/5 pb-2">
+                      <h3 className="font-geist text-xl font-semibold text-ink border-b border-line pb-2">
                         What happens to your data &amp; subscriptions
                       </h3>
                       <ul className="space-y-2 text-sm text-brand-on-surface-variant">
@@ -891,14 +892,14 @@ export default function LegalPages() {
                         </li>
                         <li className="flex gap-2">
                           <span className="text-brand-primary shrink-0">•</span>
-                          <span><strong className="text-white">Subscriptions:</strong> Deleting your account does not cancel an active Pride Plus or Pride Gold subscription. Cancel it in your Apple Account settings (iPhone <span className="text-white font-medium">Settings &gt; your name &gt; Subscriptions</span>) or Google Play subscription settings.</span>
+                          <span><strong className="text-ink">Subscriptions:</strong> Deleting your account does not cancel an active Pride Plus or Pride Gold subscription. Cancel it in your Apple Account settings (iPhone <span className="text-ink font-medium">Settings &gt; your name &gt; Subscriptions</span>) or Google Play subscription settings.</span>
                         </li>
                       </ul>
                     </section>
 
-                    <section className="space-y-3 pt-4 border-t border-white/5 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <section className="space-y-3 pt-4 border-t border-line flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                       <div>
-                        <h4 className="text-white font-bold text-sm">Privacy &amp; Deletion Support</h4>
+                        <h4 className="text-ink font-semibold text-sm">Privacy &amp; Deletion Support</h4>
                         <p className="text-brand-on-surface-variant/60 text-xs">Replies within 30 days.</p>
                       </div>
                       {renderEmailBadge(CONTACT_EMAIL)}
@@ -910,16 +911,16 @@ export default function LegalPages() {
                   <>
                     <div>
                       <div className="flex items-center gap-3 mb-2">
-                        <span className="bg-brand-primary/10 text-brand-primary border border-brand-primary/20 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">
+                        <span className="bg-brand-primary/10 text-brand-primary border border-brand-primary/20 px-3 py-1 rounded-full text-xs font-semibold">
                           Support Center
                         </span>
                         <span className="text-xs text-brand-on-surface-variant/60 font-mono">
                           Response time &lt; 48 hours
                         </span>
                       </div>
-                      <h2 className="font-geist text-3xl font-bold text-white tracking-tight">
+                      <h1 className="font-geist text-3xl font-semibold text-ink tracking-tight">
                         Contact PRIDE
-                      </h2>
+                      </h1>
                       <p className="text-brand-on-surface-variant text-sm mt-2">
                         Operated by {COMPANY_NAME}.
                       </p>
@@ -932,11 +933,11 @@ export default function LegalPages() {
                         { title: "Privacy & Data Deletion", email: CONTACT_EMAIL },
                         { title: "Legal & Subscriptions", email: CONTACT_EMAIL }
                       ].map((dept, idx) => (
-                        <div key={idx} className="bg-brand-surface-container-high/20 border border-white/5 p-5 rounded-2xl flex flex-col justify-between gap-4">
+                        <div key={idx} className="bg-sunk border border-line p-5 rounded-2xl flex flex-col justify-between gap-4">
                           <div>
-                            <h4 className="text-white font-bold text-sm mb-1">{dept.title}</h4>
+                            <h4 className="text-ink font-semibold text-sm mb-1">{dept.title}</h4>
                           </div>
-                          <div className="bg-brand-surface-container-lowest/50 border border-white/5 p-3 rounded-xl flex items-center justify-between">
+                          <div className="bg-brand-surface-container-lowest/50 border border-line p-3 rounded-xl flex items-center justify-between">
                             <a href={`mailto:${dept.email}`} className="text-xs font-mono text-brand-primary select-all overflow-hidden text-ellipsis whitespace-nowrap hover:underline">{dept.email}</a>
                             <button
                               onClick={() => handleCopyEmail(dept.email)}
@@ -951,8 +952,8 @@ export default function LegalPages() {
                       ))}
                     </div>
 
-                    <section className="bg-brand-surface-container-high/30 border border-white/5 p-5 rounded-2xl space-y-1">
-                      <h4 className="text-white font-bold text-sm">Response Time</h4>
+                    <section className="bg-sunk border border-line p-5 rounded-2xl space-y-1">
+                      <h4 className="text-ink font-semibold text-sm">Response Time</h4>
                       <p className="text-brand-on-surface-variant/80 text-xs">
                         We aim to respond within 48 hours. We act on abuse reports within 24 hours.
                       </p>
@@ -962,7 +963,7 @@ export default function LegalPages() {
 
               </motion.div>
             </AnimatePresence>
-          </main>
+          </div>
 
         </div>
 

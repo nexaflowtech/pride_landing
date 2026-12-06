@@ -7,3 +7,5 @@ coverage/
 .env*
 !.env.example
 public/pride.apk
+dist-ssr/
+public/listing images/

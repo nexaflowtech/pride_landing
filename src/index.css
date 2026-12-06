@@ -1,129 +1,82 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Geist:wght@400;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
 
+/*
+ * Pride design tokens. Colours come from the app (src/constants/onboardingTheme.ts).
+ * Chrome stays neutral; rose is the one accent. The rose to coral gradient is only
+ * used inside product moments (phone, match card, chat thread).
+ */
 @theme {
-  --color-brand-background: #1e0f13;
-  --color-brand-surface: #1e0f13;
-  --color-brand-primary: #ffb1c6;
-  --color-brand-primary-container: #ff4992;
-  --color-brand-on-primary-container: #59002a;
-  --color-brand-secondary: #c4c0ff;
-  --color-brand-secondary-container: #3826cd;
-  --color-brand-tertiary: #4be260;
-  --color-brand-tertiary-container: #00a836;
-  --color-brand-on-surface-variant: #e3bdc6;
-  --color-brand-surface-container: #2c1b20;
-  --color-brand-surface-container-low: #27171c;
-  --color-brand-surface-container-lowest: #180a0e;
-  --color-brand-surface-container-high: #37252a;
-  --color-brand-surface-container-highest: #433035;
-  --color-brand-on-background: #f9dbe1;
-  --color-brand-on-surface: #f9dbe1;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-geist: "Geist", sans-serif;
+  --color-paper: #fafafc;
+  --color-surface: #ffffff;
+  --color-blush: #fff0f5;
+  --color-sunk: #f4f1f6;
+  --color-line: #ece7ee;
+  --color-line-strong: #ddd6e0;
+
+  --color-ink: #171321;
+  --color-ink-2: #6c687a;
+  --color-ink-3: #8f8a99;
+
+  --color-rose: #ff2a85;
+  --color-rose-ink: #c8105f;
+  --color-coral: #ff5e68;
+  --color-online: #15966b;
+  --color-danger: #e11d48;
+
+  /* Legacy names used by the legal pages, remapped to the light palette */
+  --color-brand-background: #fafafc;
+  --color-brand-surface: #ffffff;
+  --color-brand-primary: #c8105f;
+  --color-brand-primary-container: #ff2a85;
+  --color-brand-on-primary-container: #ffffff;
+  --color-brand-tertiary: #15966b;
+  --color-brand-on-surface-variant: #6c687a;
+  --color-brand-surface-container: #ffffff;
+  --color-brand-surface-container-low: #ffffff;
+  --color-brand-surface-container-lowest: #fafafc;
+  --color-brand-surface-container-high: #f4f1f6;
+  --color-brand-surface-container-highest: #ece7ee;
+  --color-brand-on-background: #171321;
+  --color-brand-on-surface: #171321;
+
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-geist: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
 }
 
-@layer utilities {
-  .glass-card {
-    background: rgba(30, 15, 19, 0.4);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    transition: transform 0.4s cubic-bezier(0.2, 0, 0.2, 1), border-color 0.4s ease, box-shadow 0.4s ease;
-    position: relative;
-    overflow: hidden;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-rose);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: #ffd3e5;
+  color: var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
-
-  /* Flowing Ribbon Background */
-  .ribbon-bg {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    overflow: hidden;
-    background: #1e0f13;
-  }
-
-  .ribbon {
-    position: absolute;
-    width: 200%;
-    height: 100%;
-    top: -50%;
-    left: -50%;
-    background: linear-gradient(135deg, #F72585 0%, #6C63FF 25%, #39D353 50%, #F9B233 75%, #F72585 100%);
-    opacity: 0.15;
-    filter: blur(100px);
-    animation: ribbon-flow 20s linear infinite;
-  }
-
-  .ribbon-gradient {
-    background: linear-gradient(135deg, #F72585 0%, #6C63FF 40%, #c4c0ff 70%, #ffb1c6 100%);
-  }
-
-  .mask-text {
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
 }
 
-/* Scroll Animations */
-@keyframes scroll {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-.animate-infinite-scroll {
-  display: flex;
-  width: max-content;
-  animation: scroll 40s linear infinite;
-}
-
-.animate-infinite-scroll:hover {
-  animation-play-state: paused;
-}
-
-/* Ribbon Flow Animation */
-@keyframes ribbon-flow {
-  0% { transform: rotate(0deg) translate(-5%, -5%); }
-  100% { transform: rotate(360deg) translate(-5%, -5%); }
-}
-
-/* Floating Animation */
-@keyframes floating {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-15px) rotate(1.5deg); }
-}
-
-.animate-float {
-  animation: floating 6s ease-in-out infinite;
-}
-
-/* Mouse spotlight mouse tracking radial shadow */
-.glass-spotlight {
-  --mouse-x: 50%;
-  --mouse-y: 50%;
-}
-
-.glass-spotlight::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(255, 177, 198, 0.15) 0%, transparent 60%);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.glass-spotlight:hover::before {
-  opacity: 1;
-}
-
-/* Hide scrollbar */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

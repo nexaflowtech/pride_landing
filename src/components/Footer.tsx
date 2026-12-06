@@ -1,122 +1,76 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
+import { navigateTo } from '../utils';
 
-import { handleSpotlightMouseMove, navigateTo } from '../utils';
-import { Mail, Globe, Heart, ShieldAlert } from 'lucide-react';
+const guides = [
+  { label: 'LGBTQ+ dating app', href: '/lgbtq-dating-app' },
+  { label: 'Gay chat app', href: '/gay-chat-app' },
+  { label: 'Lesbian dating', href: '/lesbian-dating-app' },
+  { label: 'Trans and non-binary dating', href: '/trans-dating-app' },
+  { label: 'LGBTQ+ community', href: '/lgbtq-community-app' },
+  { label: 'Gay dating in India', href: '/gay-dating-app-india' },
+  { label: 'Dating safety tips', href: '/gay-dating-safety-tips' },
+];
+
+const legal = [
+  { label: 'Privacy policy', path: '/privacy' },
+  { label: 'Terms of service', path: '/terms' },
+  { label: 'Community guidelines', path: '/community-guidelines' },
+  { label: 'Child safety', path: '/child-safety' },
+  { label: 'Delete account', path: '/delete-account' },
+  { label: 'Contact', path: '/contact' },
+];
+
+const linkCls = 'text-sm text-ink-2 transition-colors duration-150 hover:text-ink';
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
-
   return (
-    <footer className="bg-brand-surface-container-lowest border-t border-white/5 py-12 relative z-10">
-      <div className="flex flex-col md:flex-row justify-between items-center w-full px-6 md:px-16 max-w-7xl mx-auto gap-8">
-        
-        {/* Brand Details */}
-        <div className="flex flex-col items-center md:items-start gap-4">
-          <div className="flex items-center gap-2.5">
-            <img
-              alt="Pride Logo"
-              className="h-6 w-auto"
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4Q20oobEIlyIV2Yl3sBLpInxez5TfUCkgNurmGH93URqG1kR1md5-7bBhxKcNeNy6AJdw4Mqy_vvJRzDguy-PKBJC_rUZmR03GZMohoOAYRwmQd8Kt1IKjUfzvW8G3ecJGHb7P6wiZd_4OXbh3THjOHdJmmWti0wtUhQHniCdkPCljqogulBe_AlWg7VhBNFMINkEr49JyP7Grj7unFckWJIvcD5Q-YVlpPKZ_0cO4Bofft6ddzuAXnmsx6hYGfDgM8Lf8j7WrQ"
-            />
-            <span className="font-geist text-xl font-bold text-brand-primary tracking-tight">
-              Pride
-            </span>
+    <footer className="border-t border-line bg-paper">
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-10 px-6 py-16 md:grid-cols-[1.5fr_1fr_1fr] md:px-8">
+        <div className="col-span-2 md:col-span-1">
+          <div className="flex items-center gap-2">
+            <img src="/pride-logo-96.png" alt="" width={24} height={24} className="h-6 w-6" />
+            <span className="text-base font-semibold text-ink">Pride</span>
           </div>
-          <p className="text-brand-on-surface-variant text-xs text-center md:text-left opacity-80 max-w-xs font-sans">
-            © {currentYear} Pride by Nexaflow Tech Private Limited. 18+ Adults Only. A safe, inclusive digital sanctuary for the LGBTQ+ community.
+          <p className="mt-4 max-w-[36ch] text-sm leading-relaxed text-ink-2">
+            Gay dating and chat for adults 18 and over.
           </p>
-        </div>
-
-        {/* Links list */}
-        <div className="flex flex-wrap justify-center gap-6 md:gap-8">
-          <a className="text-brand-on-surface-variant text-xs hover:text-brand-primary transition-colors font-medium font-sans cursor-pointer" href="/gay-dating-app-india">Gay dating in India</a>
-          <a className="text-brand-on-surface-variant text-xs hover:text-brand-primary transition-colors font-medium font-sans cursor-pointer" href="/gay-chat-app">Gay chat app</a>
-          <a className="text-brand-on-surface-variant text-xs hover:text-brand-primary transition-colors font-medium font-sans cursor-pointer" href="/gay-dating-safety-tips">Safety tips</a>
-          <a
-            className="text-brand-on-surface-variant text-xs hover:text-brand-primary transition-colors font-medium font-sans cursor-pointer"
-            href="/privacy"
-            onClick={(e) => {
-              e.preventDefault();
-              navigateTo('/privacy');
-            }}
-          >
-            Privacy Policy
-          </a>
-          <a
-            className="text-brand-on-surface-variant text-xs hover:text-brand-primary transition-colors font-medium font-sans cursor-pointer"
-            href="/terms"
-            onClick={(e) => {
-              e.preventDefault();
-              navigateTo('/terms');
-            }}
-          >
-            Terms of Service
-          </a>
-          <a
-            className="text-brand-on-surface-variant text-xs hover:text-brand-primary transition-colors font-medium font-sans cursor-pointer"
-            href="/community-guidelines"
-            onClick={(e) => {
-              e.preventDefault();
-              navigateTo('/community-guidelines');
-            }}
-          >
-            Community Guidelines
-          </a>
-          <a
-            className="text-brand-on-surface-variant text-xs hover:text-brand-primary transition-colors font-medium font-sans cursor-pointer"
-            href="/child-safety"
-            onClick={(e) => {
-              e.preventDefault();
-              navigateTo('/child-safety');
-            }}
-          >
-            Safety Center
-          </a>
-          <a
-            className="text-brand-on-surface-variant text-xs hover:text-brand-primary transition-colors font-medium font-sans cursor-pointer"
-            href="/delete-account"
-            onClick={(e) => {
-              e.preventDefault();
-              navigateTo('/delete-account');
-            }}
-          >
-            Delete Account
-          </a>
-          <a
-            className="text-brand-on-surface-variant text-xs hover:text-brand-primary transition-colors font-medium font-sans cursor-pointer"
-            href="/contact"
-            onClick={(e) => {
-              e.preventDefault();
-              navigateTo('/contact');
-            }}
-          >
-            Contact Us
+          <a href="mailto:pride.helphub@gmail.com" className={`mt-4 inline-block ${linkCls}`}>
+            pride.helphub@gmail.com
           </a>
         </div>
 
-        {/* Dynamic Buttons */}
-        <div className="flex gap-4">
-          <a
-            href="mailto:pride.helphub@gmail.com"
-            className="w-10 h-10 rounded-full glass-card flex items-center justify-center text-white/80 hover:text-brand-primary hover:border-brand-primary/40 transition-all cursor-pointer"
-            aria-label="Email"
-          >
-            <Mail size={16} />
-          </a>
-          <a
-            href="https://mypride.app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-10 h-10 rounded-full glass-card flex items-center justify-center text-white/80 hover:text-brand-primary hover:border-brand-primary/40 transition-all cursor-pointer"
-            aria-label="Website"
-          >
-            <Globe size={16} />
-          </a>
+        <div>
+          <p className="text-sm font-medium text-ink">Guides</p>
+          <ul className="mt-4 space-y-3">
+            {guides.map((g) => (
+              <li key={g.href}><a href={g.href} className={linkCls}>{g.label}</a></li>
+            ))}
+          </ul>
         </div>
 
+        <div>
+          <p className="text-sm font-medium text-ink">Legal</p>
+          <ul className="mt-4 space-y-3">
+            {legal.map((l) => (
+              <li key={l.path}>
+                <a
+                  href={l.path}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    navigateTo(l.path);
+                  }}
+                  className={linkCls}
+                >
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div className="border-t border-line">
+        <p className="mx-auto max-w-6xl px-6 py-6 font-mono text-xs text-ink-3 md:px-8">
+          © {new Date().getFullYear()} Nexaflow Tech Private Limited
+        </p>
       </div>
     </footer>
   );

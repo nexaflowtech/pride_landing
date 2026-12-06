@@ -1,0 +1,476 @@
+// Generates the static guide pages in public/. Run: node scripts/gen-pages.cjs
+// Styles live in public/guides.css (edited by hand, not generated).
+const fs = require('fs');
+const path = require('path');
+const OUT = path.join(__dirname, '..', 'public');
+const SITE = 'https://mypride.app';
+const PLAY = 'https://play.google.com/store/apps/details?id=com.nexaflowtech.pride';
+const IOS = 'https://apps.apple.com/app/id6840616021';
+const DEFAULT_UPDATED = '2026-12-06';
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const longDate = (d) => { const [y, m, day] = d.split('-').map(Number); return `${day} ${MONTHS[m - 1]} ${y}`; };
+
+const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+const NAV = [
+  ['/lgbtq-dating-app', 'LGBTQ+ dating app'],
+  ['/gay-chat-app', 'Gay chat app'],
+  ['/lesbian-dating-app', 'Lesbian dating'],
+  ['/trans-dating-app', 'Trans and non-binary dating'],
+  ['/lgbtq-community-app', 'LGBTQ+ community'],
+  ['/gay-dating-app-india', 'Gay dating in India'],
+  ['/gay-dating-safety-tips', 'Safety tips'],
+];
+
+const APPLE_SVG = '<svg class="store-logo apple" viewBox="0 0 384 512" aria-hidden="true" fill="currentColor"><path d="M319.1 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7-55.8 .9-115.1 44.5-115.1 133.2 0 26.2 4.8 53.3 14.4 81.2 12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zM262.5 104.5c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>';
+const PLAY_SVG = '<svg class="store-logo" viewBox="0 0 512 512" aria-hidden="true"><path fill="#4285F4" d="M72 36c-6 6-9 15-9 27v386c0 12 3 21 9 27l2 2 216-216v-5L74 34z"/><path fill="#FBBC04" d="M362 330l-72-72v-5l72-72 2 1 85 49c24 14 24 36 0 50l-85 48z"/><path fill="#EA4335" d="M364 329l-74-74L72 476c8 9 22 10 37 1l255-148"/><path fill="#34A853" d="M364 182L109 36c-15-9-29-8-37 1l218 218z"/></svg>';
+const storeBtns = (cls = '') => `<div class="stores ${cls}"><a class="store" href="${PLAY}" rel="noopener" aria-label="Get it on Google Play">${PLAY_SVG}<span><small class="caps">Get it on</small><b>Google Play</b></span></a><a class="store" href="${IOS}" rel="noopener" aria-label="Download on the App Store">${APPLE_SVG}<span><small>Download on the</small><b>App Store</b></span></a></div>`;
+function page({ slug, title, description, h1, intro, sections, faq, breadcrumb, article, related, updated = DEFAULT_UPDATED, noindex }) {
+  const url = `${SITE}/${slug}`;
+  const UPDATED = updated;
+  const graph = [
+    {
+      '@type': article ? 'Article' : 'WebPage',
+      '@id': `${url}#page`,
+      url,
+      name: title,
+      ...(article ? { headline: h1 } : {}),
+      description,
+      inLanguage: 'en',
+      dateModified: UPDATED,
+      isPartOf: { '@id': `${SITE}/#website` },
+      publisher: { '@id': `${SITE}/#org` },
+      ...(article ? { author: { '@id': `${SITE}/#org` } } : {}),
+      about: [{ '@id': `${SITE}/#android` }, { '@id': `${SITE}/#ios` }],
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Pride', item: `${SITE}/` },
+        { '@type': 'ListItem', position: 2, name: breadcrumb, item: url },
+      ],
+    },
+    {
+      '@type': 'Organization',
+      '@id': `${SITE}/#org`,
+      name: 'Nexaflow Tech Private Limited',
+      url: 'https://nexaflowtech.com',
+      logo: `${SITE}/pride-logo.png`,
+    },
+    ...['Android', 'iOS'].map((os) => ({
+      '@type': 'MobileApplication',
+      '@id': `${SITE}/#${os === 'Android' ? 'android' : 'ios'}`,
+      name: 'Pride - Gay Dating & Chat',
+      operatingSystem: os,
+      applicationCategory: 'SocialNetworkingApplication',
+      url: os === 'Android' ? PLAY : IOS,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: os === 'Android' ? 'INR' : 'USD' },
+    })),
+    ...(faq && faq.length
+      ? [{
+          '@type': 'FAQPage',
+          mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+        }]
+      : []),
+  ];
+
+  const body = sections
+    .map(([h, html]) => `      <section>\n        <h2>${esc(h)}</h2>\n${html}\n      </section>`)
+    .join('\n');
+  const faqHtml = faq && faq.length
+    ? `      <section>\n        <h2>Questions</h2>\n${faq.map(([q, a]) => `        <h3>${esc(q)}</h3>\n        <p>${esc(a)}</p>`).join('\n')}\n      </section>`
+    : '';
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}" />
+  ${noindex ? '' : `<link rel="canonical" href="${url}" />`}
+  <meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'}" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#FAFAFC" />
+  <meta name="apple-itunes-app" content="app-id=6840616021" />
+  <meta property="og:site_name" content="Pride" />
+  <meta property="og:type" content="${article ? 'article' : 'website'}" />
+  <meta property="og:url" content="${url}" />
+  <meta property="og:title" content="${esc(title)}" />
+  <meta property="og:description" content="${esc(description)}" />
+  <meta property="og:image" content="${SITE}/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/guides.css" />
+  <script type="application/ld+json">
+${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2)}
+  </script>
+</head>
+<body>
+  <header class="site-head">
+    <div class="wrap head-row">
+      <a class="brand" href="/"><img src="/pride-logo-96.png" alt="" width="28" height="28" />Pride</a>
+      <nav class="head-links" aria-label="Main">
+        <a href="/#features">Features</a><a href="/#safety">Safety</a><a href="/#plans">Plans</a><a href="/#faq">FAQ</a>
+      </nav>
+      <div class="head-actions">
+        ${storeBtns("stores-sm head-stores")}
+        <details class="menu">
+          <summary aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+          <div class="menu-panel">
+            <a href="/#features">Features</a><a href="/#safety">Safety</a><a href="/#plans">Plans</a><a href="/#faq">FAQ</a>
+            ${storeBtns("menu-stores")}
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+  <main class="guide">
+    <article>
+      <p class="crumbs"><a href="/">Pride</a> / ${esc(breadcrumb)}</p>
+      <h1>${esc(h1)}</h1>
+      <p class="lead">${intro}</p>
+      ${storeBtns()}
+${body}
+${faqHtml}
+      <section class="cta">
+        <h2>Download Pride</h2>
+        <p>Free on Android and iPhone. Adults only (18+).</p>
+        ${storeBtns()}
+      </section>
+${related && related.length ? `      <section class="related">
+        <h2>Related</h2>
+        <ul>${related.map((r) => { const n = NAV.find(([h]) => h === r); return `<li><a href="${r}">${n ? n[1] : r}</a></li>`; }).join('')}</ul>
+      </section>` : ''}
+      ${noindex ? '' : `<p class="updated">Last updated ${longDate(UPDATED)}</p>`}
+    </article>
+  </main>
+  <footer class="site-foot">
+    <div class="wrap foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="/"><img src="/pride-logo-96.png" alt="" width="24" height="24" />Pride</a>
+        <p>Gay dating and chat for adults 18 and over.</p>
+        <a href="mailto:pride.helphub@gmail.com">pride.helphub@gmail.com</a>
+      </div>
+      <div>
+        <p class="foot-title">Guides</p>
+        <ul>${NAV.map(([href, label]) => `<li><a href="${href}"${href === '/' + slug ? ' aria-current="page"' : ''}>${label}</a></li>`).join('')}</ul>
+      </div>
+      <div>
+        <p class="foot-title">Legal</p>
+        <ul><li><a href="/privacy">Privacy policy</a></li><li><a href="/terms">Terms of service</a></li><li><a href="/community-guidelines">Community guidelines</a></li><li><a href="/child-safety">Child safety</a></li><li><a href="/delete-account">Delete account</a></li><li><a href="/contact">Contact</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-base"><p class="wrap">© 2026 Nexaflow Tech Private Limited</p></div>
+  </footer>
+</body>
+</html>
+`;
+}
+
+const ul = (items) => `        <ul>\n${items.map((i) => `          <li>${i}</li>`).join('\n')}\n        </ul>`;
+const p = (t) => `        <p>${t}</p>`;
+
+const pages = [
+  {
+    slug: 'gay-dating-app-india',
+    breadcrumb: 'Gay dating in India',
+    title: 'Gay Dating App in India: Meet Gay, Bi & Queer Men | Pride',
+    description: 'Pride is a gay dating app made in India. Meet gay, bi and queer people near you, match and chat free, with photo review and selfie verification.',
+    h1: 'A gay dating app made in India',
+    intro: 'Pride helps gay, bi, trans and queer people in India meet each other, match and chat. It is built by an Indian team, works on Android and iPhone, and is free to use.',
+    sections: [
+      ['Meet people near you', [
+        p('Pride shows you members nearby first, so the people you see are in your city. You choose who you want to see and how far away they can be.'),
+        ul([
+          'Swipe through profiles. Like someone, and if they like you back, it is a match and your chat opens.',
+          'Explore lists members around you, with people who are online now at the top.',
+          'See who liked you and who visited your profile with a paid plan.',
+        ]),
+      ].join('\n')],
+      ['Profiles in the words the community uses', [
+        p('Describe yourself with the terms people actually use: gay, bisexual, trans, queer, non-binary, pansexual, top, bottom, versatile and more. Add up to six photos and a short bio.'),
+        p('Members can get a verified badge with a quick selfie check, so you know the person matches their photos.'),
+      ].join('\n')],
+      ['Privacy for people who aren\'t out', [
+        p('Not everyone in India can be open about who they are. Pride is built with that in mind.'),
+        ul([
+          'Your profile shows only the photos and details you choose to add.',
+          'Incognito mode lets you browse without appearing to others (paid plans).',
+          'Block anyone from their profile or chat, and they can no longer see or message you.',
+          'Delete your account and data at any time from Settings.',
+        ]),
+      ].join('\n')],
+      ['Is gay dating legal in India?', [
+        p('Yes. In September 2018 the Supreme Court of India decriminalised same-sex relationships between consenting adults in <em>Navtej Singh Johar v. Union of India</em>, reading down Section 377. Same-sex marriage is not legally recognised in India yet.'),
+        p('Being legal does not always mean being safe. Read our <a href="/gay-dating-safety-tips">safety tips for gay dating</a> before meeting someone new.'),
+      ].join('\n')],
+      ['Free and paid plans, with Indian pricing', [
+        p('Creating a profile, swiping, matching and chatting with your matches are free, with no message limits for matches. Free members can also send a limited number of messages to people they haven\'t matched with.'),
+        p('Pride Plus and Pride Gold are monthly plans priced in rupees, with more direct messages, more likes and extra features. On Android in India you can also buy a short VIP Pass with a one-time UPI payment and no auto-renewal. Prices are always shown in the app before you pay.'),
+      ].join('\n')],
+    ],
+    faq: [
+      ['Which is a good gay dating app in India?', 'Pride is a gay dating and chat app made in India for gay, bi, trans and queer adults. It is free on Android and iPhone, shows people near you first, and has photo review, selfie verification and block and report tools.'],
+      ['Is Pride free in India?', 'Yes. Making a profile, swiping, matching and chatting with your matches are free. Optional Plus and Gold plans are priced in rupees, and Android users in India can buy a one-time VIP Pass with UPI.'],
+      ['Can I use Pride without anyone knowing?', 'Your profile shows only the photos and details you choose to add. Paid plans include incognito mode, and you can block anyone or delete your account at any time.'],
+      ['Which cities does Pride work in?', 'Pride works anywhere in India, including Mumbai, Delhi, Bengaluru, Hyderabad, Chennai, Kolkata and Pune. It shows the members closest to you first.'],
+    ],
+  },
+  {
+    slug: 'gay-chat-app',
+    breadcrumb: 'Gay chat app',
+    title: 'Gay Chat App: Chat with Gay, Bi & Queer People | Pride',
+    description: 'Chat with gay, bi and queer people on Pride. Free chat with your matches, photos and voice messages, and Town Square group chat for the LGBTQ+ community.',
+    h1: 'A gay chat app for real conversations',
+    intro: 'Pride is a chat app for gay, bi, trans and queer adults. Chat one to one with your matches, send photos and voice notes, and talk with the whole community in Town Square.',
+    sections: [
+      ['Chat with your matches, free', [
+        p('When you and someone like each other, you match and your chat opens. Chatting with matches is free on every plan, with no message limits.'),
+        ul([
+          'Send text, photos and voice messages.',
+          'See when someone is online and when they are typing.',
+          'Get a notification as soon as a new message arrives.',
+        ]),
+      ].join('\n')],
+      ['Message people before you match', [
+        p('Saw someone you want to talk to? You can message people you haven\'t matched with. Free members get a few of these direct messages; Pride Plus and Pride Gold include many more every day.'),
+      ].join('\n')],
+      ['Town Square: group chat for the community', [
+        p('Town Square is a public chat room for everyone on Pride. Say hello, share photos, reply to people and get to know members before you match.'),
+        p('Town Square follows the same <a href="/community-guidelines">community guidelines</a> as the rest of the app, and any message can be reported.'),
+      ].join('\n')],
+      ['Safe to chat', [
+        ul([
+          'Adults only (18+).',
+          'No nudity. Photos are reviewed before other members can see them.',
+          'Block someone and they can no longer message you. Report a chat and our moderation team reviews it.',
+        ]),
+        p('New to meeting people online? Read our <a href="/gay-dating-safety-tips">safety tips</a>.'),
+      ].join('\n')],
+    ],
+    faq: [
+      ['Is there a free gay chat app?', 'Yes. Pride lets you chat with your matches for free with no message limits, on Android and iPhone. Free members can also send a few messages to people they haven\'t matched with.'],
+      ['Can I send photos and voice messages on Pride?', 'Yes. You can send text, photos and voice messages in one-to-one chats, and photos in Town Square.'],
+      ['What is Town Square on Pride?', 'Town Square is a public group chat for the whole Pride community, where you can talk, share photos and meet people before you match.'],
+    ],
+  },
+  {
+    slug: 'gay-dating-safety-tips',
+    breadcrumb: 'Safety tips',
+    article: true,
+    title: 'Gay Dating Safety Tips: Online and When You Meet | Pride',
+    description: 'Practical safety tips for gay, bi and queer people using dating apps: spotting fake profiles, avoiding blackmail and extortion scams, and meeting safely.',
+    h1: 'Safety tips for gay dating',
+    intro: 'Most people you meet on dating apps are who they say they are. These tips help you spot the few who are not, and keep you safe online and in person.',
+    sections: [
+      ['Before you meet', [
+        ul([
+          'Chat in the app for a while first. Someone who rushes to move you to WhatsApp or another app straight away may be trying to avoid moderation.',
+          'Do a video call. It is the quickest way to check the person matches their photos.',
+          'Look for the verified badge. On Pride it means the member passed a selfie check.',
+          'Search their name or photos online if something feels off. Fake profiles often reuse photos from elsewhere.',
+        ]),
+      ].join('\n')],
+      ['Protect yourself from blackmail and extortion', [
+        p('A common scam targets gay and bi men: someone gets intimate photos or a video call, or sets up a meeting, then threatens to tell family or employers unless they are paid. Some of these groups pose as police.'),
+        ul([
+          'Don\'t share intimate photos or videos, especially with someone you haven\'t met.',
+          'Don\'t share your home address, workplace or family details early on.',
+          'If someone threatens you, stop replying, don\'t pay, and keep screenshots of the messages and their profile.',
+          'Report the profile in the app so it can be removed and others are protected.',
+          'In India, report online extortion at <a href="https://cybercrime.gov.in" rel="noopener">cybercrime.gov.in</a> or call the cyber crime helpline 1930. In an emergency call 112.',
+          'In other countries, report it to your local police or national cybercrime reporting service, and call your local emergency number if you are in danger.',
+        ]),
+      ].join('\n')],
+      ['When you meet', [
+        ul([
+          'Meet in a busy public place, like a café, for the first time. Don\'t go to someone\'s home or invite them to yours on a first date.',
+          'Tell a friend who you are meeting, where and when, and share your live location.',
+          'Get there and back on your own, so you can leave whenever you want.',
+          'Keep an eye on your drink and stay in control.',
+          'Leave if anything feels wrong. You don\'t owe anyone an explanation.',
+        ]),
+      ].join('\n')],
+      ['Red flags', [
+        ul([
+          'Asks for money, gift cards or crypto, for any reason.',
+          'Won\'t video call, or the call keeps "breaking" so you never see their face.',
+          'Pushes for intimate photos early or wants to meet somewhere isolated.',
+          'Their story changes, or their photos look like a model\'s.',
+        ]),
+      ].join('\n')],
+      ['How Pride helps keep you safe', [
+        ul([
+          'Adults only, with a date-of-birth check when you sign up.',
+          'Photos are reviewed before other members can see them, and nudity is not allowed.',
+          'Selfie verification for a verified badge.',
+          'Block and report from any profile or chat. Our moderation team reviews every report.',
+        ]),
+        p('Read our <a href="/community-guidelines">community guidelines</a> and <a href="/child-safety">child safety standards</a>. To report something urgent, write to <a href="mailto:pride.helphub@gmail.com">pride.helphub@gmail.com</a>.'),
+      ].join('\n')],
+    ],
+    faq: [
+      ['How do I know if a gay dating profile is fake?', 'Ask for a video call, look for a verified badge, and be careful if the person refuses to show their face, asks for money, or pushes you to another app straight away.'],
+      ['What should I do if someone is blackmailing me after a dating app chat?', 'Stop replying and don\'t pay. Keep screenshots, report the profile in the app, and in India report it at cybercrime.gov.in or call 1930. In an emergency call 112.'],
+    ],
+  },
+  {
+    slug: 'lgbtq-dating-app',
+    breadcrumb: 'LGBTQ+ dating app',
+    updated: '2026-12-07',
+    title: 'LGBTQ+ Dating App for Gay, Bi, Trans & Queer People | Pride',
+    description: 'Pride is an LGBTQ+ dating app for gay, lesbian, bi, trans, queer and non-binary adults. Match, chat free with matches and join Town Square.',
+    h1: 'An LGBTQ+ dating app for the whole community',
+    intro: 'Pride is a dating and chat app for gay, lesbian, bisexual, trans, queer and non-binary adults. Swipe, match, chat and meet the community in Town Square, on Android and iPhone.',
+    related: ['/lesbian-dating-app', '/trans-dating-app', '/lgbtq-community-app', '/gay-dating-safety-tips'],
+    sections: [
+      ['How Pride works', [
+        ul([
+          'Make a profile with up to six photos, a short bio, your interests and how you identify.',
+          'Swipe through people near you. If you both like each other, it is a match and your chat opens.',
+          'Use Explore to browse members around you, with people who are online now at the top.',
+          'Chat with your matches for free, with no message limit.',
+        ]),
+      ].join('\n')],
+      ['Say who you are, and find who you’re looking for', [
+        p('Choose the identity that fits you: gay, lesbian, bisexual, trans, queer, non-binary, pansexual, top, bottom, versatile, side and more. In Explore you can filter by identity, age, distance and verified profiles, so you see the people you want to meet.'),
+      ].join('\n')],
+      ['Built for safety', [
+        ul([
+          'Adults only (18+), with a date-of-birth check at sign-up.',
+          'Every photo is checked by a moderator before other members can see it. No nudity.',
+          'Get a verified badge with a quick selfie check, and look for it on others.',
+          'Block or report anyone from their profile or chat. Our moderation team reviews reports.',
+        ]),
+        p('Read our <a href="/gay-dating-safety-tips">dating safety tips</a> before you meet someone new.'),
+      ].join('\n')],
+      ['Free, with optional plans', [
+        p('Making a profile, swiping, matching and chatting with your matches are free. Pride Plus and Pride Gold add more likes, more messages to people you haven’t matched with, and let you see who liked you and who visited your profile. Gold also includes travel mode. Prices are shown in your local currency in the app before you pay, and you can cancel anytime in your Google Play or Apple account.'),
+      ].join('\n')],
+    ],
+    faq: [
+      ['Is Pride only for gay men?', 'No. Pride is for gay, lesbian, bisexual, trans, queer, non-binary and questioning adults. You choose how you identify, and you can filter who you see by identity.'],
+      ['Is Pride free?', 'Yes. Creating a profile, swiping, matching and chatting with your matches are free. Optional Plus and Gold subscriptions add more likes, more messages and other features.'],
+      ['Is Pride available in my country?', 'Pride is on Google Play for Android and on the App Store for iPhone. If you can see "Pride - Gay Dating & Chat" in your store, you can download it.'],
+    ],
+  },
+  {
+    slug: 'lesbian-dating-app',
+    breadcrumb: 'Lesbian dating',
+    updated: '2026-12-07',
+    title: 'Lesbian Dating App: Meet Lesbian, Bi & Queer Women | Pride',
+    description: 'Meet lesbian, bi and queer women on Pride. Filter by identity, match and chat free, with photo review and selfie verification. Android and iPhone.',
+    h1: 'Lesbian dating on Pride',
+    intro: 'Pride is an LGBTQ+ dating and chat app where lesbian, bi and queer women can meet, match and talk. Filter by identity so you see the people you’re looking for.',
+    related: ['/lgbtq-dating-app', '/trans-dating-app', '/lgbtq-community-app', '/gay-dating-safety-tips'],
+    sections: [
+      ['Find women who are looking for women', [
+        p('Pride is open to the whole LGBTQ+ community, not only women. To see the people you want to meet, set your identity on your profile and use the identity filter in Explore.'),
+        ul([
+          'Set your identity to lesbian, bisexual, queer, pansexual or another term that fits.',
+          'In Explore, filter by identity, age and distance, or show verified profiles only.',
+          'Like someone and if they like you back, it is a match and your chat opens.',
+        ]),
+      ].join('\n')],
+      ['Real profiles, checked photos', [
+        p('Fake profiles are a common worry for queer women on dating apps. On Pride, every photo is checked by a moderator before it is shown, and members can get a verified badge with a selfie check. If someone isn’t who they say they are, report them from their profile or chat.'),
+      ].join('\n')],
+      ['Talk before you match', [
+        p('Chat with your matches for free, with photos and voice messages. You can also message people you haven’t matched with (a few on the free plan, more with Plus or Gold), or say hello in Town Square, the public chat for the whole community.'),
+      ].join('\n')],
+    ],
+    faq: [
+      ['Is Pride a women-only app?', 'No. Pride is for the whole LGBTQ+ community. Lesbian, bi and queer women can set their identity and use the identity filter in Explore to find each other.'],
+      ['Can I hide from men on Pride?', 'You choose who you see with the filters in Explore. Anyone who bothers you can be blocked, and they can no longer see your profile or message you.'],
+      ['Is Pride free for women?', 'Pride is free for everyone: profiles, swiping, matching and chatting with matches. Optional subscriptions add more likes, more messages and see who liked you.'],
+    ],
+  },
+  {
+    slug: 'trans-dating-app',
+    breadcrumb: 'Trans and non-binary dating',
+    updated: '2026-12-07',
+    title: 'Trans and Non-Binary Dating App: Meet and Chat | Pride',
+    description: 'A dating and chat app where trans and non-binary people can meet, match and chat. Choose how you identify, filter by identity, block and report. 18+.',
+    h1: 'Trans and non-binary dating on Pride',
+    intro: 'Pride is an LGBTQ+ dating and chat app where trans and non-binary people can say who they are, meet people who are open to them, and chat safely.',
+    related: ['/lgbtq-dating-app', '/lesbian-dating-app', '/lgbtq-community-app', '/gay-dating-safety-tips'],
+    sections: [
+      ['Say who you are', [
+        p('Choose trans, non-binary, queer or another identity on your profile, and add a bio in your own words. People can filter Explore by identity, so the people who find you are looking for someone like you.'),
+      ].join('\n')],
+      ['Safety comes first', [
+        ul([
+          'Our community guidelines don’t allow hate, harassment or transphobia. Report it from any profile or chat and our moderation team reviews it.',
+          'Block someone and they can no longer see your profile or message you.',
+          'Every photo is checked by a moderator before it is shown. Nudity is not allowed.',
+          'Get a verified badge with a selfie check, and look for it on the people you talk to.',
+          'Incognito mode on paid plans lets you browse without appearing to others.',
+        ]),
+        p('Read our <a href="/community-guidelines">community guidelines</a> and <a href="/gay-dating-safety-tips">dating safety tips</a>.'),
+      ].join('\n')],
+      ['Match, chat and find community', [
+        p('Swipe, match and chat with your matches for free, with photos and voice notes. Town Square, the public chat room, is a place to talk with the wider community, make friends and get to know people before you match.'),
+      ].join('\n')],
+    ],
+    faq: [
+      ['Can trans and non-binary people use Pride?', 'Yes. Pride is for all LGBTQ+ adults. You can choose trans, non-binary or another identity on your profile, and others can filter by identity in Explore.'],
+      ['What happens if someone is transphobic to me?', 'Block them so they can no longer see you or message you, and report them from their profile or the chat. Hate and harassment break our community guidelines, and reports are reviewed by our moderation team.'],
+    ],
+  },
+  {
+    slug: 'lgbtq-community-app',
+    breadcrumb: 'LGBTQ+ community',
+    updated: '2026-12-07',
+    title: 'LGBTQ+ Community App: Chat and Make Friends | Pride',
+    description: 'Talk with the LGBTQ+ community in Town Square, Pride’s public chat room. Share photos, make friends and meet queer people. Free on Android and iPhone.',
+    h1: 'An LGBTQ+ community app, not only dating',
+    intro: 'Not everyone on Pride is looking for a date. Town Square is a public chat room for the whole community, where you can talk, share photos and make friends.',
+    related: ['/gay-chat-app', '/lgbtq-dating-app', '/trans-dating-app', '/lesbian-dating-app'],
+    sections: [
+      ['Town Square: one chat room for everyone', [
+        ul([
+          'Post a message or a photo, and reply to anyone in the room.',
+          'Get to know people before you match with them.',
+          'Free members can post a few messages a day; Plus, Gold and VIP members post as much as they like.',
+        ]),
+        p('Town Square follows our <a href="/community-guidelines">community guidelines</a>. Any message can be reported, and anyone can be blocked.'),
+      ].join('\n')],
+      ['Make friends nearby', [
+        p('Explore shows members near you, with people who are online now at the top. Say you’re looking for friends in your bio, start a chat and see where it goes.'),
+      ].join('\n')],
+      ['A safer space', [
+        ul([
+          'Adults only (18+).',
+          'Every photo is checked by a moderator before it is shown. No nudity.',
+          'Selfie verification for a verified badge.',
+          'Block and report from any profile, chat or Town Square message.',
+        ]),
+      ].join('\n')],
+    ],
+    faq: [
+      ['Can I use Pride just to make friends?', 'Yes. Many people use Town Square, the public chat room, and one-to-one chat to talk and make friends, not only to date.'],
+      ['What is Town Square?', 'Town Square is a public group chat for the whole Pride community, where you can post messages and photos and reply to others.'],
+    ],
+  },
+  {
+    slug: '404',
+    breadcrumb: 'Page not found',
+    noindex: true,
+    title: 'Page not found | Pride',
+    description: 'This page doesn’t exist.',
+    h1: 'Page not found',
+    intro: 'The page you’re looking for doesn’t exist or has moved. Try one of these instead, or go to the <a href="/">home page</a>.',
+    related: ['/lgbtq-dating-app', '/gay-chat-app', '/gay-dating-safety-tips'],
+    sections: [],
+    faq: [],
+  }
+];
+
+for (const pg of pages) {
+  fs.writeFileSync(path.join(OUT, `${pg.slug}.html`), page(pg));
+  console.log('wrote', pg.slug);
+}
