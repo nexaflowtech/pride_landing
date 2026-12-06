@@ -11,8 +11,9 @@ import { faGooglePlay, faApple } from '@fortawesome/free-brands-svg-icons';
 import { X, ShieldCheck } from 'lucide-react';
 import { navigateTo } from '../utils';
 
-const DOWNLOAD_URL =
+export const PLAY_URL =
   'https://play.google.com/store/apps/details?id=com.nexaflowtech.pride';
+export const IOS_URL = 'https://apps.apple.com/app/id6840616021';
 
 interface DownloadModalProps {
   isOpen: boolean;
@@ -29,23 +30,6 @@ export default function DownloadModal({ isOpen, onClose }: DownloadModalProps) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
 
-  const handleDownload = () => {
-    onClose();
-    // Open the Google Play Store listing in a new tab
-    window.open(DOWNLOAD_URL, '_blank', 'noopener,noreferrer');
-  };
-
-  const handleJoinIosWaitlist = () => {
-    onClose();
-    if (window.location.pathname !== '/') {
-      navigateTo('/#waitlist');
-      return;
-    }
-    const el = document.getElementById('waitlist');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-  };
 
   return createPortal(
     <AnimatePresence>
@@ -112,9 +96,6 @@ export default function DownloadModal({ isOpen, onClose }: DownloadModalProps) {
               </div>
             </div>
 
-            {/* ── Emoji headline ────────────────────────────────── */}
-            <p className="text-center text-2xl mb-2 relative z-10">🌈💜</p>
-
             {/* ── Title ─────────────────────────────────────────── */}
             <h3
               className="font-geist text-[22px] font-extrabold text-white text-center mb-4 tracking-tight leading-tight relative z-10"
@@ -128,9 +109,8 @@ export default function DownloadModal({ isOpen, onClose }: DownloadModalProps) {
               style={{ background: 'rgba(255,255,255,0.04)' }}
             >
               <p className="font-sans text-[13px] text-brand-on-surface-variant text-center leading-relaxed">
-                <span className="font-bold text-white">Pride is live on Google Play!</span>{' '}
-                Download the Android app now, or join the early-access list for the upcoming{' '}
-                <span className="text-brand-primary font-semibold">iOS App Store</span> release.
+                <span className="font-bold text-white">Pride is on Google Play and the App Store.</span>{' '}
+                Choose your phone to download it.
               </p>
               <p className="font-mono text-[11px] text-white/50 text-center">
                 18+ Adults Only · Operated by Nexaflow Tech Private Limited
@@ -139,8 +119,11 @@ export default function DownloadModal({ isOpen, onClose }: DownloadModalProps) {
 
             {/* ── Action buttons ────────────────────────────────── */}
             <div className="flex flex-col gap-3 relative z-10">
-              <button
-                onClick={handleDownload}
+              <a
+                href={PLAY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={onClose}
                 className="w-full py-4 rounded-2xl font-geist font-bold text-[15px] flex items-center justify-center gap-3 hover:scale-[1.02] active:scale-95 transition-all shadow-xl cursor-pointer"
                 style={{
                   background: 'linear-gradient(135deg, #a855f7, #7c3aed)',
@@ -150,15 +133,18 @@ export default function DownloadModal({ isOpen, onClose }: DownloadModalProps) {
               >
                 <FontAwesomeIcon icon={faGooglePlay} className="w-5 h-5" />
                 Get it on Google Play
-              </button>
+              </a>
 
-              <button
-                onClick={handleJoinIosWaitlist}
+              <a
+                href={IOS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={onClose}
                 className="w-full py-3.5 rounded-2xl font-geist font-semibold text-sm flex items-center justify-center gap-2.5 bg-white/5 hover:bg-white/10 border border-white/10 text-white transition-all cursor-pointer"
               >
                 <FontAwesomeIcon icon={faApple} className="w-4 h-4 text-brand-primary" />
-                <span>iOS App Store (Coming Soon) — Notify Me</span>
-              </button>
+                <span>Download on the App Store</span>
+              </a>
 
               <div className="flex items-center justify-center gap-4 pt-2 text-[11px] text-white/50">
                 <a

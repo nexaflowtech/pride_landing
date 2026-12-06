@@ -12,8 +12,8 @@ export default function FaqAndBeta() {
 
   const faqs = [
     {
-      question: 'When is the official launch?',
-      answer: 'Pride is live on Google Play for Android and coming soon to the Apple App Store for iPhone. Download on Google Play now or join the waitlist above for iOS launch updates.',
+      question: 'Is Pride available on iPhone and Android?',
+      answer: 'Pride is available now on Google Play for Android and on the App Store for iPhone, under the name "Pride - Gay Dating & Chat".',
     },
     {
       question: 'Is Pride free to use?',

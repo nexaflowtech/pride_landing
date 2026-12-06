@@ -16,6 +16,7 @@ import WaitlistForm from './components/WaitlistForm';
 import FaqAndBeta from './components/FaqAndBeta';
 import Footer from './components/Footer';
 import LegalPages from './components/LegalPages';
+import { setPageMeta } from './utils';
 
 export default function App() {
   const [currentPath, setCurrentPath] = useState(window.location.pathname);
@@ -44,7 +45,7 @@ export default function App() {
   // Restore home document title and scroll to hash-linked sections when returning from legal pages
   useEffect(() => {
     if (!isLegal) {
-      document.title = 'Pride | A Sanctuary for Every Identity';
+      setPageMeta('Pride: Gay Dating, Chat & LGBTQ+ Community App', '/');
     }
     const hash = window.location.hash;
     if (hash && !isLegal) {

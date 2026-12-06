@@ -1,0 +1,47 @@
+# Pride
+
+> Pride is a gay dating, chat and LGBTQ+ community app for gay, bisexual, lesbian, trans, queer and non-binary adults (18+). It is made by Nexaflow Tech Private Limited (India) and is available on Google Play for Android and on the Apple App Store for iPhone.
+
+Store name on the App Store: "Pride - Gay Dating & Chat". Android package: com.nexaflowtech.pride.
+
+## Download
+
+- [Pride on Google Play (Android)](https://play.google.com/store/apps/details?id=com.nexaflowtech.pride)
+- [Pride on the App Store (iPhone)](https://apps.apple.com/app/id6840616021)
+- [Website](https://pride.nexaflowtech.com/)
+
+## What you can do in Pride
+
+- Swipe and match with gay, bi and queer people near you. A mutual like creates a match and opens a chat.
+- Explore nearby members, with people who are online now shown first.
+- Chat one to one with text, photos and voice messages.
+- Town Square: a public group chat for the whole Pride community, with photo sharing.
+- See who liked you and who visited your profile (paid plans).
+- Profile photo approval and selfie verification for a verified badge.
+- Profile identities written by the community: gay, lesbian, bisexual, trans, queer, non-binary, pansexual, top, bottom, versatile and more.
+
+## Safety
+
+- Adults only (18+), with date-of-birth check at sign-up.
+- No nudity or pornography. Photos are reviewed before they are shown to others.
+- Block and report from any profile or chat; reports are reviewed by a moderation team.
+- Account deletion inside the app (Settings > Delete account) or at https://pride.nexaflowtech.com/delete-account
+
+## Plans
+
+- Free: create a profile, swipe, match, chat with matches without limits, a set number of new direct messages and daily likes.
+- Pride Plus and Pride Gold: monthly subscriptions with more direct messages, unlimited or more likes, who liked you, profile visitors, incognito mode; Gold adds travel mode. New iPhone subscribers may get a free trial.
+- VIP Pass (India, Android): a one-time short pass with no auto-renewal.
+Prices depend on country and store and are shown in the app before purchase.
+
+## Policies
+
+- [Community guidelines](https://pride.nexaflowtech.com/community-guidelines)
+- [Child safety standards](https://pride.nexaflowtech.com/child-safety)
+- [Privacy policy](https://pride.nexaflowtech.com/privacy)
+- [Terms of service](https://pride.nexaflowtech.com/terms)
+- [Contact](https://pride.nexaflowtech.com/contact): info@nexaflowtech.com
+
+## Company
+
+Nexaflow Tech Private Limited, India. https://nexaflowtech.com

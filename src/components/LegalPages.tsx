@@ -6,7 +6,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ShieldAlert, FileText, Scale, Users, Mail, Trash2, Clipboard, Check, ChevronRight, ArrowLeft } from 'lucide-react';
-import { navigateTo } from '../utils';
+import { navigateTo, setPageMeta } from '../utils';
 
 const CONTACT_EMAIL = 'info@nexaflowtech.com';
 const COMPANY_NAME = 'Nexaflow Tech Private Limited';
@@ -46,7 +46,7 @@ export default function LegalPages() {
       );
       if (matchedPage) {
         setActiveTab(matchedPage.id);
-        document.title = `${matchedPage.label} | Pride - LGBTQ+ Sanctuary`;
+        setPageMeta(`${matchedPage.label} | Pride - Gay Dating & Chat App`, matchedPage.path);
       }
     };
 

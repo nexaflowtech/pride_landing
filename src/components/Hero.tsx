@@ -106,7 +106,7 @@ export default function Hero() {
             <span className="flex h-2.5 w-2.5 rounded-full bg-brand-primary-container animate-ping absolute left-4"></span>
             <span className="flex h-2.5 w-2.5 rounded-full bg-brand-primary-container relative"></span>
             <span className="font-geist text-xs font-bold text-brand-primary tracking-widest pl-1">
-              LIVE ON GOOGLE PLAY · iOS COMING SOON · 18+
+              ON GOOGLE PLAY AND THE APP STORE · 18+
             </span>
           </div>
 

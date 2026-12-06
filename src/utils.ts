@@ -58,3 +58,18 @@ export function navigateTo(path: string) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
+
+
+const SITE_URL = 'https://pride.nexaflowtech.com';
+
+/** Keeps the page title and canonical link in step with the current route. */
+export function setPageMeta(title: string, path: string) {
+  document.title = title;
+  let link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (!link) {
+    link = document.createElement('link');
+    link.rel = 'canonical';
+    document.head.appendChild(link);
+  }
+  link.href = SITE_URL + (path === '/' ? '/' : path);
+}
