@@ -6,13 +6,12 @@
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "pride.nexaflowtech.com" }],
-      "destination": "https://mypride.app/:path*",
-      "permanent": true
-    },
-    {
-      "source": "/:path*",
-      "has": [{ "type": "host", "value": "www.mypride.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "pride.nexaflowtech.com"
+        }
+      ],
       "destination": "https://mypride.app/:path*",
       "permanent": true
     }
