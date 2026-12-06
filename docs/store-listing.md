@@ -49,7 +49,7 @@ Pride is free to use. Optional monthly plans give you more:
 - Incognito mode, and travel mode with Gold
 Prices are shown in the app before you buy. Subscriptions renew monthly until cancelled in your Google Play settings.
 
-Questions or feedback: info@nexaflowtech.com
+Questions or feedback: pride.helphub@gmail.com
 Community guidelines: https://pride.nexaflowtech.com/community-guidelines
 Privacy policy: https://pride.nexaflowtech.com/privacy
 

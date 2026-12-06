@@ -32,6 +32,9 @@ export default function Footer() {
 
         {/* Links list */}
         <div className="flex flex-wrap justify-center gap-6 md:gap-8">
+          <a className="text-brand-on-surface-variant text-xs hover:text-brand-primary transition-colors font-medium font-sans cursor-pointer" href="/gay-dating-app-india">Gay dating in India</a>
+          <a className="text-brand-on-surface-variant text-xs hover:text-brand-primary transition-colors font-medium font-sans cursor-pointer" href="/gay-chat-app">Gay chat app</a>
+          <a className="text-brand-on-surface-variant text-xs hover:text-brand-primary transition-colors font-medium font-sans cursor-pointer" href="/gay-dating-safety-tips">Safety tips</a>
           <a
             className="text-brand-on-surface-variant text-xs hover:text-brand-primary transition-colors font-medium font-sans cursor-pointer"
             href="/privacy"
@@ -97,7 +100,7 @@ export default function Footer() {
         {/* Dynamic Buttons */}
         <div className="flex gap-4">
           <a
-            href="mailto:info@nexaflowtech.com"
+            href="mailto:pride.helphub@gmail.com"
             className="w-10 h-10 rounded-full glass-card flex items-center justify-center text-white/80 hover:text-brand-primary hover:border-brand-primary/40 transition-all cursor-pointer"
             aria-label="Email"
           >

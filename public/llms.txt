@@ -34,13 +34,19 @@ Store name on the App Store: "Pride - Gay Dating & Chat". Android package: com.n
 - VIP Pass (India, Android): a one-time short pass with no auto-renewal.
 Prices depend on country and store and are shown in the app before purchase.
 
+## Guides
+
+- [Gay dating app in India](https://pride.nexaflowtech.com/gay-dating-app-india): meeting people, privacy, legal status and Indian pricing
+- [Gay chat app](https://pride.nexaflowtech.com/gay-chat-app): one-to-one chat, voice and photo messages, Town Square
+- [Safety tips for gay dating](https://pride.nexaflowtech.com/gay-dating-safety-tips): fake profiles, blackmail and extortion scams, meeting safely
+
 ## Policies
 
 - [Community guidelines](https://pride.nexaflowtech.com/community-guidelines)
 - [Child safety standards](https://pride.nexaflowtech.com/child-safety)
 - [Privacy policy](https://pride.nexaflowtech.com/privacy)
 - [Terms of service](https://pride.nexaflowtech.com/terms)
-- [Contact](https://pride.nexaflowtech.com/contact): info@nexaflowtech.com
+- [Contact](https://pride.nexaflowtech.com/contact): pride.helphub@gmail.com
 
 ## Company
 

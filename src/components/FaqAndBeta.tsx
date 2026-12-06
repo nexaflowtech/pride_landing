@@ -25,7 +25,7 @@ export default function FaqAndBeta() {
     },
     {
       question: 'How do I delete my account and data?',
-      answer: 'You can delete your account anytime inside the app under Settings > Delete account, or by emailing info@nexaflowtech.com. Account data is deleted or anonymised within 30 days (subject to legal/safety retention). Remember to cancel active subscriptions in your Apple Account or Google Play settings.',
+      answer: 'You can delete your account anytime inside the app under Settings > Delete account, or by emailing pride.helphub@gmail.com. Account data is deleted or anonymised within 30 days (subject to legal/safety retention). Remember to cancel active subscriptions in your Apple Account or Google Play settings.',
     },
   ];
 

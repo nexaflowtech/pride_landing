@@ -8,7 +8,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { ShieldAlert, FileText, Scale, Users, Mail, Trash2, Clipboard, Check, ChevronRight, ArrowLeft } from 'lucide-react';
 import { navigateTo, setPageMeta } from '../utils';
 
-const CONTACT_EMAIL = 'info@nexaflowtech.com';
+const CONTACT_EMAIL = 'pride.helphub@gmail.com';
 const COMPANY_NAME = 'Nexaflow Tech Private Limited';
 const LAST_UPDATED = 'November 30, 2026';
 
