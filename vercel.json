@@ -5,14 +5,14 @@
   "framework": "vite",
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "pride.nexaflowtech.com"
         }
       ],
-      "destination": "https://mypride.app/:path*",
+      "destination": "https://mypride.app/$1",
       "permanent": true
     }
   ],
