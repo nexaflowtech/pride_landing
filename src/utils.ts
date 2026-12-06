@@ -60,7 +60,7 @@ export function navigateTo(path: string) {
 
 
 
-const SITE_URL = 'https://pride.nexaflowtech.com';
+const SITE_URL = 'https://mypride.app';
 
 /** Keeps the page title and canonical link in step with the current route. */
 export function setPageMeta(title: string, path: string) {

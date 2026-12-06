@@ -8,7 +8,7 @@ Store name on the App Store: "Pride - Gay Dating & Chat". Android package: com.n
 
 - [Pride on Google Play (Android)](https://play.google.com/store/apps/details?id=com.nexaflowtech.pride)
 - [Pride on the App Store (iPhone)](https://apps.apple.com/app/id6840616021)
-- [Website](https://pride.nexaflowtech.com/)
+- [Website](https://mypride.app/)
 
 ## What you can do in Pride
 
@@ -25,7 +25,7 @@ Store name on the App Store: "Pride - Gay Dating & Chat". Android package: com.n
 - Adults only (18+), with date-of-birth check at sign-up.
 - No nudity or pornography. Photos are reviewed before they are shown to others.
 - Block and report from any profile or chat; reports are reviewed by a moderation team.
-- Account deletion inside the app (Settings > Delete account) or at https://pride.nexaflowtech.com/delete-account
+- Account deletion inside the app (Settings > Delete account) or at https://mypride.app/delete-account
 
 ## Plans
 
@@ -36,17 +36,17 @@ Prices depend on country and store and are shown in the app before purchase.
 
 ## Guides
 
-- [Gay dating app in India](https://pride.nexaflowtech.com/gay-dating-app-india): meeting people, privacy, legal status and Indian pricing
-- [Gay chat app](https://pride.nexaflowtech.com/gay-chat-app): one-to-one chat, voice and photo messages, Town Square
-- [Safety tips for gay dating](https://pride.nexaflowtech.com/gay-dating-safety-tips): fake profiles, blackmail and extortion scams, meeting safely
+- [Gay dating app in India](https://mypride.app/gay-dating-app-india): meeting people, privacy, legal status and Indian pricing
+- [Gay chat app](https://mypride.app/gay-chat-app): one-to-one chat, voice and photo messages, Town Square
+- [Safety tips for gay dating](https://mypride.app/gay-dating-safety-tips): fake profiles, blackmail and extortion scams, meeting safely
 
 ## Policies
 
-- [Community guidelines](https://pride.nexaflowtech.com/community-guidelines)
-- [Child safety standards](https://pride.nexaflowtech.com/child-safety)
-- [Privacy policy](https://pride.nexaflowtech.com/privacy)
-- [Terms of service](https://pride.nexaflowtech.com/terms)
-- [Contact](https://pride.nexaflowtech.com/contact): pride.helphub@gmail.com
+- [Community guidelines](https://mypride.app/community-guidelines)
+- [Child safety standards](https://mypride.app/child-safety)
+- [Privacy policy](https://mypride.app/privacy)
+- [Terms of service](https://mypride.app/terms)
+- [Contact](https://mypride.app/contact): pride.helphub@gmail.com
 
 ## Company
 

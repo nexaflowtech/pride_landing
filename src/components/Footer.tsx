@@ -107,7 +107,7 @@ export default function Footer() {
             <Mail size={16} />
           </a>
           <a
-            href="https://pride.nexaflowtech.com"
+            href="https://mypride.app"
             target="_blank"
             rel="noopener noreferrer"
             className="w-10 h-10 rounded-full glass-card flex items-center justify-center text-white/80 hover:text-brand-primary hover:border-brand-primary/40 transition-all cursor-pointer"

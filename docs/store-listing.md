@@ -50,8 +50,8 @@ Pride is free to use. Optional monthly plans give you more:
 Prices are shown in the app before you buy. Subscriptions renew monthly until cancelled in your Google Play settings.
 
 Questions or feedback: pride.helphub@gmail.com
-Community guidelines: https://pride.nexaflowtech.com/community-guidelines
-Privacy policy: https://pride.nexaflowtech.com/privacy
+Community guidelines: https://mypride.app/community-guidelines
+Privacy policy: https://mypride.app/privacy
 
 ## App Store
 
@@ -70,7 +70,7 @@ Share photos in Town Square, match with gay, bi and queer people near you, and c
 **Description**
 Use the Google Play full description above, with two changes:
 - Replace "renew monthly until cancelled in your Google Play settings" with "renew monthly until cancelled in your Apple Account settings at least 24 hours before the end of the period. Eligible new subscribers may get a free trial."
-- Add at the end: "Terms of use: https://pride.nexaflowtech.com/terms"
+- Add at the end: "Terms of use: https://mypride.app/terms"
 
 ## Ratings and reviews
 
