@@ -40,7 +40,7 @@ export const LEGAL_ROUTES: RouteMeta[] = [
     path: '/child-safety',
     title: 'Child Safety Standards | Pride - Gay Dating & Chat App',
     description:
-      'Pride is for adults only. Our zero-tolerance standards against child sexual abuse and exploitation, and how to report a concern.',
+      'Child safety standards for Pride - Gay Dating & Chat: zero tolerance for CSAE, how we report CSAM, and how to reach our Child Safety Officer.',
     breadcrumb: 'Child safety',
   },
   {

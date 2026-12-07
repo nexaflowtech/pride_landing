@@ -173,7 +173,7 @@ export default function LegalPages({ initialPath }: { initialPath: string }) {
                           Policy Compliance
                         </span>
                         <span className="text-xs text-brand-on-surface-variant/60 font-mono">
-                          Last Updated: {LAST_UPDATED}
+                          Last Updated: December 7, 2026
                         </span>
                       </div>
                       <h1 className="font-geist text-3xl font-semibold text-ink tracking-tight">
@@ -184,7 +184,7 @@ export default function LegalPages({ initialPath }: { initialPath: string }) {
                     <section className="bg-brand-primary-container/10 border border-brand-primary-container/30 p-5 rounded-2xl">
                       <h3 className="text-brand-primary font-semibold mb-2">Our Commitment</h3>
                       <p className="text-brand-on-background/90 text-sm">
-                        PRIDE is committed to providing a safe, respectful, and inclusive environment for adults. We maintain a zero-tolerance policy toward Child Sexual Abuse and Exploitation (CSAE), Child Sexual Abuse Material (CSAM), grooming, and any activity that exploits or endangers children.
+                        These standards apply to the Pride - Gay Dating &amp; Chat app (Google Play package com.nexaflowtech.pride, also available on the Apple App Store) and to mypride.app, operated by {COMPANY_NAME}. Pride is committed to providing a safe, respectful, and inclusive environment for adults. We maintain a zero-tolerance policy toward Child Sexual Abuse and Exploitation (CSAE), Child Sexual Abuse Material (CSAM), grooming, and any activity that exploits or endangers children.
                       </p>
                     </section>
 
@@ -265,7 +265,7 @@ export default function LegalPages({ initialPath }: { initialPath: string }) {
                         {[
                           "User reporting tools",
                           "Human moderation",
-                          "Automated detection systems",
+                          "Review of every profile photo before other members can see it",
                           "Account review procedures"
                         ].map((m, idx) => (
                           <div key={idx} className="bg-sunk p-3 rounded-xl border border-line flex gap-2.5 items-center">
@@ -281,25 +281,31 @@ export default function LegalPages({ initialPath }: { initialPath: string }) {
 
                     <section className="space-y-3">
                       <h3 className="font-geist text-xl font-semibold text-ink border-b border-line pb-2">
-                        Cooperation with Authorities
+                        Reporting to Authorities and Legal Compliance
                       </h3>
                       <p className="text-brand-on-surface-variant text-sm">
-                        When legally required, PRIDE cooperates with law enforcement agencies investigating child exploitation.
+                        When we become aware of child sexual abuse material or child exploitation on Pride, we remove the content, permanently ban the account, and report it to the appropriate authorities, including India&apos;s National Cybercrime Reporting Portal (cybercrime.gov.in) and, where the content relates to the United States, the National Center for Missing &amp; Exploited Children (NCMEC) CyberTipline.
+                      </p>
+                      <p className="text-brand-on-surface-variant text-sm">
+                        We comply with applicable child safety laws, including India&apos;s Protection of Children from Sexual Offences (POCSO) Act and Information Technology Act, and cooperate with law enforcement agencies investigating child exploitation.
                       </p>
                     </section>
 
                     <section className="space-y-4 pt-4 border-t border-line">
                       <h3 className="font-geist text-lg font-semibold text-ink">
-                        Child Safety Contact
+                        Child Safety Point of Contact
                       </h3>
+                      <p className="text-brand-on-surface-variant text-sm">
+                        Our designated Child Safety Officer is responsible for our CSAE and CSAM prevention practices and can discuss them and our compliance with child safety policies and laws. To report a child safety concern, or for questions about these standards, contact the Child Safety Officer at the email below.
+                      </p>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div className="bg-sunk border border-line p-4 rounded-2xl relative group">
-                          <span className="text-[10px] font-semibold text-brand-on-surface-variant/50 block">Developer Entity</span>
-                          <span className="text-ink font-semibold text-sm">{COMPANY_NAME}</span>
+                          <span className="text-[10px] font-semibold text-brand-on-surface-variant/50 block">Designated contact</span>
+                          <span className="text-ink font-semibold text-sm">Child Safety Officer, {COMPANY_NAME}</span>
                         </div>
                         <div className="bg-sunk border border-line p-4 rounded-2xl relative group flex justify-between items-center">
                           <div>
-                            <span className="text-[10px] font-semibold text-brand-on-surface-variant/50 block">Dedicated Email</span>
+                            <span className="text-[10px] font-semibold text-brand-on-surface-variant/50 block">Child Safety Officer email</span>
                             <a href={`mailto:${CONTACT_EMAIL}`} className="text-brand-primary font-mono text-xs select-all hover:underline">{CONTACT_EMAIL}</a>
                           </div>
                           <button
