@@ -36,6 +36,9 @@ export default function Footer() {
           <a href="mailto:pride.helphub@gmail.com" className={`mt-4 inline-block ${linkCls}`}>
             pride.helphub@gmail.com
           </a>
+          <a href="https://www.instagram.com/pride.chat/" target="_blank" rel="noopener me" className={`mt-3 block ${linkCls}`}>
+            Instagram @pride.chat
+          </a>
         </div>
 
         <div>

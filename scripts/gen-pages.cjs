@@ -56,6 +56,7 @@ function page({ slug, title, description, h1, intro, sections, faq, breadcrumb, 
       name: 'Nexaflow Tech Private Limited',
       url: 'https://nexaflowtech.com',
       logo: `${SITE}/pride-logo.png`,
+      sameAs: ['https://www.instagram.com/pride.chat/'],
     },
     ...['Android', 'iOS'].map((os) => ({
       '@type': 'MobileApplication',
@@ -154,6 +155,7 @@ ${related && related.length ? `      <section class="related">
         <a class="brand" href="/"><img src="/pride-logo-96.png" alt="" width="24" height="24" />Pride</a>
         <p>Gay dating and chat for adults 18 and over.</p>
         <a href="mailto:pride.helphub@gmail.com">pride.helphub@gmail.com</a>
+        <a href="https://www.instagram.com/pride.chat/" rel="noopener me">Instagram @pride.chat</a>
       </div>
       <div>
         <p class="foot-title">Guides</p>
