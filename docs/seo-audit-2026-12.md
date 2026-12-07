@@ -204,3 +204,7 @@ These ship together with the uncommitted light redesign.
 
 - Social cards changed to `summary_large_image`, with `og:image:width` and `og:image:height`.
 - `pride-app-icon.png` is kept in place (no longer referenced) in case anything outside the site links to it.
+
+## 10. IndexNow (7 December 2026)
+- Key file: `public/1d396c9195c18945a1dacf1363a2877a.txt`, served at https://mypride.app/1d396c9195c18945a1dacf1363a2877a.txt. It is public by design, so don't delete it.
+- To notify Bing, Yandex and others (and so ChatGPT search, which uses Bing) after changing pages, use the claude-seo `indexnow_submit.py` script with `--host mypride.app --key 1d396c9195c18945a1dacf1363a2877a --key-location https://mypride.app/1d396c9195c18945a1dacf1363a2877a.txt`.
