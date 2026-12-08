@@ -180,6 +180,7 @@ const pages = [
   {
     slug: 'gay-dating-app-india',
     breadcrumb: 'Gay dating in India',
+    updated: '2026-12-08',
     title: 'Gay Dating App in India: Meet Gay, Bi & Queer Men | Pride',
     description: 'Pride is a gay dating app made in India. Meet gay, bi and queer people near you, match and chat free, with photo review and selfie verification.',
     h1: 'A gay dating app made in India',
@@ -220,15 +221,17 @@ const pages = [
       ['Is Pride free in India?', 'Yes. Making a profile, swiping, matching and chatting with your matches are free. Optional Plus and Gold plans are priced in rupees, and Android users in India can buy a one-time VIP Pass with UPI.'],
       ['Can I use Pride without anyone knowing?', 'Your profile shows only the photos and details you choose to add. Paid plans include incognito mode, and you can block anyone or delete your account at any time.'],
       ['Which cities does Pride work in?', 'Pride works anywhere in India, including Mumbai, Delhi, Bengaluru, Hyderabad, Chennai, Kolkata and Pune. It shows the members closest to you first.'],
+      ['Can I use Pride outside India?', 'Yes. Pride is not limited to India. Wherever you are, it shows the members closest to you, and prices are shown in your local currency. The VIP Pass with UPI is the only India-only option.'],
     ],
   },
   {
     slug: 'gay-chat-app',
     breadcrumb: 'Gay chat app',
+    updated: '2026-12-08',
     title: 'Gay Chat App: Chat with Gay, Bi & Queer People | Pride',
     description: 'Chat with gay, bi and queer people on Pride. Free chat with your matches, photos and voice messages, and Town Square group chat for the LGBTQ+ community.',
     h1: 'A gay chat app for real conversations',
-    intro: 'Pride is a chat app for gay, bi, trans and queer adults. Chat one to one with your matches, send photos and voice notes, and talk with the whole community in Town Square.',
+    intro: 'Pride is a gay chat app for Android and iPhone, for gay, bi, trans and queer adults wherever you live. Chat one to one with your matches, send photos and voice notes, and talk with the whole community in Town Square.',
     sections: [
       ['Chat with your matches, free', [
         p('When you and someone like each other, you match and your chat opens. Chatting with matches is free on every plan, with no message limits.'),
@@ -256,6 +259,7 @@ const pages = [
     ],
     faq: [
       ['Is there a free gay chat app?', 'Yes. Pride lets you chat with your matches for free with no message limits, on Android and iPhone. Free members can also send a few messages to people they haven\'t matched with.'],
+      ['Is Pride a gay chat app for Android or iPhone?', 'Both. Pride is on Google Play for Android and on the App Store for iPhone, with the same chat features on each.'],
       ['Can I send photos and voice messages on Pride?', 'Yes. You can send text, photos and voice messages in one-to-one chats, and photos in Town Square.'],
       ['What is Town Square on Pride?', 'Town Square is a public group chat for the whole Pride community, where you can talk, share photos and meet people before you match.'],
     ],
@@ -323,7 +327,7 @@ const pages = [
   {
     slug: 'lgbtq-dating-app',
     breadcrumb: 'LGBTQ+ dating app',
-    updated: '2026-12-07',
+    updated: '2026-12-08',
     title: 'LGBTQ+ Dating App for Gay, Bi, Trans & Queer People | Pride',
     description: 'Pride is an LGBTQ+ dating app for gay, lesbian, bi, trans, queer and non-binary adults. Match, chat free with matches and join Town Square.',
     h1: 'An LGBTQ+ dating app for the whole community',
@@ -341,6 +345,13 @@ const pages = [
       ['Say who you are, and find who you’re looking for', [
         p('Choose the identity that fits you: gay, lesbian, bisexual, trans, queer, non-binary, pansexual, top, bottom, versatile, side and more. In Explore you can filter by identity, age, distance and verified profiles, so you see the people you want to meet.'),
       ].join('\n')],
+      ['Dating, a relationship or friends', [
+        p('People join Pride for different reasons: a date, a serious relationship, or new friends. Say what you’re looking for in your bio, read other people’s before you like them, and use the chat to get to know someone before you meet.'),
+        p('The age filter in Explore lets you set the age range you want to see, whether you’re looking for someone your own age, older or younger.'),
+      ].join('\n')],
+      ['Wherever you live, or where you’re going', [
+        p('Pride shows the members closest to you first, in your city and country. Planning a trip? Travel mode on Pride Gold lets you set another city and see people there before you arrive.'),
+      ].join('\n')],
       ['Built for safety', [
         ul([
           'Adults only (18+), with a date-of-birth check at sign-up.',
@@ -357,13 +368,15 @@ const pages = [
     faq: [
       ['Is Pride only for gay men?', 'No. Pride is for gay, lesbian, bisexual, trans, queer, non-binary and questioning adults. You choose how you identify, and you can filter who you see by identity.'],
       ['Is Pride free?', 'Yes. Creating a profile, swiping, matching and chatting with your matches are free. Optional Plus and Gold subscriptions add more likes, more messages and other features.'],
+      ['Is Pride good for serious relationships?', 'Pride is for dating, relationships and friendships. Write what you’re looking for in your bio, read profiles before you like someone, and chat with your matches for free, with no message limit, to get to know them first.'],
+      ['Can I filter by age on Pride?', 'Yes. In Explore you can set a minimum and maximum age, along with identity, distance and verified profiles.'],
       ['Is Pride available in my country?', 'Pride is on Google Play for Android and on the App Store for iPhone. If you can see "Pride - Gay Dating & Chat" in your store, you can download it.'],
     ],
   },
   {
     slug: 'lesbian-dating-app',
     breadcrumb: 'Lesbian dating',
-    updated: '2026-12-07',
+    updated: '2026-12-08',
     title: 'Lesbian Dating App: Meet Lesbian, Bi & Queer Women | Pride',
     description: 'Meet lesbian, bi and queer women on Pride. Filter by identity, match and chat free, with photo review and selfie verification. Android and iPhone.',
     h1: 'Lesbian dating on Pride',
@@ -374,7 +387,7 @@ const pages = [
         p('Pride is open to the whole LGBTQ+ community, not only women. To see the people you want to meet, set your identity on your profile and use the identity filter in Explore.'),
         ul([
           'Set your identity to lesbian, bisexual, queer, pansexual or another term that fits.',
-          'In Explore, filter by identity, age and distance, or show verified profiles only.',
+          'In Explore, filter by identity, age range and distance, or show verified profiles only.',
           'Like someone and if they like you back, it is a match and your chat opens.',
         ]),
       ].join('\n')],
@@ -389,6 +402,8 @@ const pages = [
       ['Is Pride a women-only app?', 'No. Pride is for the whole LGBTQ+ community. Lesbian, bi and queer women can set their identity and use the identity filter in Explore to find each other.'],
       ['Can I hide from men on Pride?', 'You choose who you see with the filters in Explore. Anyone who bothers you can be blocked, and they can no longer see your profile or message you.'],
       ['Is Pride free for women?', 'Pride is free for everyone: profiles, swiping, matching and chatting with matches. Optional subscriptions add more likes, more messages and see who liked you.'],
+      ['Can I use Pride without paying?', 'Yes. You never need to pay to make a profile, swipe, match or chat with your matches, and there is no message limit with matches. A subscription is only needed for extras such as seeing who liked you.'],
+      ['Can I meet older or younger women on Pride?', 'Yes. Set the age range you want in the Explore filters. Everyone on Pride is 18 or older.'],
     ],
   },
   {
@@ -426,10 +441,10 @@ const pages = [
   {
     slug: 'lgbtq-community-app',
     breadcrumb: 'LGBTQ+ community',
-    updated: '2026-12-07',
-    title: 'LGBTQ+ Community App: Chat and Make Friends | Pride',
-    description: 'Talk with the LGBTQ+ community in Town Square, Pride’s public chat room. Share photos, make friends and meet queer people. Free on Android and iPhone.',
-    h1: 'An LGBTQ+ community app, not only dating',
+    updated: '2026-12-08',
+    title: 'LGBTQ+ Community App: Make Gay & Queer Friends | Pride',
+    description: 'Make gay, lesbian, trans and queer friends on Pride. Talk in Town Square, the public chat room, share photos and chat. Free on Android and iPhone.',
+    h1: 'Make LGBTQ+ friends, not only dates',
     intro: 'Not everyone on Pride is looking for a date. Town Square is a public chat room for the whole community, where you can talk, share photos and make friends.',
     related: ['/gay-chat-app', '/lgbtq-dating-app', '/trans-dating-app', '/lesbian-dating-app'],
     sections: [
@@ -441,8 +456,9 @@ const pages = [
         ]),
         p('Town Square follows our <a href="/community-guidelines">community guidelines</a>. Any message can be reported, and anyone can be blocked.'),
       ].join('\n')],
-      ['Make friends nearby', [
+      ['Make gay and queer friends nearby', [
         p('Explore shows members near you, with people who are online now at the top. Say you’re looking for friends in your bio, start a chat and see where it goes.'),
+        p('New in town, or the only out person you know where you live? Town Square and one-to-one chat let you talk with LGBTQ+ people near you and in other countries.'),
       ].join('\n')],
       ['A safer space', [
         ul([
@@ -455,6 +471,7 @@ const pages = [
     ],
     faq: [
       ['Can I use Pride just to make friends?', 'Yes. Many people use Town Square, the public chat room, and one-to-one chat to talk and make friends, not only to date.'],
+      ['Is there an app to make gay friends?', 'Pride is a dating and community app where gay, lesbian, bi, trans and queer adults also make friends. Talk in Town Square, the public chat room, or start a one-to-one chat with people near you.'],
       ['What is Town Square?', 'Town Square is a public group chat for the whole Pride community, where you can post messages and photos and reply to others.'],
     ],
   },
