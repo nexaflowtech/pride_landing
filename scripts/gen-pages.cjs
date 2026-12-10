@@ -409,33 +409,62 @@ const pages = [
   {
     slug: 'trans-dating-app',
     breadcrumb: 'Trans and non-binary dating',
-    updated: '2026-12-07',
+    article: true,
+    updated: '2026-12-10',
     title: 'Trans and Non-Binary Dating App: Meet and Chat | Pride',
-    description: 'A dating and chat app where trans and non-binary people can meet, match and chat. Choose how you identify, filter by identity, block and report. 18+.',
+    description: 'Date as a trans or non-binary person on Pride: set your identity, put pronouns in your bio, filter who you see, and block or report. 18+.',
     h1: 'Trans and non-binary dating on Pride',
-    intro: 'Pride is an LGBTQ+ dating and chat app where trans and non-binary people can say who they are, meet people who are open to them, and chat safely.',
+    intro: 'Pride is a dating and chat app for the whole LGBTQ+ community, including trans and non-binary adults. This page explains how identity works in the app, how to find each other, and how to stay in control of what you share.',
     related: ['/lgbtq-dating-app', '/lesbian-dating-app', '/lgbtq-community-app', '/gay-dating-safety-tips'],
     sections: [
-      ['Say who you are', [
-        p('Choose trans, non-binary, queer or another identity on your profile, and add a bio in your own words. People can filter Explore by identity, so the people who find you are looking for someone like you.'),
-      ].join('\n')],
-      ['Safety comes first', [
+      ['How identity works on Pride', [
+        p('When you make your profile, you choose one identity from the list: trans, non-binary, gay, lesbian, bisexual, queer, pansexual, top, bottom, versatile, side or other. It appears on your profile, and other members can filter by it in Explore.'),
         ul([
-          'Our community guidelines don’t allow hate, harassment or transphobia. Report it from any profile or chat and our moderation team reviews it.',
-          'Block someone and they can no longer see your profile or message you.',
-          'Every photo is checked by a moderator before it is shown. Nudity is not allowed.',
-          'Get a verified badge with a selfie check, and look for it on the people you talk to.',
-          'Incognito mode on paid plans lets you browse without appearing to others.',
+          'You can change your identity at any time in Edit profile. Nothing is fixed at sign-up.',
+          'Pride has no separate pronouns field yet. Most members add pronouns at the start of their bio, for example “she/her” or “they/them”.',
+          'If no option fits, choose “other” and say it in your own words in your bio.',
         ]),
-        p('Read our <a href="/community-guidelines">community guidelines</a> and <a href="/gay-dating-safety-tips">dating safety tips</a>.'),
       ].join('\n')],
-      ['Match, chat and find community', [
-        p('Swipe, match and chat with your matches for free, with photos and voice notes. Town Square, the public chat room, is a place to talk with the wider community, make friends and get to know people before you match.'),
+      ['Finding each other', [
+        p('In Explore, open the filters and choose trans or non-binary to see members who use that identity. You can add an age range and a distance, or show verified profiles only.'),
+        p('If you are not trans yourself and want to meet trans or non-binary people, the same filter works for you. Read their bio first, use the name and pronouns they give, and treat them as you would anyone else you like. Questions about bodies, surgery or medical history are not an opening line.'),
+      ].join('\n')],
+      ['You decide what to share, and when', [
+        p('Some trans people put it on their profile from the start, so everyone who matches already knows. Others prefer to tell someone once they have chatted for a while. Both are your choice.'),
+        ul([
+          'Your profile shows only the photos and details you add. Your date of birth is used for the age check, and only your age is shown.',
+          'Incognito mode on Plus and Gold lets you browse without appearing to others.',
+          'Delete your account and data at any time from Settings.',
+        ]),
+        p('In places where being trans is risky, think about which photos you use and how much your bio says about where you live or work.'),
+      ].join('\n')],
+      ['When someone crosses a line', [
+        p('Our <a href="/community-guidelines">community guidelines</a> do not allow harassment, or discrimination based on gender identity or sexual orientation. Deliberately misgendering someone, or sending messages that treat them as a fetish, is harassment: report it.'),
+        ul([
+          '<strong>Block</strong> someone and they can no longer see your profile or message you.',
+          '<strong>Report</strong> a profile, a chat or a Town Square message. Our moderation team reviews every report and can remove accounts.',
+        ]),
+      ].join('\n')],
+      ['Safety before and when you meet', [
+        ul([
+          'Chat in the app first, and do a video call before meeting. It confirms the person matches their photos.',
+          'Look for the verified badge, which means a member passed a selfie check.',
+          'Meet somewhere public for the first time and tell a friend where you are going.',
+          'Be careful with anyone who asks for intimate photos early, or for money.',
+        ]),
+        p('More advice in our <a href="/gay-dating-safety-tips">dating safety tips</a>.'),
+      ].join('\n')],
+      ['Community, not only dating', [
+        p('Swipe, match and chat with your matches for free, with no message limit, and send photos and voice notes. Town Square, the public chat room, is a place to talk with the wider LGBTQ+ community, make friends and get to know people before you match. Read more about <a href="/lgbtq-community-app">making friends on Pride</a>.'),
       ].join('\n')],
     ],
     faq: [
       ['Can trans and non-binary people use Pride?', 'Yes. Pride is for all LGBTQ+ adults. You can choose trans, non-binary or another identity on your profile, and others can filter by identity in Explore.'],
-      ['What happens if someone is transphobic to me?', 'Block them so they can no longer see you or message you, and report them from their profile or the chat. Hate and harassment break our community guidelines, and reports are reviewed by our moderation team.'],
+      ['Can I add my pronouns on Pride?', 'There is no separate pronouns field yet. Add them at the start of your bio, for example “she/her” or “they/them”, so people see them on your profile.'],
+      ['Can I change my identity after I sign up?', 'Yes. Open Edit profile and choose a different identity at any time.'],
+      ['How do I find trans people on Pride?', 'In Explore, open the filters and choose trans or non-binary as the identity. You can also set an age range, a distance, or show verified profiles only.'],
+      ['Do I have to tell matches that I am trans?', 'That is your choice. Some people say it on their profile, others tell a match after chatting for a while. Pride never shares anything you have not added to your profile.'],
+      ['What happens if someone is transphobic to me?', 'Block them, and report them from their profile or the chat. Hate and harassment break our community guidelines, and reports are reviewed by our moderation team.'],
     ],
   },
   {
