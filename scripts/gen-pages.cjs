@@ -23,7 +23,14 @@ const NAV = [
   ['/gay-dating-conversation-starters', 'Conversation starters'],
   ['/bisexual-dating-app', 'Bisexual dating'],
   ['/private-lgbtq-dating-app', 'Private dating'],
+  ['/lgbtq-travel-dating-app', 'Travel dating'],
+  ['/grindr-alternative', 'Grindr alternative'],
+  ['/is-gay-dating-legal-in-india', 'Is gay dating legal in India?'],
+  ['/spot-fake-profiles-dating-scams', 'Fake profiles and scams'],
+  ['/guides', 'All guides'],
 ];
+
+const table = (head, rows) => `        <div class="table-wrap"><table>\n          <thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead>\n          <tbody>\n${rows.map((r) => `            <tr>${r.map((c, i) => (i === 0 ? `<th scope="row">${c}</th>` : `<td>${c}</td>`)).join('')}</tr>`).join('\n')}\n          </tbody>\n        </table></div>`;
 
 const APPLE_SVG = '<svg class="store-logo apple" viewBox="0 0 384 512" aria-hidden="true" fill="currentColor"><path d="M319.1 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7-55.8 .9-115.1 44.5-115.1 133.2 0 26.2 4.8 53.3 14.4 81.2 12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zM262.5 104.5c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>';
 const PLAY_SVG = '<svg class="store-logo" viewBox="0 0 512 512" aria-hidden="true"><path fill="#4285F4" d="M72 36c-6 6-9 15-9 27v386c0 12 3 21 9 27l2 2 216-216v-5L74 34z"/><path fill="#FBBC04" d="M362 330l-72-72v-5l72-72 2 1 85 49c24 14 24 36 0 50l-85 48z"/><path fill="#EA4335" d="M364 329l-74-74L72 476c8 9 22 10 37 1l255-148"/><path fill="#34A853" d="M364 182L109 36c-15-9-29-8-37 1l218 218z"/></svg>';
@@ -118,14 +125,14 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2)
     <div class="wrap head-row">
       <a class="brand" href="/"><img src="/pride-logo-96.png" alt="" width="28" height="28" />Pride</a>
       <nav class="head-links" aria-label="Main">
-        <a href="/#features">Features</a><a href="/#safety">Safety</a><a href="/#plans">Plans</a><a href="/#faq">FAQ</a>
+        <a href="/#features">Features</a><a href="/#safety">Safety</a><a href="/#plans">Plans</a><a href="/guides">Guides</a><a href="/#faq">FAQ</a>
       </nav>
       <div class="head-actions">
         ${storeBtns("stores-sm head-stores")}
         <details class="menu">
           <summary aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
           <div class="menu-panel">
-            <a href="/#features">Features</a><a href="/#safety">Safety</a><a href="/#plans">Plans</a><a href="/#faq">FAQ</a>
+            <a href="/#features">Features</a><a href="/#safety">Safety</a><a href="/#plans">Plans</a><a href="/guides">Guides</a><a href="/#faq">FAQ</a>
             ${storeBtns("menu-stores")}
           </div>
         </details>
@@ -184,7 +191,7 @@ const pages = [
     slug: 'gay-dating-app-india',
     breadcrumb: 'Gay dating in India',
     updated: '2026-12-11',
-    related: ['/lgbtq-dating-app', '/private-lgbtq-dating-app', '/lesbian-dating-app', '/trans-dating-app', '/gay-dating-safety-tips'],
+    related: ['/is-gay-dating-legal-in-india', '/spot-fake-profiles-dating-scams', '/grindr-alternative', '/private-lgbtq-dating-app', '/lesbian-dating-app', '/trans-dating-app', '/gay-dating-safety-tips'],
     title: 'Gay Dating App in India: Meet Gay, Bi & Queer Men | Pride',
     description: 'Pride is a gay dating app made in India. Meet gay, bi and queer people near you, match and chat free, with photo review and selfie verification.',
     h1: 'A gay dating app made in India',
@@ -213,7 +220,20 @@ const pages = [
       ].join('\n')],
       ['Is gay dating legal in India?', [
         p('Yes. In September 2018 the Supreme Court of India decriminalised same-sex relationships between consenting adults in <em>Navtej Singh Johar v. Union of India</em>, reading down Section 377. Same-sex marriage is not legally recognised in India yet.'),
-        p('Being legal does not always mean being safe. Read our <a href="/gay-dating-safety-tips">safety tips for gay dating</a> before meeting someone new.'),
+        p('Being legal does not always mean being safe. Read our full guide, <a href="/is-gay-dating-legal-in-india">is gay dating legal in India?</a>, and our <a href="/gay-dating-safety-tips">safety tips for gay dating</a> before meeting someone new.'),
+      ].join('\n')],
+      ['Indian LGBTQ+ dating apps in 2026: how they compare', [
+        p('Many "best gay dating apps in India" lists were written in 2018 to 2021, and some of the Indian apps they recommend are no longer easy to find. Here is where the main apps stood when we checked in December 2026.'),
+        table(['App', 'Where it is from', 'Status in December 2026', 'Chat']
+          , [
+            ['Pride', 'India', 'Active on Google Play and the App Store, updated regularly.', 'Free and unlimited with your matches. Rupee plans, and a one-time UPI VIP Pass on Android.'],
+            ['RainbowLuv', 'India (Matrimony.com)', 'Active. Rated 3.0 on Google Play and 1.4 on the Indian App Store.', 'Matchmaking for long-term relationships. Chatting needs a paid membership.'],
+            ['Delta', 'India', 'Launched in 2018. We could not find it on Google Play.', 'Not available to check.'],
+            ['As You Are (AYA)', 'India', 'Android only. The latest version on APKPure is from May 2023, and we could not find it on Google Play.', 'Not available to check.'],
+            ['Grindr, ROMEO, Hornet, Taimi', 'Outside India', 'Active, with large international user bases.', 'Free plans with paid upgrades. Some paid tiers cost much more in India; Taimi Gold was ₹1,799 to ₹2,299 on the Indian App Store.'],
+          ]),
+        p('If you are moving from an app that has stopped updating, or one that charges before you can reply to a match, Pride lets you match and chat for free. Coming from an international app? See <a href="/grindr-alternative">how Pride compares with Grindr and other apps</a>.'),
+        p('<span class="note">Ratings, prices and availability change. We checked the Google Play and App Store listings in December 2026. If something here is out of date, email <a href="mailto:pride.helphub@gmail.com">pride.helphub@gmail.com</a> and we will correct it.</span>'),
       ].join('\n')],
       ['Free and paid plans, with Indian pricing', [
         p('Creating a profile, swiping, matching and chatting with your matches are free, with no message limits for matches. Free members get 10 likes a day and can start 5 chats with people they haven\'t matched with.'),
@@ -238,6 +258,8 @@ const pages = [
       ['Is Pride free in India?', 'Yes. Making a profile, swiping, matching and chatting with your matches are free. Optional Plus and Gold plans are priced in rupees, and Android users in India can buy a one-time VIP Pass with UPI.'],
       ['Can I use Pride without anyone knowing?', 'Your profile shows only the photos and details you choose to add. Paid plans include incognito mode, and you can block anyone or delete your account at any time.'],
       ['Is there an Indian-made LGBTQ+ dating app?', 'Yes. Pride is made in India, for gay, lesbian, bi, trans and queer adults. It is free on Android and iPhone and priced in rupees.'],
+      ['What happened to the Delta and As You Are apps?', 'When we checked in December 2026, neither Delta nor As You Are (AYA) appeared on Google Play, and the latest AYA version on APKPure was from May 2023. Pride is an active Indian-made alternative on Android and iPhone.'],
+      ['Is there a RainbowLuv alternative with free chat?', 'Yes. On Pride, chatting with your matches is free and unlimited on every plan. RainbowLuv focuses on matchmaking and asks for a paid membership to chat.'],
       ['Can I pay for Pride with UPI?', 'Yes. On Android in India you can buy a VIP Pass with a one-time UPI payment that doesn\'t renew on its own. Plus and Gold are monthly plans priced in rupees.'],
       ['How do I avoid dating app scams in India?', 'Do a video call before meeting, meet somewhere public, tell a friend, and never pay anyone who threatens you. Report threats at cybercrime.gov.in or call 1930.'],
       ['Which cities does Pride work in?', 'Pride works anywhere in India, including Mumbai, Delhi, Bengaluru, Hyderabad, Chennai, Kolkata and Pune. It shows the members closest to you first.'],
@@ -306,6 +328,8 @@ const pages = [
     slug: 'gay-dating-safety-tips',
     breadcrumb: 'Safety tips',
     article: true,
+    updated: '2026-12-11',
+    related: ['/spot-fake-profiles-dating-scams', '/private-lgbtq-dating-app', '/is-gay-dating-legal-in-india', '/gay-dating-conversation-starters', '/guides'],
     title: 'Gay Dating Safety Tips: Online and When You Meet | Pride',
     description: 'Practical safety tips for gay, bi and queer people using dating apps: spotting fake profiles, avoiding blackmail and extortion scams, and meeting safely.',
     h1: 'Safety tips for gay dating',
@@ -346,6 +370,7 @@ const pages = [
           'Pushes for intimate photos early or wants to meet somewhere isolated.',
           'Their story changes, or their photos look like a model\'s.',
         ]),
+        p('For more warning signs and the scams reported most often in India, read <a href="/spot-fake-profiles-dating-scams">how to spot fake profiles and dating app scams</a>.'),
       ].join('\n')],
       ['How Pride helps keep you safe', [
         ul([
@@ -370,7 +395,7 @@ const pages = [
     description: 'Pride is an LGBTQ+ dating app for gay, lesbian, bi, trans, queer and non-binary adults. Match, chat free with matches and join Town Square.',
     h1: 'An LGBTQ+ dating app for the whole community',
     intro: 'Pride is a dating and chat app for gay, lesbian, bisexual, trans, queer and non-binary adults. Swipe, match, chat and meet the community in Town Square, on Android and iPhone.',
-    related: ['/gay-chat-app', '/lesbian-dating-app', '/trans-dating-app', '/lgbtq-community-app', '/gay-dating-conversation-starters', '/gay-dating-safety-tips'],
+    related: ['/gay-chat-app', '/lesbian-dating-app', '/trans-dating-app', '/bisexual-dating-app', '/lgbtq-community-app', '/lgbtq-travel-dating-app', '/gay-dating-conversation-starters', '/gay-dating-safety-tips', '/guides'],
     sections: [
       ['How Pride works', [
         ul([
@@ -389,7 +414,7 @@ const pages = [
       ].join('\n')],
       ['Wherever you live, or where you’re going', [
         p('Pride shows the members closest to you first, in your city and country, and you can set how far away people can be.'),
-        p('Planning a trip? Travel mode on Pride Gold lets you search for another city and see the people there as if you were already in town. Chat before you arrive, find out where the community meets, and switch back to your own location whenever you want.'),
+        p('Planning a trip? Travel mode on Pride Gold lets you search for another city and see the people there as if you were already in town. Chat before you arrive, find out where the community meets, and switch back to your own location whenever you want. More in our guide to <a href="/lgbtq-travel-dating-app">LGBTQ+ dating when you travel</a>.'),
       ].join('\n')],
       ['Built for safety', [
         ul([
@@ -718,6 +743,281 @@ const pages = [
       ['Can people find my phone number on Pride?', 'No. Your number is never shown on your profile, contact details are blocked in Town Square, and free members can share them only after matching.'],
       ['What should I do if someone threatens to out me?', 'Stop replying and don\'t pay. Keep screenshots, block and report them in the app, and report it to the police or your national cybercrime service. In India, use cybercrime.gov.in or call 1930.'],
     ],
+  },
+  {
+    slug: 'grindr-alternative',
+    breadcrumb: 'Grindr alternative',
+    updated: '2026-12-11',
+    title: 'Grindr Alternative for Dating, Chat & Friends | Pride',
+    description: 'Looking for a Grindr alternative? Pride is an LGBTQ+ app with swipe and Explore, free unlimited chat with matches, photo review and selfie verification.',
+    h1: 'A Grindr alternative for dating, chat and friends',
+    intro: 'Pride is a dating, chat and community app for gay, bi, trans and queer adults, on Android and iPhone. If you want verified profiles, free chat with your matches and a community that isn’t only about hookups, here is how it compares.',
+    related: ['/lgbtq-dating-app', '/gay-chat-app', '/gay-dating-app-india', '/lgbtq-community-app', '/gay-dating-safety-tips'],
+    sections: [
+      ['Why people look for an alternative to Grindr', [
+        p('Grindr is the biggest gay app in the world, and many people keep it. But they often try other apps too, for reasons like these:'),
+        ul([
+          'They want dates, relationships or friends, and not mainly hookups.',
+          'They want an app for the whole LGBTQ+ community, including lesbian, bi, trans and non-binary people.',
+          'They want to know the person matches their photos before they meet.',
+          'They are tired of ads in the free version, which come up again and again in recent Google Play reviews.',
+          'Paid plans priced for the US or Europe are expensive where they live.',
+        ]),
+      ].join('\n')],
+      ['What Pride does differently', [
+        table(['If you want', 'On Pride'], [
+          ['More than a grid of nearby profiles', 'Swipe and match, or browse Explore with people online now at the top. Both show the closest members first.'],
+          ['To find the people you’re looking for', 'Filter Explore by identity, age, distance and verified profiles. Identities include gay, lesbian, bi, trans, queer, non-binary, pansexual, top, bottom and versatile.'],
+          ['Free chat', 'Chat with your matches for free with no message limit, including photos and voice notes. Free members can also start 5 chats with people they haven’t matched with.'],
+          ['Real people', 'Every photo is reviewed by a moderator before others see it, with no nudity. A selfie check gives members a verified badge, and you can choose to see only verified profiles.'],
+          ['Community, not only dating', 'Town Square is a public group chat where you can talk to everyone and get to know people before you match.'],
+          ['Fair pricing', 'Plus and Gold are priced in your local currency. In India, Android users can buy a one-time VIP Pass with UPI that doesn’t renew on its own.'],
+        ]),
+      ].join('\n')],
+      ['Other apps people compare', [
+        p('People looking for a Grindr alternative usually look at these apps too. Here is what we found in their Google Play listings and reviews in December 2026:'),
+        ul([
+          '<strong>ROMEO</strong> (PlanetRomeo) is popular in Europe and India, with over 10 million Android downloads. It was rated 2.8 on Google Play, and reviews mention lists resetting while scrolling and problems with messages.',
+          '<strong>Hornet</strong> calls itself a queer social network. It was rated 3.4 on Google Play, and reviews complain about pop-up ads.',
+          '<strong>Taimi</strong> is an LGBTQ+ dating app. Reviews mention bots and fake profiles, and its Gold plan was ₹1,799 to ₹2,299 on the Indian App Store.',
+          '<strong>Blued</strong> is now called HeeSay on Google Play outside China.',
+        ]),
+        p('<span class="note">Ratings and prices change often. These were checked in December 2026.</span>'),
+      ].join('\n')],
+      ['An honest comparison', [
+        p('Grindr has far more members than Pride, so in many cities you will see more people there. Pride is newer and growing. Many people use more than one app. You can try Pride for free alongside the apps you already use and keep the one that works for you.'),
+      ].join('\n')],
+      ['Looking for a Grindr alternative in India?', [
+        p('Pride is made in India, priced in rupees and accepts UPI on Android. See <a href="/gay-dating-app-india">gay dating in India</a> for how it compares with Indian apps such as RainbowLuv, Delta and As You Are.'),
+      ].join('\n')],
+      ['Before you switch', [
+        p('Whatever app you use, do a video call before you meet, meet somewhere public and never send money to someone you met online. Our <a href="/spot-fake-profiles-dating-scams">guide to fake profiles and scams</a> lists the warning signs.'),
+        p('<span class="note">Grindr, ROMEO, Hornet, Taimi, Blued and HeeSay are trademarks of their owners. Pride is not affiliated with any of them.</span>'),
+      ].join('\n')],
+    ],
+    faq: [
+      ['What is a good alternative to Grindr?', 'It depends what you want. If you want verified profiles, free unlimited chat with your matches, filters for the whole LGBTQ+ community and a public group chat, Pride is free to try on Android and iPhone.'],
+      ['Is there a Grindr alternative in India?', 'Yes. Pride is made in India, free to use, priced in rupees, and lets Android users pay for a one-time VIP Pass with UPI.'],
+      ['Is Pride free like Grindr?', 'Yes. Making a profile, swiping, matching and chatting with your matches are free on Pride. Plus and Gold are optional paid plans.'],
+      ['Can I use Pride and Grindr at the same time?', 'Yes. Many people use more than one app. Pride is a separate app with its own profiles, so you can try it without leaving any other app.'],
+      ['Is Pride only for gay men?', 'No. Pride is for gay, lesbian, bi, trans, queer and non-binary adults, and you can filter who you see by identity.'],
+    ],
+  },
+  {
+    slug: 'lgbtq-travel-dating-app',
+    breadcrumb: 'Travel dating',
+    updated: '2026-12-11',
+    title: 'LGBTQ+ Travel Dating App: Meet People Before You Arrive | Pride',
+    description: 'Travelling? Travel mode on Pride Gold lets you see LGBTQ+ people in another city before you arrive, chat ahead and get local tips. Plus safety advice abroad.',
+    h1: 'LGBTQ+ dating when you travel',
+    intro: 'Going somewhere new for work or a holiday? Pride lets gay, bi, trans and queer travellers meet people in another city before they get there, and find the local community when they arrive.',
+    related: ['/lgbtq-dating-app', '/lgbtq-community-app', '/private-lgbtq-dating-app', '/gay-dating-safety-tips', '/spot-fake-profiles-dating-scams'],
+    sections: [
+      ['How travel mode works', [
+        ul([
+          'Turn on travel mode and search for the city you are visiting.',
+          'Swipe and browse Explore as if you were already there, with members in that city shown first.',
+          'Match and chat before you arrive, so you have people to meet, or someone to ask for advice.',
+          'Switch back to your real location whenever you want.',
+        ]),
+        p('Travel mode is part of Pride Gold. You don\'t need it once you arrive: Pride always shows the members closest to where you are.'),
+      ].join('\n')],
+      ['Get local tips before you go', [
+        p('Locals know which bars, cafés and events are welcoming, and which areas to avoid. Ask your matches, or post in Town Square, Pride’s public group chat, to ask the community for recommendations.'),
+        p('In Explore you can filter by distance, age, identity and verified profiles. If you want to see only people who have passed a selfie check, turn on the verified filter.'),
+      ].join('\n')],
+      ['Check the law where you are going', [
+        p('Laws on same-sex relationships and gender identity are very different from country to country. In some countries they are still a crime, and police or others use dating apps to find LGBTQ+ people.'),
+        ul([
+          'Before you go, check your government’s travel advice for LGBTQ+ travellers and the country maps from <a href="https://ilga.org" rel="noopener">ILGA World</a>.',
+          'Where it isn’t safe to be out, keep your profile discreet: no face photos and nothing that identifies you. Incognito mode on Plus and Gold keeps you out of swipe and Explore, except for people you have liked.',
+          'Be careful of profiles that push to meet quickly or in a private place. Do a video call first.',
+        ]),
+      ].join('\n')],
+      ['Meeting someone in a new city', [
+        ul([
+          'Meet in a busy public place the first time, not your hotel room or their home.',
+          'Tell a friend at home where you are going, and share your live location.',
+          'Know how you will get back to where you are staying, and keep money for a taxi.',
+          'Keep your passport and valuables locked away, not on you.',
+          'Save the local emergency number before you go out.',
+        ]),
+        p('More advice in our <a href="/gay-dating-safety-tips">gay dating safety tips</a>.'),
+      ].join('\n')],
+      ['How many people will I find?', [
+        p('Pride is newer than the biggest apps, and the number of members differs from city to city. Use travel mode a few days before your trip to see who is there. If it is quiet, Town Square is still a good place to ask questions and meet people.'),
+      ].join('\n')],
+    ],
+    faq: [
+      ['Is there a gay dating app with travel mode?', 'Yes. Travel mode on Pride Gold lets you search for another city, see the members there before you arrive, chat with them and then switch back to your own location.'],
+      ['Is travel mode free on Pride?', 'No. Travel mode is part of Pride Gold. Everything else you need to match and chat, including unlimited chat with matches, is free.'],
+      ['Can I use Pride in another country?', 'Yes. Pride works wherever you are and shows you the members closest to you. Prices are shown in your local currency.'],
+      ['How do I date safely abroad as an LGBTQ+ traveller?', 'Check the local law and your government’s travel advice before you go, keep your profile discreet where it isn’t safe to be out, do a video call before meeting, and meet in a public place.'],
+    ],
+  },
+  {
+    slug: 'is-gay-dating-legal-in-india',
+    breadcrumb: 'Is gay dating legal in India?',
+    article: true,
+    updated: '2026-12-11',
+    title: 'Is Gay Dating Legal in India? The Law in 2026 Explained | Pride',
+    description: 'Yes, gay dating is legal in India. What the Supreme Court decided on Section 377, marriage and trans rights, what the new criminal code says, and how to stay safe.',
+    h1: 'Is gay dating legal in India?',
+    intro: 'Yes. Since 2018, relationships between consenting adults of the same sex have been legal in India. Same-sex marriage is not recognised yet. Here is what the law says, what it doesn’t cover and how to protect yourself.',
+    related: ['/gay-dating-app-india', '/spot-fake-profiles-dating-scams', '/private-lgbtq-dating-app', '/trans-dating-app', '/gay-dating-safety-tips'],
+    sections: [
+      ['The short answer', [
+        ul([
+          'Dating, relationships and sex between consenting adults of the same sex are legal.',
+          'Using a gay or LGBTQ+ dating app is legal.',
+          'Same-sex marriage and adoption by same-sex couples are not legally recognised.',
+          'Trans people have the legal right to self-identify their gender.',
+          'The age of consent is 18, for everyone.',
+        ]),
+      ].join('\n')],
+      ['Section 377 and the 2018 judgment', [
+        p('For over 150 years, Section 377 of the Indian Penal Code made "carnal intercourse against the order of nature" a crime. It was used to harass and blackmail gay and bi men even when nobody was prosecuted.'),
+        p('On 6 September 2018, a five-judge bench of the Supreme Court ruled in <em>Navtej Singh Johar v. Union of India</em> that Section 377 was unconstitutional as far as it applied to consensual sex between adults. The court said sexual orientation is a natural part of who a person is and that LGBTQ+ people have the same rights to equality, dignity and privacy as everyone else.'),
+        p('The judgment built on <em>Justice K.S. Puttaswamy v. Union of India</em> (2017), in which the Supreme Court held that privacy is a fundamental right and that sexual orientation is part of it.'),
+      ].join('\n')],
+      ['The new criminal code since 2024', [
+        p('On 1 July 2024 the Bharatiya Nyaya Sanhita (BNS) replaced the Indian Penal Code. The BNS does not include an equivalent of Section 377, so consensual same-sex relationships between adults remain legal.'),
+        p('Crimes like extortion, criminal intimidation, sexual assault and sharing intimate images without consent are still crimes under the BNS and the IT Act, whoever the victim is. If someone blackmails you after meeting on a dating app, you can report it.'),
+      ].join('\n')],
+      ['Marriage and adoption', [
+        p('On 17 October 2023, in <em>Supriya Chakraborty v. Union of India</em>, the Supreme Court declined to recognise same-sex marriage, saying it was for Parliament to decide. The court did not give same-sex couples the right to adopt together. The central government said it would set up a committee to look at practical rights for queer couples, such as joint bank accounts and being named as a nominee.'),
+        p('So a same-sex couple can live together legally, but their relationship does not have the legal status of a marriage.'),
+      ].join('\n')],
+      ['Trans and non-binary people', [
+        p('In <em>NALSA v. Union of India</em> (2014), the Supreme Court recognised transgender people\'s right to self-identify their gender, including as a third gender. The Transgender Persons (Protection of Rights) Act, 2019 bans discrimination against trans people in education, jobs, healthcare and housing, and lets them apply for a certificate of identity.'),
+      ].join('\n')],
+      ['Protection from family and police harassment', [
+        p('High courts have repeatedly ordered police to protect adult same-sex couples who are threatened by their families. In 2021, in <em>S. Sushma v. Commissioner of Police</em>, the Madras High Court directed police not to harass LGBTQ+ people and to protect couples who ask for help.'),
+        p('If you are an adult and are being threatened for your relationship, you can ask the police for protection. LGBTQ+ legal aid groups and lawyers in many cities can help you do this.'),
+      ].join('\n')],
+      ['Legal, but still be careful', [
+        p('The law protects you, but blackmail and robbery through dating apps still happen in India. Criminals count on victims being too afraid of being outed to go to the police.'),
+        ul([
+          'Do a video call before you meet, and meet somewhere public the first time.',
+          'Don\'t share intimate photos or your address with someone you haven\'t met.',
+          'If anyone threatens you or asks for money, don\'t pay. Keep screenshots and report it at <a href="https://cybercrime.gov.in" rel="noopener">cybercrime.gov.in</a> or call 1930. In an emergency call 112.',
+        ]),
+        p('Read <a href="/spot-fake-profiles-dating-scams">how to spot fake profiles and dating app scams</a> for the warning signs, and <a href="/private-lgbtq-dating-app">how to date privately</a> if you aren\'t out.'),
+      ].join('\n')],
+      ['Not legal advice', [
+        p('<span class="note">This page is general information about Indian law as of December 2026, not legal advice. For your situation, speak to a lawyer.</span>'),
+      ].join('\n')],
+    ],
+    faq: [
+      ['Is gay dating legal in India?', 'Yes. Since the Supreme Court\'s 2018 judgment in Navtej Singh Johar v. Union of India, consensual relationships between adults of the same sex have been legal in India, and so is using a gay dating app.'],
+      ['Is Section 377 still in force?', 'No. The Supreme Court read it down in 2018 for consensual sex between adults, and since 1 July 2024 the Indian Penal Code has been replaced by the Bharatiya Nyaya Sanhita, which has no equivalent of Section 377.'],
+      ['Is same-sex marriage legal in India?', 'No. In October 2023 the Supreme Court declined to recognise same-sex marriage and left it to Parliament. Same-sex couples can live together legally, but their relationship is not recognised as a marriage.'],
+      ['What is the age of consent in India?', 'The age of consent in India is 18. Pride is for adults 18 and over only.'],
+      ['What should I do if someone blackmails me after meeting on a gay dating app?', 'Don\'t pay, stop replying and keep screenshots. Report the profile in the app, and report the crime at cybercrime.gov.in or by calling 1930. Extortion is a crime whoever the victim is.'],
+    ],
+  },
+  {
+    slug: 'spot-fake-profiles-dating-scams',
+    breadcrumb: 'Fake profiles and scams',
+    article: true,
+    updated: '2026-12-11',
+    title: 'How to Spot Fake Profiles and Gay Dating App Scams | Pride',
+    description: 'Signs of a fake profile on gay and LGBTQ+ dating apps, the scams reported most in India (robbery, sextortion, fake police, investment scams) and what to do.',
+    h1: 'How to spot fake profiles and dating app scams',
+    intro: 'Most people on dating apps are real. A few are not, and some of them target gay, bi and trans people because they expect victims to stay quiet. These are the signs to look for and the scams reported most often in India.',
+    related: ['/gay-dating-safety-tips', '/is-gay-dating-legal-in-india', '/private-lgbtq-dating-app', '/gay-dating-app-india'],
+    sections: [
+      ['Signs a profile may be fake', [
+        ul([
+          'Only one or two photos, or photos that look like a model shoot or a stock image.',
+          'A brand-new profile with an empty or very short bio.',
+          'Messages that feel copied and pasted, or that don\'t respond to what you said.',
+          'They won\'t do a video call, or the camera is always "broken".',
+          'They want to move to WhatsApp, Telegram or another app straight away.',
+          'They say they live nearby but are "away for work", often abroad or on a ship.',
+          'They are very affectionate very quickly, and talk about love or a future together within days.',
+          'Their story changes: age, job or city doesn\'t stay the same.',
+        ]),
+      ].join('\n')],
+      ['How to check someone is real', [
+        ul([
+          '<strong>Video call first.</strong> It is the quickest check. Real people agree to it; most scammers make excuses.',
+          '<strong>Look for the verified badge.</strong> On Pride it means the member passed a selfie check. You can also filter Explore to show only verified profiles.',
+          '<strong>Reverse image search.</strong> Use Google Lens or another image search on their photos. If they appear under other names, it is a fake.',
+          '<strong>Ask about where they live.</strong> Someone local can answer simple questions about the area. A scammer often can\'t.',
+        ]),
+      ].join('\n')],
+      ['Scams reported in India', [
+        p('Police and newspapers in several Indian cities have reported these scams aimed at men on gay dating apps.'),
+        `        <h3>Meet-up robbery</h3>\n` + p('A profile invites you to meet at a flat or a quiet place. When you arrive, a group is waiting to rob you, beat you or film you, then demand more money not to share the video. Meet only in busy public places the first time, and tell a friend where you are going.'),
+        `        <h3>Sextortion on a video call</h3>\n` + p('Someone gets you on a video call and persuades you to undress, or records the call and edits it. They then threaten to send the video to your family, friends or employer unless you pay. Paying almost never ends it; they come back for more.'),
+        `        <h3>Fake police or "cyber cell"</h3>\n` + p('After a sextortion attempt, you get a call from someone claiming to be police, a "cyber cell" officer or a YouTube official, who says a complaint has been filed and you must pay to close the case or remove a video. Real police don\'t ask for money to drop a case.'),
+        `        <h3>Investment and crypto scams</h3>\n` + p('A friendly match chats for weeks, then tells you how much they earn from trading or crypto and offers to help you invest through an app or website. You see your "profits" grow, but you can never withdraw the money.'),
+        `        <h3>Emergencies, gifts and parcels</h3>\n` + p('Someone you haven\'t met needs money urgently: a hospital bill, a ticket to visit you, or customs fees for a gift they "sent". Never send money, gift cards or crypto to someone you haven\'t met.'),
+        `        <h3>Verification codes</h3>\n` + p('Someone asks you to share a code sent to your phone "to verify you are real". That code lets them take over your WhatsApp or another account. Never share one-time codes with anyone.'),
+      ].join('\n')],
+      ['If it happens to you', [
+        ul([
+          'Stop replying and don\'t pay. Paying usually leads to more demands.',
+          'Keep screenshots of the profile, the messages, phone numbers and any payment details.',
+          'Report and block the profile in the app, so it can be removed and others are protected.',
+          'Report it at <a href="https://cybercrime.gov.in" rel="noopener">cybercrime.gov.in</a> or call the national cyber crime helpline 1930. In an emergency call 112.',
+          'If someone has intimate images of you, <a href="https://stopncii.org" rel="noopener">StopNCII.org</a> can help stop them being shared on major platforms.',
+          'Tell someone you trust. You did nothing wrong, and dating as an LGBTQ+ adult is legal in India. Read <a href="/is-gay-dating-legal-in-india">is gay dating legal in India?</a>',
+        ]),
+      ].join('\n')],
+      ['How Pride helps stop fake profiles', [
+        ul([
+          'Every photo is reviewed by a moderator before other members can see it.',
+          'Selfie verification gives real members a verified badge, and you can filter to see only verified profiles.',
+          'Phone numbers, emails and links are blocked in Town Square, and free members can share contact details only after matching. This makes it harder for scammers to move you to another app.',
+          'Report any profile or chat, and our moderation team reviews it.',
+        ]),
+        p('More advice in our <a href="/gay-dating-safety-tips">gay dating safety tips</a>.'),
+      ].join('\n')],
+    ],
+    faq: [
+      ['How do I know if a gay dating profile is fake?', 'Ask for a video call, look for a verified badge, and reverse-search their photos. Be careful if they refuse to show their face, move you to another app straight away, or ask for money.'],
+      ['What is sextortion on dating apps?', 'Sextortion is when someone records or fakes an intimate video or photo of you and threatens to share it unless you pay. Don\'t pay, keep evidence and report it at cybercrime.gov.in or call 1930.'],
+      ['Will the police help if I am gay?', 'Yes. Consensual same-sex relationships between adults are legal in India, and extortion and robbery are crimes whoever the victim is. You can report online crimes at cybercrime.gov.in or by calling 1930.'],
+      ['Someone says they are police and wants money to close a case. Is it real?', 'No. Real police don\'t ask for money to close a case or remove a video. It is a common follow-up to sextortion. Don\'t pay, and report the call at cybercrime.gov.in or 1930.'],
+      ['Does Pride verify profiles?', 'Yes. Every photo is reviewed by a moderator before others can see it, and members can pass a selfie check for a verified badge. You can filter Explore to show only verified profiles.'],
+    ],
+  },
+  {
+    slug: 'guides',
+    breadcrumb: 'Guides',
+    updated: '2026-12-11',
+    title: 'Guides to LGBTQ+ Dating, Chat, Safety and India | Pride',
+    description: 'All Pride guides in one place: LGBTQ+, gay, lesbian, bi and trans dating, chat and community, dating in India, travel, privacy and safety.',
+    h1: 'Guides',
+    intro: 'Everything we have written about dating, chat and staying safe as an LGBTQ+ adult, and how Pride works.',
+    sections: [
+      ['Dating on Pride', ul([
+        '<a href="/lgbtq-dating-app">LGBTQ+ dating app</a>: how Pride works for gay, lesbian, bi, trans, queer and non-binary adults.',
+        '<a href="/lesbian-dating-app">Lesbian dating</a>: meeting lesbian, bi and queer women.',
+        '<a href="/bisexual-dating-app">Bisexual dating</a>: dating as a bi or pan person.',
+        '<a href="/trans-dating-app">Trans and non-binary dating</a>: identity, filters and safety tools.',
+        '<a href="/lgbtq-travel-dating-app">Travel dating</a>: meeting people in another city with travel mode.',
+        '<a href="/grindr-alternative">Grindr alternative</a>: how Pride compares with Grindr, ROMEO, Hornet and Taimi.',
+      ])],
+      ['Chat and community', ul([
+        '<a href="/gay-chat-app">Gay chat app</a>: free chat with matches, voice notes and photos.',
+        '<a href="/lgbtq-community-app">LGBTQ+ community</a>: Town Square and making friends.',
+        '<a href="/gay-dating-conversation-starters">Conversation starters</a>: first messages that get replies.',
+      ])],
+      ['India', ul([
+        '<a href="/gay-dating-app-india">Gay dating in India</a>: Indian pricing, UPI and how Indian LGBTQ+ apps compare in 2026.',
+        '<a href="/is-gay-dating-legal-in-india">Is gay dating legal in India?</a>: Section 377, the new criminal code, marriage and trans rights.',
+      ])],
+      ['Safety and privacy', ul([
+        '<a href="/gay-dating-safety-tips">Gay dating safety tips</a>: online and when you meet.',
+        '<a href="/spot-fake-profiles-dating-scams">Fake profiles and scams</a>: warning signs and the scams reported most in India.',
+        '<a href="/private-lgbtq-dating-app">Private dating</a>: what others can see, incognito mode and keeping your number private.',
+        '<a href="/community-guidelines">Community guidelines</a>: what is and isn\'t allowed on Pride.',
+      ])],
+    ],
+    faq: [],
   },
   {
     slug: 'about',

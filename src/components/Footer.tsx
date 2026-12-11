@@ -11,6 +11,11 @@ const guides = [
   { label: 'Dating safety tips', href: '/gay-dating-safety-tips' },
   { label: 'Private dating', href: '/private-lgbtq-dating-app' },
   { label: 'Conversation starters', href: '/gay-dating-conversation-starters' },
+  { label: 'Travel dating', href: '/lgbtq-travel-dating-app' },
+  { label: 'Grindr alternative', href: '/grindr-alternative' },
+  { label: 'Is gay dating legal in India?', href: '/is-gay-dating-legal-in-india' },
+  { label: 'Fake profiles and scams', href: '/spot-fake-profiles-dating-scams' },
+  { label: 'All guides', href: '/guides' },
 ];
 
 const legal = [
