@@ -16,6 +16,7 @@ const guides = [
   { label: 'Is gay dating legal in India?', href: '/is-gay-dating-legal-in-india' },
   { label: 'Fake profiles and scams', href: '/spot-fake-profiles-dating-scams' },
   { label: 'All guides', href: '/guides' },
+  { label: 'Pride blog', href: '/blog' },
 ];
 
 const legal = [

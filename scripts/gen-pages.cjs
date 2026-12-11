@@ -28,12 +28,29 @@ const NAV = [
   ['/is-gay-dating-legal-in-india', 'Is gay dating legal in India?'],
   ['/spot-fake-profiles-dating-scams', 'Fake profiles and scams'],
   ['/guides', 'All guides'],
+  ['/blog', 'Pride blog'],
 ];
+
+const BLOG_POSTS = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'blogs.json'), 'utf8'));
+const RELATED_BLOGS = {
+  '/blog': 'Pride blog',
+  '/blog/coming-out-to-parents-india': "How to come out to your parents in India",
+  '/blog/selfie-verification-dating-apps': "What a verified badge means on a dating app",
+  '/blog/gay-first-date-ideas-india': "First date ideas for gay and queer couples in India",
+  '/blog/gay-dating-profile-bio-examples': "Dating profile bio examples that get replies",
+  '/blog/long-distance-lgbtq-relationships': "Long-distance LGBTQ+ relationships: how to make them work",
+  '/blog/pride-marches-india': "Pride marches in India: when and where they happen",
+  '/blog/lgbtq-helplines-support-india': "LGBTQ+ helplines and support in India",
+  '/blog/dating-app-ghosting': "Ghosted on a dating app? Why it happens and what to do",
+  '/blog/report-someone-on-a-dating-app': "How to report someone on a dating app, and what happens next",
+  '/blog/is-pride-app-legit': "Is the Pride app legit?",
+};
 
 const table = (head, rows) => `        <div class="table-wrap"><table>\n          <thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead>\n          <tbody>\n${rows.map((r) => `            <tr>${r.map((c, i) => (i === 0 ? `<th scope="row">${c}</th>` : `<td>${c}</td>`)).join('')}</tr>`).join('\n')}\n          </tbody>\n        </table></div>`;
 
 const APPLE_SVG = '<svg class="store-logo apple" viewBox="0 0 384 512" aria-hidden="true" fill="currentColor"><path d="M319.1 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7-55.8 .9-115.1 44.5-115.1 133.2 0 26.2 4.8 53.3 14.4 81.2 12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zM262.5 104.5c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>';
 const PLAY_SVG = '<svg class="store-logo" viewBox="0 0 512 512" aria-hidden="true"><path fill="#4285F4" d="M72 36c-6 6-9 15-9 27v386c0 12 3 21 9 27l2 2 216-216v-5L74 34z"/><path fill="#FBBC04" d="M362 330l-72-72v-5l72-72 2 1 85 49c24 14 24 36 0 50l-85 48z"/><path fill="#EA4335" d="M364 329l-74-74L72 476c8 9 22 10 37 1l255-148"/><path fill="#34A853" d="M364 182L109 36c-15-9-29-8-37 1l218 218z"/></svg>';
+const SEARCH_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>';
 const storeBtns = (cls = '') => `<div class="stores ${cls}"><a class="store" href="${PLAY}" rel="noopener" aria-label="Get it on Google Play">${PLAY_SVG}<span><small class="caps">Get it on</small><b>Google Play</b></span></a><a class="store" href="${IOS}" rel="noopener" aria-label="Download on the App Store">${APPLE_SVG}<span><small>Download on the</small><b>App Store</b></span></a></div>`;
 function page({ slug, title, description, h1, intro, sections, faq, breadcrumb, article, related, updated = DEFAULT_UPDATED, noindex }) {
   const url = `${SITE}/${slug}`;
@@ -116,6 +133,7 @@ function page({ slug, title, description, h1, intro, sections, faq, breadcrumb, 
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="/guides.css" />
+  <script defer src="/blog-search.js"></script>
   <script type="application/ld+json">
 ${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2)}
   </script>
@@ -125,14 +143,36 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2)
     <div class="wrap head-row">
       <a class="brand" href="/"><img src="/pride-logo-96.png" alt="" width="28" height="28" />Pride</a>
       <nav class="head-links" aria-label="Main">
-        <a href="/#features">Features</a><a href="/#safety">Safety</a><a href="/#plans">Plans</a><a href="/guides">Guides</a><a href="/#faq">FAQ</a>
+        <a href="/#features">Features</a><a href="/#safety">Safety</a><a href="/#plans">Plans</a><a href="/guides"${slug === 'guides' ? ' aria-current="page"' : ''}>Guides</a><a href="/blog">Blog</a><a href="/#faq">FAQ</a>
       </nav>
       <div class="head-actions">
+        <div class="head-search" data-blog-search>
+          <button type="button" class="search-trigger" aria-label="Search Pride blog" aria-expanded="false" data-search-toggle>
+            ${SEARCH_SVG}
+            <span class="search-trigger-label">Search blog</span>
+            <kbd class="search-kbd">/</kbd>
+          </button>
+          <div class="search-popover" hidden data-search-popover>
+            <form class="search-form" role="search" action="/blog" method="get" data-search-form>
+              ${SEARCH_SVG}
+              <input type="search" name="q" placeholder="Search Pride blog topics..." aria-label="Search Pride blog" autocomplete="off" data-search-input />
+              <button type="button" class="search-close" aria-label="Close blog search" data-search-close>&times;</button>
+            </form>
+            <div class="search-results" data-search-results role="region" aria-live="polite"></div>
+          </div>
+        </div>
         ${storeBtns("stores-sm head-stores")}
         <details class="menu">
           <summary aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
           <div class="menu-panel">
-            <a href="/#features">Features</a><a href="/#safety">Safety</a><a href="/#plans">Plans</a><a href="/guides">Guides</a><a href="/#faq">FAQ</a>
+            <div class="menu-search" data-blog-search-mobile>
+              <form class="search-form" role="search" action="/blog" method="get" data-search-form-mobile>
+                ${SEARCH_SVG}
+                <input type="search" name="q" placeholder="Search Pride blog..." aria-label="Search Pride blog" autocomplete="off" data-search-input-mobile />
+              </form>
+              <div class="search-results" data-search-results-mobile role="region" aria-live="polite"></div>
+            </div>
+            <a href="/#features">Features</a><a href="/#safety">Safety</a><a href="/#plans">Plans</a><a href="/guides">Guides</a><a href="/blog">Blog</a><a href="/#faq">FAQ</a>
             ${storeBtns("menu-stores")}
           </div>
         </details>
@@ -154,7 +194,7 @@ ${faqHtml}
       </section>
 ${related && related.length ? `      <section class="related">
         <h2>Related</h2>
-        <ul>${related.map((r) => { const n = NAV.find(([h]) => h === r); return `<li><a href="${r}">${n ? n[1] : r}</a></li>`; }).join('')}</ul>
+        <ul>${related.map((r) => { const n = NAV.find(([h]) => h === r); const label = RELATED_BLOGS[r] || (n ? n[1] : r); return `<li><a href="${r}">${label}</a></li>`; }).join('')}</ul>
       </section>` : ''}
       ${noindex ? '' : `<p class="updated">Last updated ${longDate(UPDATED)}</p>`}
     </article>
@@ -191,7 +231,7 @@ const pages = [
     slug: 'gay-dating-app-india',
     breadcrumb: 'Gay dating in India',
     updated: '2026-12-11',
-    related: ['/is-gay-dating-legal-in-india', '/spot-fake-profiles-dating-scams', '/grindr-alternative', '/private-lgbtq-dating-app', '/lesbian-dating-app', '/trans-dating-app', '/gay-dating-safety-tips'],
+    related: ['/is-gay-dating-legal-in-india', '/spot-fake-profiles-dating-scams', '/grindr-alternative', '/private-lgbtq-dating-app', '/lesbian-dating-app', '/trans-dating-app', '/gay-dating-safety-tips', '/blog/gay-first-date-ideas-india'],
     title: 'Gay Dating App in India: Meet Gay, Bi & Queer Men | Pride',
     description: 'Pride is a gay dating app made in India. Meet gay, bi and queer people near you, match and chat free, with photo review and selfie verification.',
     h1: 'A gay dating app made in India',
@@ -274,7 +314,7 @@ const pages = [
     description: 'Chat with gay, bi and queer people on Pride. Free chat with your matches, photos and voice messages, and Town Square group chat for the LGBTQ+ community.',
     h1: 'A gay chat app for real conversations',
     intro: 'Pride is a gay chat app for Android and iPhone, for gay, bi, trans and queer adults wherever you live. Chat one to one with your matches, send photos and voice notes, and talk with the whole community in Town Square.',
-    related: ['/gay-dating-conversation-starters', '/lgbtq-dating-app', '/lgbtq-community-app', '/gay-dating-safety-tips'],
+    related: ['/gay-dating-conversation-starters', '/lgbtq-dating-app', '/lgbtq-community-app', '/gay-dating-safety-tips', '/blog/dating-app-ghosting'],
     sections: [
       ['How chat works on Pride', [
         ul([
@@ -329,7 +369,7 @@ const pages = [
     breadcrumb: 'Safety tips',
     article: true,
     updated: '2026-12-11',
-    related: ['/spot-fake-profiles-dating-scams', '/private-lgbtq-dating-app', '/is-gay-dating-legal-in-india', '/gay-dating-conversation-starters', '/guides'],
+    related: ['/spot-fake-profiles-dating-scams', '/private-lgbtq-dating-app', '/is-gay-dating-legal-in-india', '/gay-dating-conversation-starters', '/guides', '/blog/report-someone-on-a-dating-app'],
     title: 'Gay Dating Safety Tips: Online and When You Meet | Pride',
     description: 'Practical safety tips for gay, bi and queer people using dating apps: spotting fake profiles, avoiding blackmail and extortion scams, and meeting safely.',
     h1: 'Safety tips for gay dating',
@@ -395,7 +435,7 @@ const pages = [
     description: 'Pride is an LGBTQ+ dating app for gay, lesbian, bi, trans, queer and non-binary adults. Match, chat free with matches and join Town Square.',
     h1: 'An LGBTQ+ dating app for the whole community',
     intro: 'Pride is a dating and chat app for gay, lesbian, bisexual, trans, queer and non-binary adults. Swipe, match, chat and meet the community in Town Square, on Android and iPhone.',
-    related: ['/gay-chat-app', '/lesbian-dating-app', '/trans-dating-app', '/bisexual-dating-app', '/lgbtq-community-app', '/lgbtq-travel-dating-app', '/gay-dating-conversation-starters', '/gay-dating-safety-tips', '/guides'],
+    related: ['/gay-chat-app', '/lesbian-dating-app', '/trans-dating-app', '/bisexual-dating-app', '/lgbtq-community-app', '/lgbtq-travel-dating-app', '/gay-dating-conversation-starters', '/gay-dating-safety-tips', '/guides', '/blog/is-pride-app-legit'],
     sections: [
       ['How Pride works', [
         ul([
@@ -455,7 +495,7 @@ const pages = [
     description: 'Meet lesbian, bi and queer women on Pride. Filter by identity, match and chat free, with photo review and selfie verification. Android and iPhone.',
     h1: 'Lesbian dating on Pride',
     intro: 'Pride is an LGBTQ+ dating and chat app where lesbian, bi and queer women can meet, match and talk. Filter by identity so you see the people you’re looking for.',
-    related: ['/lgbtq-dating-app', '/trans-dating-app', '/lgbtq-community-app', '/gay-dating-safety-tips'],
+    related: ['/lgbtq-dating-app', '/trans-dating-app', '/lgbtq-community-app', '/gay-dating-safety-tips', '/blog/gay-dating-profile-bio-examples'],
     sections: [
       ['Find women who are looking for women', [
         p('Pride is open to the whole LGBTQ+ community, not only women. To see the people you want to meet, set your identity on your profile and use the identity filter in Explore.'),
@@ -489,7 +529,7 @@ const pages = [
     description: 'Date as a trans or non-binary person on Pride: set your identity, put pronouns in your bio, filter who you see, and block or report. 18+.',
     h1: 'Trans and non-binary dating on Pride',
     intro: 'Pride is a dating and chat app for the whole LGBTQ+ community, including trans and non-binary adults. This page explains how identity works in the app, how to find each other, and how to stay in control of what you share.',
-    related: ['/lgbtq-dating-app', '/lesbian-dating-app', '/lgbtq-community-app', '/gay-dating-safety-tips'],
+    related: ['/lgbtq-dating-app', '/lesbian-dating-app', '/lgbtq-community-app', '/gay-dating-safety-tips', '/blog/coming-out-to-parents-india'],
     sections: [
       ['How identity works on Pride', [
         p('When you make your profile, you choose one identity from the list: trans, non-binary, gay, lesbian, bisexual, queer, pansexual, top, bottom, versatile, side or other. It appears on your profile, and other members can filter by it in Explore.'),
@@ -549,7 +589,7 @@ const pages = [
     description: 'Make gay, lesbian, trans and queer friends on Pride. Talk in Town Square, the public chat room, share photos and chat. Free on Android and iPhone.',
     h1: 'Make LGBTQ+ friends, not only dates',
     intro: 'Not everyone on Pride is looking for a date. Town Square is a public chat room for the whole community, where you can talk, share photos and make friends.',
-    related: ['/gay-chat-app', '/lgbtq-dating-app', '/trans-dating-app', '/lesbian-dating-app'],
+    related: ['/gay-chat-app', '/lgbtq-dating-app', '/trans-dating-app', '/lesbian-dating-app', '/blog/pride-marches-india'],
     sections: [
       ['Town Square: one chat room for everyone', [
         ul([
@@ -587,7 +627,7 @@ const pages = [
     description: 'How to start a conversation on a gay dating app: openers that get replies, what to avoid, and how to keep the chat going until you meet.',
     h1: 'How to start a conversation on a gay dating app',
     intro: 'You matched. Now what? The first message decides whether a match turns into a conversation. Here is what works, what to skip, and how to move from chat to a first date.',
-    related: ['/gay-chat-app', '/lgbtq-dating-app', '/gay-dating-safety-tips', '/lgbtq-community-app'],
+    related: ['/gay-chat-app', '/lgbtq-dating-app', '/gay-dating-safety-tips', '/lgbtq-community-app', '/blog/gay-dating-profile-bio-examples'],
     sections: [
       ['Start with their profile, not "hi"', [
         p('"Hi" or "hey" gives the other person nothing to reply to. A message about something on their profile shows you actually looked, and it is easy to answer.'),
@@ -653,7 +693,7 @@ const pages = [
     description: 'Date as a bi or pan person on Pride. Set your identity, filter who you see, match and chat free with matches, and meet the community. 18+.',
     h1: 'Bisexual and pansexual dating on Pride',
     intro: 'Pride is a dating and chat app for the whole LGBTQ+ community, including bisexual and pansexual adults. Say who you are, choose who you want to see, and chat with your matches for free, on Android and iPhone.',
-    related: ['/lgbtq-dating-app', '/lesbian-dating-app', '/trans-dating-app', '/gay-chat-app'],
+    related: ['/lgbtq-dating-app', '/lesbian-dating-app', '/trans-dating-app', '/gay-chat-app', '/blog/coming-out-to-parents-india'],
     sections: [
       ['Say you\'re bi or pan, on your terms', [
         p('When you make your profile, choose bisexual or pansexual from the identity list. It appears on your profile, and you can change it at any time in Edit profile.'),
@@ -702,7 +742,7 @@ const pages = [
     description: 'How to date privately on Pride if you aren\'t out: what others can see, incognito mode, keeping your number private, and deleting your account.',
     h1: 'Private LGBTQ+ dating, if you aren\'t out',
     intro: 'Not everyone can be open about who they are, at home, at work or where they live. This page explains what other members can see on Pride, the privacy controls you have, and habits that keep your dating life private.',
-    related: ['/gay-dating-safety-tips', '/gay-dating-app-india', '/lgbtq-dating-app', '/trans-dating-app'],
+    related: ['/gay-dating-safety-tips', '/gay-dating-app-india', '/lgbtq-dating-app', '/trans-dating-app', '/blog/coming-out-to-parents-india'],
     sections: [
       ['What other members can see', [
         ul([
@@ -752,7 +792,7 @@ const pages = [
     description: 'Looking for a Grindr alternative? Pride is an LGBTQ+ app with swipe and Explore, free unlimited chat with matches, photo review and selfie verification.',
     h1: 'A Grindr alternative for dating, chat and friends',
     intro: 'Pride is a dating, chat and community app for gay, bi, trans and queer adults, on Android and iPhone. If you want verified profiles, free chat with your matches and a community that isn’t only about hookups, here is how it compares.',
-    related: ['/lgbtq-dating-app', '/gay-chat-app', '/gay-dating-app-india', '/lgbtq-community-app', '/gay-dating-safety-tips'],
+    related: ['/lgbtq-dating-app', '/gay-chat-app', '/gay-dating-app-india', '/lgbtq-community-app', '/gay-dating-safety-tips', '/blog/selfie-verification-dating-apps'],
     sections: [
       ['Why people look for an alternative to Grindr', [
         p('Grindr is the biggest gay app in the world, and many people keep it. But they often try other apps too, for reasons like these:'),
@@ -811,7 +851,7 @@ const pages = [
     description: 'Travelling? Travel mode on Pride Gold lets you see LGBTQ+ people in another city before you arrive, chat ahead and get local tips. Plus safety advice abroad.',
     h1: 'LGBTQ+ dating when you travel',
     intro: 'Going somewhere new for work or a holiday? Pride lets gay, bi, trans and queer travellers meet people in another city before they get there, and find the local community when they arrive.',
-    related: ['/lgbtq-dating-app', '/lgbtq-community-app', '/private-lgbtq-dating-app', '/gay-dating-safety-tips', '/spot-fake-profiles-dating-scams'],
+    related: ['/lgbtq-dating-app', '/lgbtq-community-app', '/private-lgbtq-dating-app', '/gay-dating-safety-tips', '/spot-fake-profiles-dating-scams', '/blog/long-distance-lgbtq-relationships'],
     sections: [
       ['How travel mode works', [
         ul([
@@ -864,7 +904,7 @@ const pages = [
     description: 'Yes, gay dating is legal in India. What the Supreme Court decided on Section 377, marriage and trans rights, what the new criminal code says, and how to stay safe.',
     h1: 'Is gay dating legal in India?',
     intro: 'Yes. Since 2018, relationships between consenting adults of the same sex have been legal in India. Same-sex marriage is not recognised yet. Here is what the law says, what it doesn’t cover and how to protect yourself.',
-    related: ['/gay-dating-app-india', '/spot-fake-profiles-dating-scams', '/private-lgbtq-dating-app', '/trans-dating-app', '/gay-dating-safety-tips'],
+    related: ['/gay-dating-app-india', '/spot-fake-profiles-dating-scams', '/private-lgbtq-dating-app', '/trans-dating-app', '/gay-dating-safety-tips', '/blog/lgbtq-helplines-support-india'],
     sections: [
       ['The short answer', [
         ul([
@@ -925,7 +965,7 @@ const pages = [
     description: 'Signs of a fake profile on gay and LGBTQ+ dating apps, the scams reported most in India (robbery, sextortion, fake police, investment scams) and what to do.',
     h1: 'How to spot fake profiles and dating app scams',
     intro: 'Most people on dating apps are real. A few are not, and some of them target gay, bi and trans people because they expect victims to stay quiet. These are the signs to look for and the scams reported most often in India.',
-    related: ['/gay-dating-safety-tips', '/is-gay-dating-legal-in-india', '/private-lgbtq-dating-app', '/gay-dating-app-india'],
+    related: ['/gay-dating-safety-tips', '/is-gay-dating-legal-in-india', '/private-lgbtq-dating-app', '/gay-dating-app-india', '/blog/selfie-verification-dating-apps'],
     sections: [
       ['Signs a profile may be fake', [
         ul([
@@ -1016,6 +1056,10 @@ const pages = [
         '<a href="/private-lgbtq-dating-app">Private dating</a>: what others can see, incognito mode and keeping your number private.',
         '<a href="/community-guidelines">Community guidelines</a>: what is and isn\'t allowed on Pride.',
       ])],
+      ['From the blog', ul([
+        ...BLOG_POSTS.map((b) => `<a href="/blog/${b.slug}">${esc(b.h1)}</a>`),
+        '<a href="/blog">All blog posts</a>',
+      ])],
     ],
     faq: [],
   },
@@ -1027,7 +1071,7 @@ const pages = [
     description: 'Pride is a dating, chat and community app for LGBTQ+ adults, made in India and used worldwide. What Pride is, how it stays safe and how to reach us.',
     h1: 'About Pride',
     intro: 'Pride is a dating, chat and community app for gay, lesbian, bi, trans, queer and non-binary adults. It is made by a small team in India and used in many countries on Android and iPhone.',
-    related: ['/lgbtq-dating-app', '/gay-chat-app', '/gay-dating-app-india', '/gay-dating-safety-tips'],
+    related: ['/lgbtq-dating-app', '/gay-chat-app', '/gay-dating-app-india', '/gay-dating-safety-tips', '/blog/is-pride-app-legit'],
     sections: [
       ['What Pride does', [
         ul([

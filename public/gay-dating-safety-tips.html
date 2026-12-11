@@ -22,6 +22,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="/guides.css" />
+  <script defer src="/blog-search.js"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -136,14 +137,36 @@
     <div class="wrap head-row">
       <a class="brand" href="/"><img src="/pride-logo-96.png" alt="" width="28" height="28" />Pride</a>
       <nav class="head-links" aria-label="Main">
-        <a href="/#features">Features</a><a href="/#safety">Safety</a><a href="/#plans">Plans</a><a href="/guides">Guides</a><a href="/#faq">FAQ</a>
+        <a href="/#features">Features</a><a href="/#safety">Safety</a><a href="/#plans">Plans</a><a href="/guides">Guides</a><a href="/blog">Blog</a><a href="/#faq">FAQ</a>
       </nav>
       <div class="head-actions">
+        <div class="head-search" data-blog-search>
+          <button type="button" class="search-trigger" aria-label="Search Pride blog" aria-expanded="false" data-search-toggle>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span class="search-trigger-label">Search blog</span>
+            <kbd class="search-kbd">/</kbd>
+          </button>
+          <div class="search-popover" hidden data-search-popover>
+            <form class="search-form" role="search" action="/blog" method="get" data-search-form>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" name="q" placeholder="Search Pride blog topics..." aria-label="Search Pride blog" autocomplete="off" data-search-input />
+              <button type="button" class="search-close" aria-label="Close blog search" data-search-close>&times;</button>
+            </form>
+            <div class="search-results" data-search-results role="region" aria-live="polite"></div>
+          </div>
+        </div>
         <div class="stores stores-sm head-stores"><a class="store" href="https://play.google.com/store/apps/details?id=com.nexaflowtech.pride" rel="noopener" aria-label="Get it on Google Play"><svg class="store-logo" viewBox="0 0 512 512" aria-hidden="true"><path fill="#4285F4" d="M72 36c-6 6-9 15-9 27v386c0 12 3 21 9 27l2 2 216-216v-5L74 34z"/><path fill="#FBBC04" d="M362 330l-72-72v-5l72-72 2 1 85 49c24 14 24 36 0 50l-85 48z"/><path fill="#EA4335" d="M364 329l-74-74L72 476c8 9 22 10 37 1l255-148"/><path fill="#34A853" d="M364 182L109 36c-15-9-29-8-37 1l218 218z"/></svg><span><small class="caps">Get it on</small><b>Google Play</b></span></a><a class="store" href="https://apps.apple.com/app/id6840616021" rel="noopener" aria-label="Download on the App Store"><svg class="store-logo apple" viewBox="0 0 384 512" aria-hidden="true" fill="currentColor"><path d="M319.1 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7-55.8 .9-115.1 44.5-115.1 133.2 0 26.2 4.8 53.3 14.4 81.2 12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zM262.5 104.5c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small>Download on the</small><b>App Store</b></span></a></div>
         <details class="menu">
           <summary aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
           <div class="menu-panel">
-            <a href="/#features">Features</a><a href="/#safety">Safety</a><a href="/#plans">Plans</a><a href="/guides">Guides</a><a href="/#faq">FAQ</a>
+            <div class="menu-search" data-blog-search-mobile>
+              <form class="search-form" role="search" action="/blog" method="get" data-search-form-mobile>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="search" name="q" placeholder="Search Pride blog..." aria-label="Search Pride blog" autocomplete="off" data-search-input-mobile />
+              </form>
+              <div class="search-results" data-search-results-mobile role="region" aria-live="polite"></div>
+            </div>
+            <a href="/#features">Features</a><a href="/#safety">Safety</a><a href="/#plans">Plans</a><a href="/guides">Guides</a><a href="/blog">Blog</a><a href="/#faq">FAQ</a>
             <div class="stores menu-stores"><a class="store" href="https://play.google.com/store/apps/details?id=com.nexaflowtech.pride" rel="noopener" aria-label="Get it on Google Play"><svg class="store-logo" viewBox="0 0 512 512" aria-hidden="true"><path fill="#4285F4" d="M72 36c-6 6-9 15-9 27v386c0 12 3 21 9 27l2 2 216-216v-5L74 34z"/><path fill="#FBBC04" d="M362 330l-72-72v-5l72-72 2 1 85 49c24 14 24 36 0 50l-85 48z"/><path fill="#EA4335" d="M364 329l-74-74L72 476c8 9 22 10 37 1l255-148"/><path fill="#34A853" d="M364 182L109 36c-15-9-29-8-37 1l218 218z"/></svg><span><small class="caps">Get it on</small><b>Google Play</b></span></a><a class="store" href="https://apps.apple.com/app/id6840616021" rel="noopener" aria-label="Download on the App Store"><svg class="store-logo apple" viewBox="0 0 384 512" aria-hidden="true" fill="currentColor"><path d="M319.1 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7-55.8 .9-115.1 44.5-115.1 133.2 0 26.2 4.8 53.3 14.4 81.2 12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zM262.5 104.5c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small>Download on the</small><b>App Store</b></span></a></div>
           </div>
         </details>
@@ -221,7 +244,7 @@
       </section>
       <section class="related">
         <h2>Related</h2>
-        <ul><li><a href="/spot-fake-profiles-dating-scams">Fake profiles and scams</a></li><li><a href="/private-lgbtq-dating-app">Private dating</a></li><li><a href="/is-gay-dating-legal-in-india">Is gay dating legal in India?</a></li><li><a href="/gay-dating-conversation-starters">Conversation starters</a></li><li><a href="/guides">All guides</a></li></ul>
+        <ul><li><a href="/spot-fake-profiles-dating-scams">Fake profiles and scams</a></li><li><a href="/private-lgbtq-dating-app">Private dating</a></li><li><a href="/is-gay-dating-legal-in-india">Is gay dating legal in India?</a></li><li><a href="/gay-dating-conversation-starters">Conversation starters</a></li><li><a href="/guides">All guides</a></li><li><a href="/blog/report-someone-on-a-dating-app">How to report someone on a dating app, and what happens next</a></li></ul>
       </section>
       <p class="updated">Last updated 11 December 2026</p>
     </article>
@@ -236,7 +259,7 @@
       </div>
       <div>
         <p class="foot-title">Guides</p>
-        <ul><li><a href="/lgbtq-dating-app">LGBTQ+ dating app</a></li><li><a href="/gay-chat-app">Gay chat app</a></li><li><a href="/lesbian-dating-app">Lesbian dating</a></li><li><a href="/trans-dating-app">Trans and non-binary dating</a></li><li><a href="/lgbtq-community-app">LGBTQ+ community</a></li><li><a href="/gay-dating-app-india">Gay dating in India</a></li><li><a href="/gay-dating-safety-tips" aria-current="page">Safety tips</a></li><li><a href="/gay-dating-conversation-starters">Conversation starters</a></li><li><a href="/bisexual-dating-app">Bisexual dating</a></li><li><a href="/private-lgbtq-dating-app">Private dating</a></li><li><a href="/lgbtq-travel-dating-app">Travel dating</a></li><li><a href="/grindr-alternative">Grindr alternative</a></li><li><a href="/is-gay-dating-legal-in-india">Is gay dating legal in India?</a></li><li><a href="/spot-fake-profiles-dating-scams">Fake profiles and scams</a></li><li><a href="/guides">All guides</a></li></ul>
+        <ul><li><a href="/lgbtq-dating-app">LGBTQ+ dating app</a></li><li><a href="/gay-chat-app">Gay chat app</a></li><li><a href="/lesbian-dating-app">Lesbian dating</a></li><li><a href="/trans-dating-app">Trans and non-binary dating</a></li><li><a href="/lgbtq-community-app">LGBTQ+ community</a></li><li><a href="/gay-dating-app-india">Gay dating in India</a></li><li><a href="/gay-dating-safety-tips" aria-current="page">Safety tips</a></li><li><a href="/gay-dating-conversation-starters">Conversation starters</a></li><li><a href="/bisexual-dating-app">Bisexual dating</a></li><li><a href="/private-lgbtq-dating-app">Private dating</a></li><li><a href="/lgbtq-travel-dating-app">Travel dating</a></li><li><a href="/grindr-alternative">Grindr alternative</a></li><li><a href="/is-gay-dating-legal-in-india">Is gay dating legal in India?</a></li><li><a href="/spot-fake-profiles-dating-scams">Fake profiles and scams</a></li><li><a href="/guides">All guides</a></li><li><a href="/blog">Pride blog</a></li></ul>
       </div>
       <div>
         <p class="foot-title">Legal</p>

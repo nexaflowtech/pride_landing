@@ -55,6 +55,20 @@ Prices depend on country and store and are shown in the app before purchase.
 - [All guides](https://mypride.app/guides): index of every guide
 - [About Pride](https://mypride.app/about): what Pride is, safety, contact, and apps with similar names that are not Pride
 
+## Blog
+
+- [Pride Blog](https://mypride.app/blog): articles on dating, coming out, safety and community
+- [How to come out to your parents in India](https://mypride.app/blog/coming-out-to-parents-india): A practical guide to coming out to Indian parents: when to do it, what to say, how families often react, marriage pressure, and where to get support.
+- [What a verified badge means on a dating app](https://mypride.app/blog/selfie-verification-dating-apps): How selfie verification works on dating apps, what a verified badge proves and what it doesn't, and how to get verified on Pride.
+- [First date ideas for gay and queer couples in India](https://mypride.app/blog/gay-first-date-ideas-india): Easy, safe first date ideas for gay, lesbian and queer people in India, from cafés and walks to museums and comedy nights, plus tips for staying discreet.
+- [Dating profile bio examples that get replies](https://mypride.app/blog/gay-dating-profile-bio-examples): Dating profile bio examples for gay, bi, lesbian and queer people, a simple formula for writing your own, and photo tips that get more matches.
+- [Long-distance LGBTQ+ relationships: how to make them work](https://mypride.app/blog/long-distance-lgbtq-relationships): How to make a long-distance gay, lesbian or queer relationship work: expectations, staying in touch, visits, meeting safely and money.
+- [Pride marches in India: when and where they happen](https://mypride.app/blog/pride-marches-india): A guide to queer pride marches in India: Kolkata, Delhi, Bengaluru, Mumbai, Chennai, Hyderabad and more, when they are usually held, and tips for going.
+- [LGBTQ+ helplines and support in India](https://mypride.app/blog/lgbtq-helplines-support-india): Where LGBTQ+ people in India can get help: emergency and cyber crime numbers, free mental health helplines, community organisations and support for parents.
+- [Ghosted on a dating app? Why it happens and what to do](https://mypride.app/blog/dating-app-ghosting): Why people ghost on dating apps, whether to send a follow-up, how to move on, and kind messages you can send instead of disappearing.
+- [How to report someone on a dating app, and what happens next](https://mypride.app/blog/report-someone-on-a-dating-app): When to report someone on a dating app, blocking vs reporting, what to report, how reporting works on Pride and when to call the police.
+- [Is the Pride app legit?](https://mypride.app/blog/is-pride-app-legit): Who makes the Pride dating app, how to make sure you have the real one, whether it is still active, how it keeps members safe and what it costs.
+
 ## Policies
 
 - [Community guidelines](https://mypride.app/community-guidelines)
