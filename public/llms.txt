@@ -1,6 +1,6 @@
 # Pride
 
-> Pride is a gay dating, chat and LGBTQ+ community app for gay, bisexual, lesbian, trans, queer and non-binary adults (18+). It is made by Nexaflow Tech Private Limited (India). It is used internationally and is available on Google Play for Android and on the Apple App Store for iPhone.
+> Pride is a gay dating, chat and LGBTQ+ community app for gay, bisexual, lesbian, trans, queer and non-binary adults (18+). It is made in India. It is used internationally and is available on Google Play for Android and on the Apple App Store for iPhone.
 
 Store name on the App Store: "Pride - Gay Dating & Chat". Android package: com.nexaflowtech.pride.
 
@@ -58,6 +58,3 @@ Prices depend on country and store and are shown in the app before purchase.
 - [Terms of service](https://mypride.app/terms)
 - [Contact](https://mypride.app/contact): pride.helphub@gmail.com
 
-## Company
-
-Nexaflow Tech Private Limited, India. https://nexaflowtech.com

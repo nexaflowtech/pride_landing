@@ -19,7 +19,7 @@ export const LEGAL_ROUTES: RouteMeta[] = [
     path: '/privacy',
     title: 'Privacy Policy | Pride - Gay Dating & Chat App',
     description:
-      'How Pride, by Nexaflow Tech Private Limited, collects, uses, shares and protects your data, and how to access, correct or delete it.',
+      'How Pride collects, uses, shares and protects your data, and how to access, correct or delete it.',
     breadcrumb: 'Privacy policy',
   },
   {

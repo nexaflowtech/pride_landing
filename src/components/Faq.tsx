@@ -5,7 +5,7 @@ import { Plus } from 'lucide-react';
 const faqs = [
   {
     q: "What is Pride?",
-    a: "Pride is a gay dating, chat and LGBTQ+ community app for adults (18+). You can match with gay, bi, trans and queer people near you, chat one to one, and talk with the whole community in Town Square. It is made by Nexaflow Tech Private Limited.",
+    a: "Pride is a gay dating, chat and LGBTQ+ community app for adults (18+). You can match with gay, bi, trans and queer people near you, chat one to one, and talk with the whole community in Town Square.",
   },
   {
     q: "Is Pride available on iPhone and Android?",

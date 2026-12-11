@@ -46,7 +46,7 @@ function pageHtml(meta, isHome) {
           description: meta.description,
           inLanguage: 'en',
           isPartOf: { '@type': 'WebSite', '@id': `${SITE}/#website`, name: 'Pride', url: `${SITE}/` },
-          publisher: { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Nexaflow Tech Private Limited', url: 'https://nexaflowtech.com' },
+          publisher: { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Pride', url: `${SITE}/` },
         },
         {
           '@type': 'BreadcrumbList',

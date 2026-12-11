@@ -56,8 +56,8 @@ function page({ slug, title, description, h1, intro, sections, faq, breadcrumb, 
     {
       '@type': 'Organization',
       '@id': `${SITE}/#org`,
-      name: 'Nexaflow Tech Private Limited',
-      url: 'https://nexaflowtech.com',
+      name: 'Pride',
+      url: `${SITE}/`,
       logo: `${SITE}/pride-logo.png`,
       sameAs: ['https://www.instagram.com/pride.chat/'],
     },
@@ -169,7 +169,7 @@ ${related && related.length ? `      <section class="related">
         <ul><li><a href="/privacy">Privacy policy</a></li><li><a href="/terms">Terms of service</a></li><li><a href="/community-guidelines">Community guidelines</a></li><li><a href="/child-safety">Child safety</a></li><li><a href="/delete-account">Delete account</a></li><li><a href="/about">About Pride</a></li><li><a href="/contact">Contact</a></li></ul>
       </div>
     </div>
-    <div class="foot-base"><p class="wrap">© 2026 Nexaflow Tech Private Limited</p></div>
+    <div class="foot-base"><p class="wrap">© 2026 Pride</p></div>
   </footer>
 </body>
 </html>

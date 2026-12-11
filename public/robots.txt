@@ -1,4 +1,4 @@
-# Pride: gay dating, chat and LGBTQ+ community app by Nexaflow Tech
+# Pride: gay dating, chat and LGBTQ+ community app
 # Search engines and AI assistants are welcome to read and cite this site.
 User-agent: *
 Allow: /
