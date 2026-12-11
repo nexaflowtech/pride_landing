@@ -8,6 +8,7 @@ const guides = [
   { label: 'LGBTQ+ community', href: '/lgbtq-community-app' },
   { label: 'Gay dating in India', href: '/gay-dating-app-india' },
   { label: 'Dating safety tips', href: '/gay-dating-safety-tips' },
+  { label: 'Conversation starters', href: '/gay-dating-conversation-starters' },
 ];
 
 const legal = [

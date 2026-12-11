@@ -20,6 +20,7 @@ const NAV = [
   ['/lgbtq-community-app', 'LGBTQ+ community'],
   ['/gay-dating-app-india', 'Gay dating in India'],
   ['/gay-dating-safety-tips', 'Safety tips'],
+  ['/gay-dating-conversation-starters', 'Conversation starters'],
 ];
 
 const APPLE_SVG = '<svg class="store-logo apple" viewBox="0 0 384 512" aria-hidden="true" fill="currentColor"><path d="M319.1 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7-55.8 .9-115.1 44.5-115.1 133.2 0 26.2 4.8 53.3 14.4 81.2 12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zM262.5 104.5c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>';
@@ -227,14 +228,23 @@ const pages = [
   {
     slug: 'gay-chat-app',
     breadcrumb: 'Gay chat app',
-    updated: '2026-12-08',
+    updated: '2026-12-11',
     title: 'Gay Chat App: Chat with Gay, Bi & Queer People | Pride',
     description: 'Chat with gay, bi and queer people on Pride. Free chat with your matches, photos and voice messages, and Town Square group chat for the LGBTQ+ community.',
     h1: 'A gay chat app for real conversations',
     intro: 'Pride is a gay chat app for Android and iPhone, for gay, bi, trans and queer adults wherever you live. Chat one to one with your matches, send photos and voice notes, and talk with the whole community in Town Square.',
+    related: ['/gay-dating-conversation-starters', '/lgbtq-dating-app', '/lgbtq-community-app', '/gay-dating-safety-tips'],
     sections: [
+      ['How chat works on Pride', [
+        ul([
+          'Make a profile with photos, a short bio and how you identify.',
+          'Swipe or browse Explore. Like someone, and if they like you back, it is a match and your chat opens.',
+          'Message people you haven\'t matched with yet, within your plan\'s limit.',
+          'Join Town Square, the public chat room, to talk with everyone at once.',
+        ]),
+      ].join('\n')],
       ['Chat with your matches, free', [
-        p('When you and someone like each other, you match and your chat opens. Chatting with matches is free on every plan, with no message limits.'),
+        p('Chatting with matches is free on every plan, with no message limits. Nobody has to pay to keep a conversation going once you have matched.'),
         ul([
           'Send text, photos and voice messages.',
           'See when someone is online and when they are typing.',
@@ -242,11 +252,18 @@ const pages = [
         ]),
       ].join('\n')],
       ['Message people before you match', [
-        p('Saw someone you want to talk to? You can message people you haven\'t matched with. Free members get a few of these direct messages; Pride Plus and Pride Gold include many more every day.'),
+        p('Saw someone you want to talk to? You can message people you haven\'t matched with. Free members can start 5 of these chats, with up to 5 messages in each. Pride Plus includes 10 new chats a day and Pride Gold 50 a day. If the two of you match, the chat becomes unlimited.'),
       ].join('\n')],
       ['Town Square: group chat for the community', [
-        p('Town Square is a public chat room for everyone on Pride. Say hello, share photos, reply to people and get to know members before you match.'),
-        p('Town Square follows the same <a href="/community-guidelines">community guidelines</a> as the rest of the app, and any message can be reported.'),
+        p('Town Square is a public chat room for everyone on Pride. Say hello, share photos, reply to people and get to know members before you match. Free members can post 5 messages a day, with a few extra for a daily streak; Plus and Gold members can post as much as they like.'),
+        p('Town Square follows the same <a href="/community-guidelines">community guidelines</a> as the rest of the app. Any message can be reported, and moderators remove messages and mute members who break the rules.'),
+      ].join('\n')],
+      ['Why you can\'t post phone numbers', [
+        p('Phone numbers, emails and links to other chat apps can\'t be posted in Town Square, and free members can share them in private chats only after matching. This keeps spam and scams out, and keeps your number private until you decide someone has earned it.'),
+        p('Matched with someone and ready to move to another app? You can share contact details in your match chat. Pride can\'t protect you on other apps, so do a video call first.'),
+      ].join('\n')],
+      ['What to say first', [
+        p('A message about something on their profile gets more replies than "hi". Ask about a photo, an interest or a line in their bio, and keep it light. See our <a href="/gay-dating-conversation-starters">conversation starters for gay dating</a> for examples that work.'),
       ].join('\n')],
       ['Safe to chat', [
         ul([
@@ -258,10 +275,12 @@ const pages = [
       ].join('\n')],
     ],
     faq: [
-      ['Is there a free gay chat app?', 'Yes. Pride lets you chat with your matches for free with no message limits, on Android and iPhone. Free members can also send a few messages to people they haven\'t matched with.'],
+      ['Is there a free gay chat app?', 'Yes. Pride lets you chat with your matches for free with no message limits, on Android and iPhone. Free members can also start 5 chats with people they haven\'t matched with.'],
       ['Is Pride a gay chat app for Android or iPhone?', 'Both. Pride is on Google Play for Android and on the App Store for iPhone, with the same chat features on each.'],
+      ['Can I chat on Pride without matching?', 'Yes. Free members can start 5 chats with people they haven\'t matched with, up to 5 messages each. Plus includes 10 new chats a day and Gold 50 a day. Chats with matches are always unlimited.'],
       ['Can I send photos and voice messages on Pride?', 'Yes. You can send text, photos and voice messages in one-to-one chats, and photos in Town Square.'],
       ['What is Town Square on Pride?', 'Town Square is a public group chat for the whole Pride community, where you can talk, share photos and meet people before you match.'],
+      ['Why can\'t I share my phone number on Pride?', 'Contact details are blocked in Town Square for everyone, and in private chats for free members until you match. It stops spam and scams. Once you match, you can share them in your chat.'],
     ],
   },
   {
@@ -327,12 +346,12 @@ const pages = [
   {
     slug: 'lgbtq-dating-app',
     breadcrumb: 'LGBTQ+ dating app',
-    updated: '2026-12-08',
+    updated: '2026-12-11',
     title: 'LGBTQ+ Dating App for Gay, Bi, Trans & Queer People | Pride',
     description: 'Pride is an LGBTQ+ dating app for gay, lesbian, bi, trans, queer and non-binary adults. Match, chat free with matches and join Town Square.',
     h1: 'An LGBTQ+ dating app for the whole community',
     intro: 'Pride is a dating and chat app for gay, lesbian, bisexual, trans, queer and non-binary adults. Swipe, match, chat and meet the community in Town Square, on Android and iPhone.',
-    related: ['/lesbian-dating-app', '/trans-dating-app', '/lgbtq-community-app', '/gay-dating-safety-tips'],
+    related: ['/gay-chat-app', '/lesbian-dating-app', '/trans-dating-app', '/lgbtq-community-app', '/gay-dating-conversation-starters', '/gay-dating-safety-tips'],
     sections: [
       ['How Pride works', [
         ul([
@@ -350,7 +369,8 @@ const pages = [
         p('The age filter in Explore lets you set the age range you want to see, whether you’re looking for someone your own age, older or younger.'),
       ].join('\n')],
       ['Wherever you live, or where you’re going', [
-        p('Pride shows the members closest to you first, in your city and country. Planning a trip? Travel mode on Pride Gold lets you set another city and see people there before you arrive.'),
+        p('Pride shows the members closest to you first, in your city and country, and you can set how far away people can be.'),
+        p('Planning a trip? Travel mode on Pride Gold lets you search for another city and see the people there as if you were already in town. Chat before you arrive, find out where the community meets, and switch back to your own location whenever you want.'),
       ].join('\n')],
       ['Built for safety', [
         ul([
@@ -361,13 +381,23 @@ const pages = [
         ]),
         p('Read our <a href="/gay-dating-safety-tips">dating safety tips</a> before you meet someone new.'),
       ].join('\n')],
-      ['Free, with optional plans', [
-        p('Making a profile, swiping, matching and chatting with your matches are free. Pride Plus and Pride Gold add more likes, more messages to people you haven’t matched with, and let you see who liked you and who visited your profile. Gold also includes travel mode. Prices are shown in your local currency in the app before you pay, and you can cancel anytime in your Google Play or Apple account.'),
+      ['What’s free on Pride', [
+        p('You can use Pride without paying. On the free plan you get:'),
+        ul([
+          'A profile with up to six photos, a bio and your identity.',
+          '10 likes a day, and unlimited matches.',
+          'Unlimited chat with your matches, including photos and voice messages.',
+          '5 chats with people you haven’t matched with, up to 5 messages each.',
+          '5 Town Square messages a day, with extra for a daily streak.',
+          'Filters for identity, age, distance and verified profiles.',
+        ]),
+        p('Pride Plus adds 50 likes a day, 10 new chats a day with people you haven’t matched with, unlimited Town Square, and shows you who liked you and who visited your profile. Pride Gold adds unlimited likes, 50 new chats a day and travel mode. Prices are shown in your local currency in the app before you pay, and you can cancel anytime in your Google Play or Apple account.'),
       ].join('\n')],
     ],
     faq: [
       ['Is Pride only for gay men?', 'No. Pride is for gay, lesbian, bisexual, trans, queer, non-binary and questioning adults. You choose how you identify, and you can filter who you see by identity.'],
-      ['Is Pride free?', 'Yes. Creating a profile, swiping, matching and chatting with your matches are free. Optional Plus and Gold subscriptions add more likes, more messages and other features.'],
+      ['Is Pride free?', 'Yes. Creating a profile, matching and chatting with your matches are free, with 10 likes a day and 5 chats with people you haven’t matched with. Optional Plus and Gold subscriptions add more likes, more messages and other features.'],
+      ['Is there a gay dating app with travel mode?', 'Yes. Travel mode on Pride Gold lets you search for another city and see the members there before you arrive, then switch back to your own location.'],
       ['Is Pride good for serious relationships?', 'Pride is for dating, relationships and friendships. Write what you’re looking for in your bio, read profiles before you like someone, and chat with your matches for free, with no message limit, to get to know them first.'],
       ['Can I filter by age on Pride?', 'Yes. In Explore you can set a minimum and maximum age, along with identity, distance and verified profiles.'],
       ['Is Pride available in my country?', 'Pride is on Google Play for Android and on the App Store for iPhone. If you can see "Pride - Gay Dating & Chat" in your store, you can download it.'],
@@ -502,6 +532,73 @@ const pages = [
       ['Can I use Pride just to make friends?', 'Yes. Many people use Town Square, the public chat room, and one-to-one chat to talk and make friends, not only to date.'],
       ['Is there an app to make gay friends?', 'Pride is a dating and community app where gay, lesbian, bi, trans and queer adults also make friends. Talk in Town Square, the public chat room, or start a one-to-one chat with people near you.'],
       ['What is Town Square?', 'Town Square is a public group chat for the whole Pride community, where you can post messages and photos and reply to others.'],
+    ],
+  },
+  {
+    slug: 'gay-dating-conversation-starters',
+    breadcrumb: 'Conversation starters',
+    article: true,
+    updated: '2026-12-11',
+    title: 'How to Start a Conversation on a Gay Dating App | Pride',
+    description: 'How to start a conversation on a gay dating app: openers that get replies, what to avoid, and how to keep the chat going until you meet.',
+    h1: 'How to start a conversation on a gay dating app',
+    intro: 'You matched. Now what? The first message decides whether a match turns into a conversation. Here is what works, what to skip, and how to move from chat to a first date.',
+    related: ['/gay-chat-app', '/lgbtq-dating-app', '/gay-dating-safety-tips', '/lgbtq-community-app'],
+    sections: [
+      ['Start with their profile, not "hi"', [
+        p('"Hi" or "hey" gives the other person nothing to reply to. A message about something on their profile shows you actually looked, and it is easy to answer.'),
+        ul([
+          '<strong>A photo:</strong> “Is that the beach in Goa? I’ve been trying to decide where to go next.”',
+          '<strong>An interest:</strong> “You like hiking too. What’s the best trail you’ve done?”',
+          '<strong>A line in their bio:</strong> “You said you make the best biryani. Bold claim. What’s the secret?”',
+          '<strong>Something you share:</strong> “We both picked music and travel. Last concert you went to?”',
+        ]),
+      ].join('\n')],
+      ['Ask questions that open up', [
+        p('Questions with a yes or no answer end conversations. Open questions keep them going.'),
+        ul([
+          'Instead of “Do you like movies?”, try “What’s a movie you could watch again and again?”',
+          'Instead of “Are you from here?”, try “What do you like most about living in your city?”',
+          'Instead of “How was your day?”, try “What was the best part of your week?”',
+        ]),
+        p('Answer your own question too. A conversation is two people sharing, not an interview.'),
+      ].join('\n')],
+      ['Light openers when there isn’t much on their profile', [
+        ul([
+          '“Quick one: mountains or beach?”',
+          '“What’s the last thing that made you laugh?”',
+          '“Two truths and a lie. You go first.”',
+          '“What are you looking for on here: dates, something serious, or new friends?”',
+        ]),
+      ].join('\n')],
+      ['What to avoid in the first message', [
+        ul([
+          'Sexual comments or explicit photos. On Pride, nudity isn’t allowed and gets accounts removed.',
+          'Comments about someone’s body, or questions about their role or medical history.',
+          'Asking for their number or another app straight away. Free members can’t share contact details in chat until they match, and it makes people wary.',
+          'Copy-paste messages sent to everyone. People can tell.',
+        ]),
+      ].join('\n')],
+      ['Keep it going', [
+        ul([
+          'Reply when you can. A day of silence often ends a chat.',
+          'Send a voice message once you’ve talked a bit. It feels more personal than text and helps you both relax.',
+          'Remember what they told you and ask about it later.',
+          'If they give short answers to a few messages, they may not be interested. Move on without taking it personally.',
+        ]),
+      ].join('\n')],
+      ['From chat to a first date', [
+        p('When the conversation flows, suggest something simple: “I’ve enjoyed talking. Want to get a coffee this week?” Before you meet, do a quick video call to check they match their photos, and meet somewhere public. Our <a href="/gay-dating-safety-tips">gay dating safety tips</a> cover the rest.'),
+      ].join('\n')],
+      ['Not sure what to say? Start in Town Square', [
+        p('Town Square is Pride’s public chat room. Talking in a group first is an easy way to break the ice, and you can reply to someone’s message before you match. Read more about <a href="/gay-chat-app">chat on Pride</a>.'),
+      ].join('\n')],
+    ],
+    faq: [
+      ['What is a good first message on a gay dating app?', 'Mention something specific from their profile, such as a photo, an interest or a line in their bio, and ask an open question about it. It gets more replies than “hi”.'],
+      ['How long should I chat before meeting?', 'There is no fixed rule. Many people chat for a few days, do a video call to check the person matches their photos, then meet somewhere public.'],
+      ['Should I ask for their number straight away?', 'No. Get to know them in the app first. On Pride, free members can share contact details only after matching, and it is safer to move to another app once you trust the person.'],
+      ['What if they don’t reply?', 'People are busy or not interested, and both are fine. Don’t send repeated messages. Move on and start another conversation.'],
     ],
   },
   {
