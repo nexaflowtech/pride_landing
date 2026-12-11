@@ -901,7 +901,7 @@ const pages = [
     article: true,
     updated: '2026-12-11',
     title: 'Is Gay Dating Legal in India? The Law in 2026 Explained | Pride',
-    description: 'Yes, gay dating is legal in India. What the Supreme Court decided on Section 377, marriage and trans rights, what the new criminal code says, and how to stay safe.',
+    description: 'Yes, gay dating is legal in India. What the Supreme Court decided on Section 377, marriage and trans rights, the new criminal code, and staying safe.',
     h1: 'Is gay dating legal in India?',
     intro: 'Yes. Since 2018, relationships between consenting adults of the same sex have been legal in India. Same-sex marriage is not recognised yet. Here is what the law says, what it doesn’t cover and how to protect yourself.',
     related: ['/gay-dating-app-india', '/spot-fake-profiles-dating-scams', '/private-lgbtq-dating-app', '/trans-dating-app', '/gay-dating-safety-tips', '/blog/lgbtq-helplines-support-india'],
