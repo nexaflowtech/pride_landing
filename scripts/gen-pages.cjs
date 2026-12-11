@@ -21,6 +21,8 @@ const NAV = [
   ['/gay-dating-app-india', 'Gay dating in India'],
   ['/gay-dating-safety-tips', 'Safety tips'],
   ['/gay-dating-conversation-starters', 'Conversation starters'],
+  ['/bisexual-dating-app', 'Bisexual dating'],
+  ['/private-lgbtq-dating-app', 'Private dating'],
 ];
 
 const APPLE_SVG = '<svg class="store-logo apple" viewBox="0 0 384 512" aria-hidden="true" fill="currentColor"><path d="M319.1 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7-55.8 .9-115.1 44.5-115.1 133.2 0 26.2 4.8 53.3 14.4 81.2 12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zM262.5 104.5c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>';
@@ -164,7 +166,7 @@ ${related && related.length ? `      <section class="related">
       </div>
       <div>
         <p class="foot-title">Legal</p>
-        <ul><li><a href="/privacy">Privacy policy</a></li><li><a href="/terms">Terms of service</a></li><li><a href="/community-guidelines">Community guidelines</a></li><li><a href="/child-safety">Child safety</a></li><li><a href="/delete-account">Delete account</a></li><li><a href="/contact">Contact</a></li></ul>
+        <ul><li><a href="/privacy">Privacy policy</a></li><li><a href="/terms">Terms of service</a></li><li><a href="/community-guidelines">Community guidelines</a></li><li><a href="/child-safety">Child safety</a></li><li><a href="/delete-account">Delete account</a></li><li><a href="/about">About Pride</a></li><li><a href="/contact">Contact</a></li></ul>
       </div>
     </div>
     <div class="foot-base"><p class="wrap">© 2026 Nexaflow Tech Private Limited</p></div>
@@ -181,7 +183,8 @@ const pages = [
   {
     slug: 'gay-dating-app-india',
     breadcrumb: 'Gay dating in India',
-    updated: '2026-12-08',
+    updated: '2026-12-11',
+    related: ['/lgbtq-dating-app', '/private-lgbtq-dating-app', '/lesbian-dating-app', '/trans-dating-app', '/gay-dating-safety-tips'],
     title: 'Gay Dating App in India: Meet Gay, Bi & Queer Men | Pride',
     description: 'Pride is a gay dating app made in India. Meet gay, bi and queer people near you, match and chat free, with photo review and selfie verification.',
     h1: 'A gay dating app made in India',
@@ -213,14 +216,30 @@ const pages = [
         p('Being legal does not always mean being safe. Read our <a href="/gay-dating-safety-tips">safety tips for gay dating</a> before meeting someone new.'),
       ].join('\n')],
       ['Free and paid plans, with Indian pricing', [
-        p('Creating a profile, swiping, matching and chatting with your matches are free, with no message limits for matches. Free members can also send a limited number of messages to people they haven\'t matched with.'),
-        p('Pride Plus and Pride Gold are monthly plans priced in rupees, with more direct messages, more likes and extra features. On Android in India you can also buy a short VIP Pass with a one-time UPI payment and no auto-renewal. Prices are always shown in the app before you pay.'),
+        p('Creating a profile, swiping, matching and chatting with your matches are free, with no message limits for matches. Free members get 10 likes a day and can start 5 chats with people they haven\'t matched with.'),
+        p('Pride Plus and Pride Gold are monthly plans priced in rupees, with more direct messages, more likes and extra features. On Android in India you can also buy a short VIP Pass with a one-time UPI payment. It doesn\'t renew on its own, so there is no auto-debit to cancel. Prices are always shown in the app before you pay.'),
+      ].join('\n')],
+      ['Scams to know about in India', [
+        p('Police in several Indian cities have reported gangs who use dating apps to lure gay and bi men to a meeting, then rob or blackmail them. A few habits stop most of this:'),
+        ul([
+          'Chat in the app and do a video call before you meet. Fake profiles avoid video.',
+          'Meet in a busy public place the first time, never at a flat or an isolated spot the other person chooses.',
+          'Tell a friend where you are going and share your live location.',
+          'If anyone threatens you or asks for money, don\'t pay. Keep screenshots, report the profile, and report it at <a href="https://cybercrime.gov.in" rel="noopener">cybercrime.gov.in</a> or call 1930. In an emergency call 112.',
+        ]),
+        p('Pride also blocks phone numbers in Town Square, and free members can share contact details only after matching, which makes it harder for scammers to move you off the app. More advice in our <a href="/gay-dating-safety-tips">safety tips</a>.'),
+      ].join('\n')],
+      ['For the whole community, not only gay men', [
+        p('Pride is for gay, lesbian, bi, trans, queer and non-binary adults across India. See how it works for <a href="/lesbian-dating-app">lesbian and queer women</a>, <a href="/bisexual-dating-app">bi and pan people</a> and <a href="/trans-dating-app">trans and non-binary people</a>, or read about <a href="/private-lgbtq-dating-app">dating privately if you aren\'t out</a>.'),
       ].join('\n')],
     ],
     faq: [
       ['Which is a good gay dating app in India?', 'Pride is a gay dating and chat app made in India for gay, bi, trans and queer adults. It is free on Android and iPhone, shows people near you first, and has photo review, selfie verification and block and report tools.'],
       ['Is Pride free in India?', 'Yes. Making a profile, swiping, matching and chatting with your matches are free. Optional Plus and Gold plans are priced in rupees, and Android users in India can buy a one-time VIP Pass with UPI.'],
       ['Can I use Pride without anyone knowing?', 'Your profile shows only the photos and details you choose to add. Paid plans include incognito mode, and you can block anyone or delete your account at any time.'],
+      ['Is there an Indian-made LGBTQ+ dating app?', 'Yes. Pride is made in India, for gay, lesbian, bi, trans and queer adults. It is free on Android and iPhone and priced in rupees.'],
+      ['Can I pay for Pride with UPI?', 'Yes. On Android in India you can buy a VIP Pass with a one-time UPI payment that doesn\'t renew on its own. Plus and Gold are monthly plans priced in rupees.'],
+      ['How do I avoid dating app scams in India?', 'Do a video call before meeting, meet somewhere public, tell a friend, and never pay anyone who threatens you. Report threats at cybercrime.gov.in or call 1930.'],
       ['Which cities does Pride work in?', 'Pride works anywhere in India, including Mumbai, Delhi, Bengaluru, Hyderabad, Chennai, Kolkata and Pune. It shows the members closest to you first.'],
       ['Can I use Pride outside India?', 'Yes. Pride is not limited to India. Wherever you are, it shows the members closest to you, and prices are shown in your local currency. The VIP Pass with UPI is the only India-only option.'],
     ],
@@ -599,6 +618,150 @@ const pages = [
       ['How long should I chat before meeting?', 'There is no fixed rule. Many people chat for a few days, do a video call to check the person matches their photos, then meet somewhere public.'],
       ['Should I ask for their number straight away?', 'No. Get to know them in the app first. On Pride, free members can share contact details only after matching, and it is safer to move to another app once you trust the person.'],
       ['What if they don’t reply?', 'People are busy or not interested, and both are fine. Don’t send repeated messages. Move on and start another conversation.'],
+    ],
+  },
+  {
+    slug: 'bisexual-dating-app',
+    breadcrumb: 'Bisexual dating',
+    updated: '2026-12-11',
+    title: 'Bisexual Dating App: Meet Bi & Pansexual People | Pride',
+    description: 'Date as a bi or pan person on Pride. Set your identity, filter who you see, match and chat free with matches, and meet the community. 18+.',
+    h1: 'Bisexual and pansexual dating on Pride',
+    intro: 'Pride is a dating and chat app for the whole LGBTQ+ community, including bisexual and pansexual adults. Say who you are, choose who you want to see, and chat with your matches for free, on Android and iPhone.',
+    related: ['/lgbtq-dating-app', '/lesbian-dating-app', '/trans-dating-app', '/gay-chat-app'],
+    sections: [
+      ['Say you\'re bi or pan, on your terms', [
+        p('When you make your profile, choose bisexual or pansexual from the identity list. It appears on your profile, and you can change it at any time in Edit profile.'),
+        ul([
+          'Use your bio to say what you\'re looking for: dates, something serious or friends.',
+          'Add up to six photos and the interests you want to talk about.',
+          'If neither term fits, choose queer or other and say it in your own words.',
+        ]),
+      ].join('\n')],
+      ['See the people you want to meet', [
+        p('Pride is open to everyone in the LGBTQ+ community, so you aren\'t limited to one group. In Explore, filter by identity, age range and distance, or show verified profiles only. Change the filters whenever you like.'),
+        p('Like someone, and if they like you back, it is a match and your chat opens.'),
+      ].join('\n')],
+      ['No need to prove anything', [
+        p('Bi and pan people often hear that they are "confused" or "just a phase". On Pride, your identity is yours. Our <a href="/community-guidelines">community guidelines</a> don\'t allow harassment or discrimination based on sexual orientation, and that includes bi and pan people.'),
+        ul([
+          '<strong>Block</strong> someone and they can no longer see your profile or message you.',
+          '<strong>Report</strong> a profile, a chat or a Town Square message. Our moderation team reviews every report.',
+        ]),
+      ].join('\n')],
+      ['Chat and community', [
+        p('Chat with your matches for free, with no message limit, and send photos and voice messages. Town Square, the public chat room, lets you talk with the wider community and get to know people before you match. Read more about <a href="/gay-chat-app">chat on Pride</a>.'),
+      ].join('\n')],
+      ['Safe and free to start', [
+        ul([
+          'Adults only (18+), with a date-of-birth check at sign-up.',
+          'Every photo is checked by a moderator before others can see it. No nudity.',
+          'Get a verified badge with a quick selfie check.',
+          'Free to make a profile, match and chat with matches. Plus and Gold add more likes and messages.',
+        ]),
+      ].join('\n')],
+    ],
+    faq: [
+      ['Is there a dating app for bisexual people?', 'Yes. Pride is a dating and chat app for LGBTQ+ adults, including bisexual and pansexual people. Set your identity on your profile and use the Explore filters to see who you want to meet.'],
+      ['Can I meet men and women on Pride?', 'Yes. Pride is for the whole LGBTQ+ community. Use the identity, age and distance filters in Explore to choose who you see, and change them anytime.'],
+      ['Can I choose pansexual on Pride?', 'Yes. Pansexual is one of the identity options, along with bisexual, queer and other. You can change it at any time in Edit profile.'],
+      ['Is Pride free for bisexual people?', 'Yes. Making a profile, matching and chatting with your matches are free for everyone. Optional Plus and Gold plans add more likes, more messages and see who liked you.'],
+    ],
+  },
+  {
+    slug: 'private-lgbtq-dating-app',
+    breadcrumb: 'Private dating',
+    article: true,
+    updated: '2026-12-11',
+    title: 'Private LGBTQ+ Dating If You\'re Not Out | Pride',
+    description: 'How to date privately on Pride if you aren\'t out: what others can see, incognito mode, keeping your number private, and deleting your account.',
+    h1: 'Private LGBTQ+ dating, if you aren\'t out',
+    intro: 'Not everyone can be open about who they are, at home, at work or where they live. This page explains what other members can see on Pride, the privacy controls you have, and habits that keep your dating life private.',
+    related: ['/gay-dating-safety-tips', '/gay-dating-app-india', '/lgbtq-dating-app', '/trans-dating-app'],
+    sections: [
+      ['What other members can see', [
+        ul([
+          'The photos you add, after a moderator approves them. Nothing from your phone is shared unless you upload it.',
+          'Your first name, your age (not your date of birth), your identity, your bio and your interests.',
+          'Your city and roughly how far away you are, so people nearby can find you.',
+        ]),
+        p('You choose what goes in your bio. You don\'t have to mention your job, your neighbourhood or anything that identifies you.'),
+      ].join('\n')],
+      ['Incognito mode', [
+        p('On Pride Plus and Gold you can turn on incognito mode in Settings. While it is on, you don\'t appear in other members\' swipe deck or Explore, except to people you have liked. You can still browse, like and chat as normal.'),
+      ].join('\n')],
+      ['Your phone number stays private', [
+        p('Phone numbers, emails and links to other chat apps can\'t be posted in Town Square, and free members can share contact details in private chats only after matching. Nobody can get your number from Pride unless you choose to give it to someone.'),
+        p('Before you move to WhatsApp or another app, remember that it shows your number and often your profile photo. Wait until you trust the person, and do a video call first.'),
+      ].join('\n')],
+      ['Stop anyone from seeing you', [
+        ul([
+          '<strong>Block</strong> someone from their profile or your chat. They can no longer see your profile or message you.',
+          '<strong>Report</strong> anyone who threatens to out you or asks for money. Our moderation team reviews every report.',
+          '<strong>Delete your account</strong> in Settings at any time, or at <a href="/delete-account">mypride.app/delete-account</a>. Your profile and photos are removed.',
+        ]),
+      ].join('\n')],
+      ['Habits that help', [
+        ul([
+          'Use photos that aren\'t on your other social media, so a reverse image search doesn\'t lead to your other accounts.',
+          'Turn off message previews on your lock screen in your phone\'s notification settings.',
+          'Use your phone\'s app lock or a separate profile if others use your phone.',
+          'Don\'t share intimate photos, your address or your workplace with someone you haven\'t met.',
+          'If someone threatens to out you unless you pay, don\'t pay. Keep screenshots and report them in the app and to the police or your national cybercrime service. In India that is <a href="https://cybercrime.gov.in" rel="noopener">cybercrime.gov.in</a> or 1930.',
+        ]),
+        p('More advice in our <a href="/gay-dating-safety-tips">gay dating safety tips</a>.'),
+      ].join('\n')],
+    ],
+    faq: [
+      ['Can I use Pride without anyone knowing?', 'Other members see only the photos and details you add. With Plus or Gold, incognito mode hides you from swipe and Explore except to people you have liked. You can block anyone and delete your account anytime.'],
+      ['What does incognito mode do on Pride?', 'While incognito mode is on, you don\'t appear in other members\' swipe deck or Explore, except to people you have liked. It is included with Pride Plus and Gold.'],
+      ['Can people find my phone number on Pride?', 'No. Your number is never shown on your profile, contact details are blocked in Town Square, and free members can share them only after matching.'],
+      ['What should I do if someone threatens to out me?', 'Stop replying and don\'t pay. Keep screenshots, block and report them in the app, and report it to the police or your national cybercrime service. In India, use cybercrime.gov.in or call 1930.'],
+    ],
+  },
+  {
+    slug: 'about',
+    breadcrumb: 'About',
+    updated: '2026-12-11',
+    title: 'About Pride: LGBTQ+ Dating, Chat & Community App',
+    description: 'Pride is a dating, chat and community app for LGBTQ+ adults, made in India and used worldwide. What Pride is, how it stays safe and how to reach us.',
+    h1: 'About Pride',
+    intro: 'Pride is a dating, chat and community app for gay, lesbian, bi, trans, queer and non-binary adults. It is made by a small team in India and used in many countries on Android and iPhone.',
+    related: ['/lgbtq-dating-app', '/gay-chat-app', '/gay-dating-app-india', '/gay-dating-safety-tips'],
+    sections: [
+      ['What Pride does', [
+        ul([
+          'Swipe and match with people nearby, and browse members in Explore.',
+          'Chat with your matches for free, with photos and voice messages.',
+          'Talk with the whole community in Town Square, a public chat room.',
+          'Optional Plus and Gold plans add more likes, more messages, see who liked you, incognito mode and travel mode.',
+        ]),
+      ].join('\n')],
+      ['Made in India, used worldwide', [
+        p('Pride is built by a small team in India. The app is on <a href="' + PLAY + '" rel="noopener">Google Play</a> and the <a href="' + IOS + '" rel="noopener">App Store</a> as "Pride - Gay Dating & Chat", and it is updated regularly. You can download it in most countries.'),
+      ].join('\n')],
+      ['How we keep it safe', [
+        ul([
+          'Adults only (18+), with a date-of-birth check at sign-up.',
+          'Every photo is reviewed by a moderator before others see it. No nudity.',
+          'Selfie verification for a verified badge.',
+          'Block and report everywhere, with reports reviewed by our moderation team.',
+          'Phone numbers and contact details are blocked in Town Square to stop spam and scams.',
+        ]),
+        p('Read our <a href="/community-guidelines">community guidelines</a>, <a href="/child-safety">child safety standards</a> and <a href="/privacy">privacy policy</a>.'),
+      ].join('\n')],
+      ['Not to be confused with', [
+        p('Several unrelated apps and products use the name Pride or MyPride, including the My Pride app from Pride Mobility, which makes mobility scooters and power chairs. Those are separate companies with no connection to the Pride dating app or this website.'),
+      ].join('\n')],
+      ['Contact us', [
+        p('Email <a href="mailto:pride.helphub@gmail.com">pride.helphub@gmail.com</a> for help, safety reports, press or partnerships, or use our <a href="/contact">contact page</a>. Follow us on <a href="https://www.instagram.com/pride.chat/" rel="noopener">Instagram @pride.chat</a>.'),
+      ].join('\n')],
+    ],
+    faq: [
+      ['Where is Pride made?', 'Pride is made by a small team in India and is available worldwide on Android and iPhone.'],
+      ['Is Pride shutting down?', 'No. The Pride dating app is active and regularly updated on Google Play and the App Store. Posts about other apps called MyPride are not about this app.'],
+      ['Is Pride related to Pride Mobility?', 'No. Pride Mobility makes mobility scooters and has its own My Pride app. The Pride dating app is not connected to it.'],
+      ['How do I contact Pride?', 'Email pride.helphub@gmail.com or use the contact page at mypride.app/contact.'],
     ],
   },
   {

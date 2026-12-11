@@ -5,9 +5,11 @@ const guides = [
   { label: 'Gay chat app', href: '/gay-chat-app' },
   { label: 'Lesbian dating', href: '/lesbian-dating-app' },
   { label: 'Trans and non-binary dating', href: '/trans-dating-app' },
+  { label: 'Bisexual dating', href: '/bisexual-dating-app' },
   { label: 'LGBTQ+ community', href: '/lgbtq-community-app' },
   { label: 'Gay dating in India', href: '/gay-dating-app-india' },
   { label: 'Dating safety tips', href: '/gay-dating-safety-tips' },
+  { label: 'Private dating', href: '/private-lgbtq-dating-app' },
   { label: 'Conversation starters', href: '/gay-dating-conversation-starters' },
 ];
 
@@ -39,6 +41,9 @@ export default function Footer() {
           </a>
           <a href="https://www.instagram.com/pride.chat/" target="_blank" rel="noopener me" className={`mt-3 block ${linkCls}`}>
             Instagram @pride.chat
+          </a>
+          <a href="/about" className={`mt-3 block ${linkCls}`}>
+            About Pride
           </a>
         </div>
 
