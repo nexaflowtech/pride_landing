@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Heart, X, MapPin, BadgeCheck } from 'lucide-react';
 
 /**
@@ -6,7 +7,27 @@ import { Heart, X, MapPin, BadgeCheck } from 'lucide-react';
  */
 export const SCREENSHOTS: { src: string; alt: string }[] = [
   { src: '/screens/home.webp', alt: 'Pride home screen with a verified profile card and Like and Pass buttons' },
+  { src: '/screens/explore.webp', alt: 'Explore screen with a grid of nearby profiles and online badges' },
+  { src: '/screens/chat.webp', alt: 'Chat screen with messages and a voice note' },
+  { src: '/screens/townsquare.webp', alt: 'Town Square public chat with messages and a shared photo' },
+  { src: '/screens/profile.webp', alt: 'Profile screen showing about me, interests and identity' },
 ];
+
+const SLIDE_MS = 3200;
+
+/** Cycles through the screenshots. Stays on the first one for people who prefer reduced motion. */
+function useSlide(count: number) {
+  const [index, setIndex] = useState(0);
+  useEffect(() => {
+    if (count < 2) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const id = window.setInterval(() => {
+      if (!document.hidden) setIndex((i) => (i + 1) % count);
+    }, SLIDE_MS);
+    return () => window.clearInterval(id);
+  }, [count]);
+  return index;
+}
 
 function Avatar({ initials, from, to, size }: { initials: string; from: string; to: string; size: number }) {
   return (
@@ -61,13 +82,28 @@ function SwipeScreen() {
 
 export default function PhoneMock() {
   const shot = SCREENSHOTS[0];
+  const active = useSlide(SCREENSHOTS.length);
   return (
     <div className="relative mx-auto w-[280px] sm:w-[300px]">
       <div className="relative aspect-[452/868] overflow-hidden rounded-[44px] border-[10px] border-ink bg-ink shadow-[0_24px_48px_-24px_rgba(23,19,33,0.35)]">
         {!shot && <div className="absolute left-1/2 top-2 z-10 h-5 w-20 -translate-x-1/2 rounded-full bg-ink" />}
         <div className="h-full overflow-hidden rounded-[34px]">
           {shot ? (
-            <img src={shot.src} alt={shot.alt} width={452} height={868} fetchPriority="high" className="h-full w-full object-cover object-top" />
+            <div className="relative h-full w-full">
+              {SCREENSHOTS.map((s, i) => (
+                <img
+                  key={s.src}
+                  src={s.src}
+                  alt={s.alt}
+                  width={452}
+                  height={868}
+                  fetchPriority={i === 0 ? 'high' : 'low'}
+                  decoding="async"
+                  aria-hidden={i !== active}
+                  className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-700 ease-out ${i === active ? 'opacity-100' : 'opacity-0'}`}
+                />
+              ))}
+            </div>
           ) : (
             <SwipeScreen />
           )}
@@ -75,7 +111,7 @@ export default function PhoneMock() {
       </div>
 
       {/* Moment: the match lands */}
-      <div className="absolute -left-8 top-[30%] w-[208px] rounded-2xl border border-line bg-surface p-4 shadow-[0_12px_32px_-12px_rgba(23,19,33,0.25)] sm:-left-24">
+      <div aria-hidden={active !== 0} className={`absolute -left-2 top-[30%] w-[200px] transition-opacity duration-500 ease-out ${active === 0 ? 'opacity-100' : 'pointer-events-none opacity-0'} rounded-2xl border border-line bg-surface p-4 shadow-[0_12px_32px_-12px_rgba(23,19,33,0.25)] sm:-left-24 sm:w-[208px]`}>
         <div className="mb-3 flex items-center">
           <Avatar initials="R" from="#7c8cff" to="#4f6bff" size={36} />
           <span className="-ml-2 rounded-full ring-2 ring-surface">
