@@ -5,7 +5,7 @@ import PhoneMock from './PhoneMock';
 export default function Hero() {
   return (
     <section className="relative overflow-hidden pt-16">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-16 px-6 pt-12 pb-20 md:px-8 lg:grid-cols-[1.05fr_1fr] lg:pt-20 lg:pb-28">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-16 px-6 pt-8 pb-20 md:px-8 lg:grid-cols-[1.05fr_1fr] lg:pt-4 lg:pb-24">
         <motion.div
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
