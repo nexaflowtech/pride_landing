@@ -32,6 +32,35 @@ const NAV = [
 ];
 
 const BLOG_POSTS = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'blogs.json'), 'utf8'));
+
+// Guide page -> blog posts shown in "From the Pride blog" (two-way linking between guides and posts).
+const GUIDE_BLOGS = {
+  'lgbtq-dating-app': ['best-gay-dating-apps', 'free-lgbtq-dating-apps', 'dating-profile-photo-tips', 'gay-dating-profile-bio-examples'],
+  'gay-chat-app': ['what-to-text-after-matching', 'gay-chat-rooms', 'dating-app-ghosting'],
+  'gay-dating-conversation-starters': ['what-to-text-after-matching', 'dating-app-ghosting', 'gay-first-date-ideas-india'],
+  'gay-dating-app-india': ['best-gay-dating-apps', 'gay-first-date-ideas-india', 'coming-out-to-parents-india', 'lgbtq-helplines-support-india'],
+  'lgbtq-community-app': ['gay-chat-rooms', 'pride-marches-india', 'long-distance-lgbtq-relationships'],
+  'lesbian-dating-app': ['free-lgbtq-dating-apps', 'dating-profile-photo-tips', 'coming-out-to-parents-india'],
+  'trans-dating-app': ['free-lgbtq-dating-apps', 'gay-chat-rooms', 'selfie-verification-dating-apps'],
+  'bisexual-dating-app': ['free-lgbtq-dating-apps', 'dating-profile-photo-tips', 'what-to-text-after-matching'],
+  'private-lgbtq-dating-app': ['dating-profile-photo-tips', 'coming-out-to-parents-india', 'selfie-verification-dating-apps'],
+  'gay-dating-safety-tips': ['report-someone-on-a-dating-app', 'selfie-verification-dating-apps', 'gay-first-date-ideas-india'],
+  'spot-fake-profiles-dating-scams': ['selfie-verification-dating-apps', 'report-someone-on-a-dating-app', 'gay-chat-rooms'],
+  'grindr-alternative': ['best-gay-dating-apps', 'free-lgbtq-dating-apps', 'is-pride-app-legit'],
+  'lgbtq-travel-dating-app': ['long-distance-lgbtq-relationships', 'best-gay-dating-apps', 'pride-marches-india'],
+  'is-gay-dating-legal-in-india': ['lgbtq-helplines-support-india', 'coming-out-to-parents-india', 'report-someone-on-a-dating-app'],
+  'about': ['is-pride-app-legit', 'best-gay-dating-apps'],
+};
+function blogBlock(slug, related = []) {
+  const items = (GUIDE_BLOGS[slug] || [])
+    .filter((b) => !related.includes('/blog/' + b))
+    .map((b) => BLOG_POSTS.find((p) => p.slug === b))
+    .filter(Boolean);
+  if (!items.length) return '';
+  return `
+        <h3>From the Pride blog</h3>
+        <ul>${items.map((b) => `<li><a href="/blog/${b.slug}">${esc(b.h1)}</a></li>`).join('')}</ul>`;
+}
 const RELATED_BLOGS = {
   '/blog': 'Pride blog',
   '/blog/coming-out-to-parents-india': "How to come out to your parents in India",
@@ -194,7 +223,7 @@ ${faqHtml}
       </section>
 ${related && related.length ? `      <section class="related">
         <h2>Related</h2>
-        <ul>${related.map((r) => { const n = NAV.find(([h]) => h === r); const label = RELATED_BLOGS[r] || (n ? n[1] : r); return `<li><a href="${r}">${label}</a></li>`; }).join('')}</ul>
+        <ul>${related.map((r) => { const n = NAV.find(([h]) => h === r); const label = RELATED_BLOGS[r] || (n ? n[1] : r); return `<li><a href="${r}">${label}</a></li>`; }).join('')}</ul>${blogBlock(slug, related)}
       </section>` : ''}
       ${noindex ? '' : `<p class="updated">Last updated ${longDate(UPDATED)}</p>`}
     </article>
