@@ -35,17 +35,17 @@ const BLOG_POSTS = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data',
 
 // Guide page -> blog posts shown in "From the Pride blog" (two-way linking between guides and posts).
 const GUIDE_BLOGS = {
-  'lgbtq-dating-app': ['best-gay-dating-apps', 'free-lgbtq-dating-apps', 'dating-profile-photo-tips', 'gay-dating-profile-bio-examples'],
-  'gay-chat-app': ['what-to-text-after-matching', 'gay-chat-rooms', 'dating-app-ghosting'],
-  'gay-dating-conversation-starters': ['what-to-text-after-matching', 'dating-app-ghosting', 'gay-first-date-ideas-india'],
+  'lgbtq-dating-app': ['best-gay-dating-apps', 'free-lgbtq-dating-apps', 'gay-dating-over-40', 'dating-profile-photo-tips'],
+  'gay-chat-app': ['what-to-text-after-matching', 'gay-chat-rooms', 'how-to-make-lgbtq-friends'],
+  'gay-dating-conversation-starters': ['what-to-text-after-matching', 'gay-first-date-tips', 'dating-app-ghosting'],
   'gay-dating-app-india': ['best-gay-dating-apps', 'gay-first-date-ideas-india', 'coming-out-to-parents-india', 'lgbtq-helplines-support-india'],
-  'lgbtq-community-app': ['gay-chat-rooms', 'pride-marches-india', 'long-distance-lgbtq-relationships'],
+  'lgbtq-community-app': ['how-to-make-lgbtq-friends', 'gay-chat-rooms', 'pride-marches-india'],
   'lesbian-dating-app': ['free-lgbtq-dating-apps', 'dating-profile-photo-tips', 'coming-out-to-parents-india'],
-  'trans-dating-app': ['free-lgbtq-dating-apps', 'gay-chat-rooms', 'selfie-verification-dating-apps'],
+  'trans-dating-app': ['dating-a-trans-person', 'free-lgbtq-dating-apps', 'gay-chat-rooms'],
   'bisexual-dating-app': ['free-lgbtq-dating-apps', 'dating-profile-photo-tips', 'what-to-text-after-matching'],
-  'private-lgbtq-dating-app': ['dating-profile-photo-tips', 'coming-out-to-parents-india', 'selfie-verification-dating-apps'],
-  'gay-dating-safety-tips': ['report-someone-on-a-dating-app', 'selfie-verification-dating-apps', 'gay-first-date-ideas-india'],
-  'spot-fake-profiles-dating-scams': ['selfie-verification-dating-apps', 'report-someone-on-a-dating-app', 'gay-chat-rooms'],
+  'private-lgbtq-dating-app': ['dating-profile-photo-tips', 'sextortion-scams-gay-dating-apps', 'coming-out-to-parents-india'],
+  'gay-dating-safety-tips': ['sextortion-scams-gay-dating-apps', 'gay-first-date-tips', 'report-someone-on-a-dating-app'],
+  'spot-fake-profiles-dating-scams': ['sextortion-scams-gay-dating-apps', 'selfie-verification-dating-apps', 'report-someone-on-a-dating-app'],
   'grindr-alternative': ['best-gay-dating-apps', 'free-lgbtq-dating-apps', 'is-pride-app-legit'],
   'lgbtq-travel-dating-app': ['long-distance-lgbtq-relationships', 'best-gay-dating-apps', 'pride-marches-india'],
   'is-gay-dating-legal-in-india': ['lgbtq-helplines-support-india', 'coming-out-to-parents-india', 'report-someone-on-a-dating-app'],
@@ -121,7 +121,7 @@ function page({ slug, title, description, h1, intro, sections, faq, breadcrumb, 
       operatingSystem: os,
       applicationCategory: 'SocialNetworkingApplication',
       url: os === 'Android' ? PLAY : IOS,
-      offers: { '@type': 'Offer', price: '0', priceCurrency: os === 'Android' ? 'INR' : 'USD' },
+      offers: [{ '@type': 'Offer', price: '0', priceCurrency: 'USD' }, { '@type': 'Offer', price: '0', priceCurrency: 'INR' }],
     })),
     ...(faq && faq.length
       ? [{
@@ -1056,9 +1056,9 @@ const pages = [
   {
     slug: 'guides',
     breadcrumb: 'Guides',
-    updated: '2026-12-11',
-    title: 'Guides to LGBTQ+ Dating, Chat, Safety and India | Pride',
-    description: 'All Pride guides in one place: LGBTQ+, gay, lesbian, bi and trans dating, chat and community, dating in India, travel, privacy and safety.',
+    updated: '2026-12-13',
+    title: 'Guides to LGBTQ+ Dating, Chat, Safety and Privacy | Pride',
+    description: 'All Pride guides in one place: gay, lesbian, bi, trans and queer dating, chat and community, travel dating, privacy and staying safe online and offline.',
     h1: 'Guides',
     intro: 'Everything we have written about dating, chat and staying safe as an LGBTQ+ adult, and how Pride works.',
     sections: [
@@ -1075,15 +1075,15 @@ const pages = [
         '<a href="/lgbtq-community-app">LGBTQ+ community</a>: Town Square and making friends.',
         '<a href="/gay-dating-conversation-starters">Conversation starters</a>: first messages that get replies.',
       ])],
-      ['India', ul([
-        '<a href="/gay-dating-app-india">Gay dating in India</a>: Indian pricing, UPI and how Indian LGBTQ+ apps compare in 2026.',
-        '<a href="/is-gay-dating-legal-in-india">Is gay dating legal in India?</a>: Section 377, the new criminal code, marriage and trans rights.',
-      ])],
       ['Safety and privacy', ul([
         '<a href="/gay-dating-safety-tips">Gay dating safety tips</a>: online and when you meet.',
-        '<a href="/spot-fake-profiles-dating-scams">Fake profiles and scams</a>: warning signs and the scams reported most in India.',
+        '<a href="/spot-fake-profiles-dating-scams">Fake profiles and scams</a>: warning signs, catfishing, romance and sextortion scams.',
         '<a href="/private-lgbtq-dating-app">Private dating</a>: what others can see, incognito mode and keeping your number private.',
         '<a href="/community-guidelines">Community guidelines</a>: what is and isn\'t allowed on Pride.',
+      ])],
+      ['Dating in India', ul([
+        '<a href="/gay-dating-app-india">Gay dating in India</a>: Indian pricing, UPI and how Indian LGBTQ+ apps compare in 2026.',
+        '<a href="/is-gay-dating-legal-in-india">Is gay dating legal in India?</a>: Section 377, the new criminal code, marriage and trans rights.',
       ])],
       ['From the blog', ul([
         ...BLOG_POSTS.map((b) => `<a href="/blog/${b.slug}">${esc(b.h1)}</a>`),

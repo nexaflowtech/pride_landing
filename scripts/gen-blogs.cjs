@@ -177,7 +177,7 @@ const appSchemas = ['Android', 'iOS'].map((os) => ({
   operatingSystem: os,
   applicationCategory: 'SocialNetworkingApplication',
   url: os === 'Android' ? PLAY : IOS,
-  offers: { '@type': 'Offer', price: '0', priceCurrency: os === 'Android' ? 'INR' : 'USD' },
+  offers: [{ '@type': 'Offer', price: '0', priceCurrency: 'USD' }, { '@type': 'Offer', price: '0', priceCurrency: 'INR' }],
 }));
 
 function renderBlogPost(post, allPosts) {
@@ -315,7 +315,7 @@ function renderBlogIndex(posts) {
       url,
       name: 'Pride Blog: LGBTQ+ Dating, Coming Out, Safety and Community',
       description:
-        'Articles from Pride on LGBTQ+ dating, coming out, safety and community in India: first dates, profile tips, verification, helplines and pride marches.',
+        'Articles from Pride on LGBTQ+ dating, chat, coming out, safety and community: first messages, profile tips, choosing an app, verification and more.',
       inLanguage: 'en',
       isPartOf: { '@id': `${SITE}/#website` },
       publisher: { '@id': `${SITE}/#org` },
@@ -356,7 +356,7 @@ function renderBlogIndex(posts) {
 ${headBlock({
   title: 'Pride Blog: LGBTQ+ Dating, Coming Out, Safety and Community',
   description:
-    `${posts.length} articles from Pride on LGBTQ+ dating, coming out, safety and community in India: first dates, profile tips, helplines and pride marches.`,
+    `${posts.length} articles from Pride on LGBTQ+ dating, chat, coming out, safety and community: first messages, profile tips, choosing an app and more.`,
   url,
   ogType: 'website',
   ogImage: `${SITE}/og-image.png`,
@@ -368,7 +368,7 @@ ${siteHeader('/blog')}
     <header class="blog-hero">
       <p class="crumbs"><a href="/">Pride</a> / Blog</p>
       <h1>Pride Blog</h1>
-      <p class="lead">Advice on dating, coming out, staying safe and finding community as an LGBTQ+ adult, especially in India.</p>
+      <p class="lead">Advice on dating, chat, coming out, staying safe and finding community as an LGBTQ+ adult, wherever you live.</p>
       <div class="blog-controls">
         <form class="blog-page-search" role="search" data-blog-page-search>
           ${SEARCH_SVG}
