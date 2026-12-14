@@ -14,6 +14,7 @@ const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, 
 
 const NAV = [
   ['/lgbtq-dating-app', 'LGBTQ+ dating app'],
+  ['/gay-dating-app', 'Gay dating app'],
   ['/gay-chat-app', 'Gay chat app'],
   ['/lesbian-dating-app', 'Lesbian dating'],
   ['/trans-dating-app', 'Trans and non-binary dating'],
@@ -35,6 +36,7 @@ const BLOG_POSTS = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data',
 
 // Guide page -> blog posts shown in "From the Pride blog" (two-way linking between guides and posts).
 const GUIDE_BLOGS = {
+  'gay-dating-app': ['gay-dating-apps-for-relationships', 'first-time-on-a-gay-dating-app', 'how-to-get-more-matches-gay-dating-apps', 'is-grindr-safe'],
   'lgbtq-dating-app': ['best-gay-dating-apps', 'free-lgbtq-dating-apps', 'gay-dating-over-40', 'dating-profile-photo-tips'],
   'gay-chat-app': ['what-to-text-after-matching', 'gay-chat-rooms', 'how-to-make-lgbtq-friends'],
   'gay-dating-conversation-starters': ['what-to-text-after-matching', 'gay-first-date-tips', 'dating-app-ghosting'],
@@ -46,7 +48,7 @@ const GUIDE_BLOGS = {
   'private-lgbtq-dating-app': ['dating-profile-photo-tips', 'sextortion-scams-gay-dating-apps', 'coming-out-to-parents-india'],
   'gay-dating-safety-tips': ['sextortion-scams-gay-dating-apps', 'gay-first-date-tips', 'report-someone-on-a-dating-app'],
   'spot-fake-profiles-dating-scams': ['sextortion-scams-gay-dating-apps', 'selfie-verification-dating-apps', 'report-someone-on-a-dating-app'],
-  'grindr-alternative': ['best-gay-dating-apps', 'free-lgbtq-dating-apps', 'is-pride-app-legit'],
+  'grindr-alternative': ['apps-like-grindr', 'is-grindr-safe', 'best-gay-dating-apps'],
   'lgbtq-travel-dating-app': ['long-distance-lgbtq-relationships', 'best-gay-dating-apps', 'pride-marches-india'],
   'is-gay-dating-legal-in-india': ['lgbtq-helplines-support-india', 'coming-out-to-parents-india', 'report-someone-on-a-dating-app'],
   'about': ['is-pride-app-legit', 'best-gay-dating-apps'],
@@ -343,7 +345,7 @@ const pages = [
     description: 'Chat with gay, bi and queer people on Pride. Free chat with your matches, photos and voice messages, and Town Square group chat for the LGBTQ+ community.',
     h1: 'A gay chat app for real conversations',
     intro: 'Pride is a gay chat app for Android and iPhone, for gay, bi, trans and queer adults wherever you live. Chat one to one with your matches, send photos and voice notes, and talk with the whole community in Town Square.',
-    related: ['/gay-dating-conversation-starters', '/lgbtq-dating-app', '/lgbtq-community-app', '/gay-dating-safety-tips', '/blog/dating-app-ghosting'],
+    related: ['/gay-dating-app', '/gay-dating-conversation-starters', '/lgbtq-dating-app', '/lgbtq-community-app', '/gay-dating-safety-tips', '/blog/dating-app-ghosting'],
     sections: [
       ['How chat works on Pride', [
         ul([
@@ -457,6 +459,84 @@ const pages = [
     ],
   },
   {
+    slug: 'gay-dating-app',
+    breadcrumb: 'Gay dating app',
+    updated: '2026-12-14',
+    article: true,
+    title: 'Gay Dating App for Dates, Relationships & Chat | Pride',
+    description: 'Pride is a gay dating app for gay and bi men: swipe and match, chat free with matches, verified profiles and moderated photos. Free on Android and iPhone.',
+    h1: 'A gay dating app for dates, relationships and friends',
+    intro: 'Pride is a gay dating app for gay, bi and queer men, on Android and iPhone. Swipe and match with men near you, chat free with your matches and look for the verified badge. Here is how it works, what is free, and how to choose the right gay dating app for you.',
+    related: ['/grindr-alternative', '/gay-chat-app', '/gay-dating-conversation-starters', '/gay-dating-safety-tips', '/private-lgbtq-dating-app', '/lgbtq-dating-app', '/blog/gay-dating-profile-bio-examples'],
+    sections: [
+      ['What people want from a gay dating app', [
+        p('Most gay men have used more than one app. The biggest ones are built around a grid of the nearest profiles, which works well for meeting someone tonight. Many people also want something else: a date, a relationship, or friends in a new city. A good gay dating app should make it easy to:'),
+        ul([
+          'See who is near you, and how far away they are.',
+          'Say what you are looking for, and find men who want the same.',
+          'Know the person matches their photos before you meet.',
+          'Chat without hitting a paywall after a few messages.',
+        ]),
+      ].join('\n')],
+      ['How Pride works', [
+        ul([
+          'Make a profile with up to six photos, a bio and how you identify: gay, bi, queer, top, bottom, versatile, side and more.',
+          'Swipe on men near you. If you both like each other, it is a match and your chat opens.',
+          'Use Explore to browse members around you, with people online now at the top.',
+          'Filter by identity, age, distance and verified profiles.',
+          'Chat with your matches for free, with no message limit, including photos and voice notes.',
+        ]),
+        p('Pride is for the whole LGBTQ+ community, so you will also find bi, trans and non-binary members. You choose who you see with the identity filter.'),
+      ].join('\n')],
+      ['Dates and relationships, not only hookups', [
+        p('Pride is built for dating, relationships and friendship. Matching first means both of you are interested before the chat starts, and free unlimited chat with matches means you can take your time. Write what you want in your bio ("looking for something serious", "new in town, up for a drink") and read profiles before you like someone.'),
+        p('For first-message ideas, see our <a href="/gay-dating-conversation-starters">gay dating conversation starters</a>.'),
+      ].join('\n')],
+      ['Real profiles and safety', [
+        ul([
+          'Adults only (18+), with a date-of-birth check at sign-up.',
+          'Every photo is reviewed by a moderator before others can see it. No nudity.',
+          'A quick selfie check gives members a verified badge, and you can choose to see only verified profiles.',
+          'Phone numbers and other contact details are blocked in free chats before a match, which cuts down on spam and scams.',
+          'Block or report anyone from their profile or chat.',
+        ]),
+        p('Before you meet, read our <a href="/gay-dating-safety-tips">gay dating safety tips</a> and how to <a href="/spot-fake-profiles-dating-scams">spot fake profiles and scams</a>.'),
+      ].join('\n')],
+      ['Privacy', [
+        p('Not everyone is out everywhere. Pride never shows your phone number or email to other members, and incognito mode on paid plans hides your profile from everyone except the people you have liked. More in <a href="/private-lgbtq-dating-app">private dating on Pride</a>.'),
+      ].join('\n')],
+      ['What is free', [
+        table(['', 'Free', 'Plus', 'Gold'], [
+          ['Likes', '10 a day', '50 a day', 'Unlimited'],
+          ['Chat with matches', 'Unlimited', 'Unlimited', 'Unlimited'],
+          ['New chats before a match', '5 in total, up to 5 messages each', '10 a day', '50 a day'],
+          ['See who liked you', 'No', 'Yes', 'Yes'],
+          ['Incognito mode', 'No', 'Yes', 'Yes'],
+          ['Travel mode', 'No', 'No', 'Yes'],
+        ]),
+        p('Prices are shown in your local currency in the app before you pay, and you can cancel anytime in your Google Play or Apple account. In India, Android users can also buy a one-time VIP Pass with UPI that does not renew on its own.'),
+      ].join('\n')],
+      ['How to choose a gay dating app', [
+        p('There is no single best app for everyone. Grindr has the most members in most cities. Others focus on relationships, on a particular community, or on a particular country. Ask yourself:'),
+        ul([
+          'Are there active members near me? Try an app for a week before you judge it.',
+          'Does it suit what I want: hookups, dates, a relationship or friends?',
+          'Can I chat for free, or does it lock messages quickly?',
+          'Does it check photos and verify profiles?',
+        ]),
+        p('Many people use two apps at once. Our blog compares the options in <a href="/blog/best-gay-dating-apps">best gay dating apps</a> and <a href="/blog/apps-like-grindr">apps like Grindr</a>.'),
+        p('<span class="note">Grindr is a trademark of its owner. Pride is not affiliated with it.</span>'),
+      ].join('\n')],
+    ],
+    faq: [
+      ['What is the best gay dating app?', 'It depends on what you want and where you live. Grindr has the most members in many cities. If you want swipe-and-match dating, free unlimited chat with matches and verified profiles, Pride is free to try on Android and iPhone.'],
+      ['Is there a gay dating app for relationships?', 'Yes. Pride is built for dates, relationships and friendship: you match first, then chat for free with no message limit, and you can say what you are looking for in your bio.'],
+      ['Is Pride free?', 'Yes. Making a profile, swiping, matching and chatting with your matches are free. Free members get 10 likes a day. Plus and Gold are optional paid plans.'],
+      ['Is Pride only for gay men?', 'No. Pride is for gay, bi, lesbian, trans, queer and non-binary adults. Use the identity filter to see the people you want to meet.'],
+      ['How do I know a profile is real?', 'Look for the verified badge, which needs a selfie check. Every photo on Pride is also reviewed by a moderator. Do a video call before you meet.'],
+    ],
+  },
+  {
     slug: 'lgbtq-dating-app',
     breadcrumb: 'LGBTQ+ dating app',
     updated: '2026-12-11',
@@ -464,7 +544,7 @@ const pages = [
     description: 'Pride is an LGBTQ+ dating app for gay, lesbian, bi, trans, queer and non-binary adults. Match, chat free with matches and join Town Square.',
     h1: 'An LGBTQ+ dating app for the whole community',
     intro: 'Pride is a dating and chat app for gay, lesbian, bisexual, trans, queer and non-binary adults. Swipe, match, chat and meet the community in Town Square, on Android and iPhone.',
-    related: ['/gay-chat-app', '/lesbian-dating-app', '/trans-dating-app', '/bisexual-dating-app', '/lgbtq-community-app', '/lgbtq-travel-dating-app', '/gay-dating-conversation-starters', '/gay-dating-safety-tips', '/guides', '/blog/is-pride-app-legit'],
+    related: ['/gay-dating-app', '/gay-chat-app', '/lesbian-dating-app', '/trans-dating-app', '/bisexual-dating-app', '/lgbtq-community-app', '/lgbtq-travel-dating-app', '/gay-dating-conversation-starters', '/gay-dating-safety-tips', '/guides', '/blog/is-pride-app-legit'],
     sections: [
       ['How Pride works', [
         ul([
@@ -821,7 +901,7 @@ const pages = [
     description: 'Looking for a Grindr alternative? Pride is an LGBTQ+ app with swipe and Explore, free unlimited chat with matches, photo review and selfie verification.',
     h1: 'A Grindr alternative for dating, chat and friends',
     intro: 'Pride is a dating, chat and community app for gay, bi, trans and queer adults, on Android and iPhone. If you want verified profiles, free chat with your matches and a community that isn’t only about hookups, here is how it compares.',
-    related: ['/lgbtq-dating-app', '/gay-chat-app', '/gay-dating-app-india', '/lgbtq-community-app', '/gay-dating-safety-tips', '/blog/selfie-verification-dating-apps'],
+    related: ['/gay-dating-app', '/lgbtq-dating-app', '/gay-chat-app', '/gay-dating-app-india', '/gay-dating-safety-tips', '/blog/selfie-verification-dating-apps'],
     sections: [
       ['Why people look for an alternative to Grindr', [
         p('Grindr is the biggest gay app in the world, and many people keep it. But they often try other apps too, for reasons like these:'),
@@ -1056,13 +1136,14 @@ const pages = [
   {
     slug: 'guides',
     breadcrumb: 'Guides',
-    updated: '2026-12-13',
+    updated: '2026-12-14',
     title: 'Guides to LGBTQ+ Dating, Chat, Safety and Privacy | Pride',
     description: 'All Pride guides in one place: gay, lesbian, bi, trans and queer dating, chat and community, travel dating, privacy and staying safe online and offline.',
     h1: 'Guides',
     intro: 'Everything we have written about dating, chat and staying safe as an LGBTQ+ adult, and how Pride works.',
     sections: [
       ['Dating on Pride', ul([
+        '<a href="/gay-dating-app">Gay dating app</a>: meeting gay and bi men for dates, relationships and friends.',
         '<a href="/lgbtq-dating-app">LGBTQ+ dating app</a>: how Pride works for gay, lesbian, bi, trans, queer and non-binary adults.',
         '<a href="/lesbian-dating-app">Lesbian dating</a>: meeting lesbian, bi and queer women.',
         '<a href="/bisexual-dating-app">Bisexual dating</a>: dating as a bi or pan person.',

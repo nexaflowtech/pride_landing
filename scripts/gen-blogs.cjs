@@ -19,6 +19,7 @@ const longDate = (d) => {
 const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const GUIDE_LABELS = {
+  '/gay-dating-app': 'Gay dating app',
   '/lgbtq-dating-app': 'LGBTQ+ dating app',
   '/gay-chat-app': 'Gay chat app',
   '/lesbian-dating-app': 'Lesbian dating',
@@ -44,6 +45,7 @@ const GUIDE_LABELS = {
 
 const NAV = [
   ['/lgbtq-dating-app', 'LGBTQ+ dating app'],
+  ['/gay-dating-app', 'Gay dating app'],
   ['/gay-chat-app', 'Gay chat app'],
   ['/lesbian-dating-app', 'Lesbian dating'],
   ['/trans-dating-app', 'Trans and non-binary dating'],

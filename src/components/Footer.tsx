@@ -2,6 +2,7 @@ import { navigateTo } from '../utils';
 
 const guides = [
   { label: 'LGBTQ+ dating app', href: '/lgbtq-dating-app' },
+  { label: 'Gay dating app', href: '/gay-dating-app' },
   { label: 'Gay chat app', href: '/gay-chat-app' },
   { label: 'Lesbian dating', href: '/lesbian-dating-app' },
   { label: 'Trans and non-binary dating', href: '/trans-dating-app' },
