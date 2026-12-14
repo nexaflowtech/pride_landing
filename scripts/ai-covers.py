@@ -77,7 +77,7 @@ def generate(post, refs):
                                  headers={'Content-Type': 'application/json', 'x-goog-api-key': KEY})
     for attempt in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=180) as r:
+            with urllib.request.urlopen(req, timeout=120) as r:
                 data = json.load(r)
             for cand in data.get('candidates', []):
                 for part in cand.get('content', {}).get('parts', []):
@@ -133,10 +133,13 @@ def main():
             if slug not in done:
                 done.append(slug)
             made.append(slug)
-            print(f'OK   {slug}')
+            print(f'OK   {slug}', flush=True)
         except Exception as e:  # keep going; the screenshot cover stays in place
             failed.append((slug, str(e)))
-            print(f'FAIL {slug}: {e}')
+            print(f'FAIL {slug}: {e}', flush=True)
+            if len(failed) >= 2 and not made:
+                print('Two failures and no successes; stopping early (check key, billing or network).', flush=True)
+                break
     DONE.write_text(json.dumps(done, indent=2) + '\n', encoding='utf-8')
     print(f'{len(made)} covers made, {len(failed)} failed.')
     return 0
