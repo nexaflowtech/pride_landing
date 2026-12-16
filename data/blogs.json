@@ -2396,7 +2396,7 @@
     "breadcrumb": "Gay dating red flags",
     "description": "The red flags to watch for on gay dating apps and early dates, from scam warning signs to controlling behaviour, and what to do when you spot one.",
     "published": "2026-12-15",
-    "updated": "2026-12-15",
+    "updated": "2026-12-16",
     "readingTime": "6 min read",
     "image": "/blog/gay-dating-red-flags.webp",
     "imageAlt": "Man reading his phone with a small red flag beside the screen",
@@ -2440,12 +2440,24 @@
         "html": "<ol start=\"12\"><li><strong>Isolation and control.</strong> Checking your phone, deciding who you see, getting angry when you spend time with friends. Abuse happens in gay relationships too, and it often starts this way.</li></ol><p>If that sounds familiar, in the US the National Domestic Violence Hotline is on 1-800-799-7233. In the UK, Galop runs an LGBT+ domestic abuse helpline on 0800 999 5428.</p>"
       },
       {
+        "heading": "Red flags about being out",
+        "html": "<p>Some red flags are specific to LGBTQ+ dating. Be careful with anyone who threatens to tell your family or employer about you, pressures you to come out before you are ready, or insists on keeping you completely hidden while expecting everything from you. Your coming-out is yours to decide. Anyone who uses it to control you is showing you who they are.</p>"
+      },
+      {
         "heading": "Green flags, for balance",
         "html": "<ul><li>He is happy to video call and to meet in public.</li><li>He asks questions and remembers the answers.</li><li>He respects your pace, with photos, with meeting, with sex.</li><li>His profile, photos and stories match up.</li></ul><p>More in <a href=\"/blog/gay-dating-apps-for-relationships\">gay dating apps for relationships</a>.</p>"
       },
       {
+        "heading": "Trust your gut, then check the facts",
+        "html": "<p>If something feels off, it often is. You don't need proof to slow down. Take a step back, ask a direct question, and see how they react. Someone who is genuine will answer calmly; someone who gets angry, defensive or vague when asked simple questions is giving you useful information.</p>"
+      },
+      {
         "heading": "What to do when you see one",
         "html": "<p>Slow down, ask a direct question, or simply unmatch. You don't owe anyone an explanation. If it is a scam or harassment, report the profile so the app can act: on Pride, report is in the profile options and in every chat. See <a href=\"/blog/report-someone-on-a-dating-app\">how reporting works</a>.</p>"
+      },
+      {
+        "heading": "Talk it through with a friend",
+        "html": "<p>When you like someone, it is easy to explain away warning signs. Telling a friend what is happening helps you see it clearly. If a friend says they are worried, listen, even if you don't agree straight away.</p>"
       }
     ],
     "faq": [
@@ -2464,6 +2476,18 @@
       [
         "Where can I get help with an abusive gay relationship?",
         "In the US, the National Domestic Violence Hotline (1-800-799-7233). In the UK, Galop's LGBT+ domestic abuse helpline (0800 999 5428). In an emergency call 911 or 999."
+      ],
+      [
+        "Can someone change after showing red flags?",
+        "People can change, but you can't make them. If someone shows a red flag, watch whether their behaviour changes over time, not just what they promise. Your safety comes first."
+      ],
+      [
+        "Is it a red flag if he is not out?",
+        "Not on its own. Many people can't be out safely. It becomes a red flag only if he lies to you, asks you to hide in ways that hurt you, or uses secrecy to control you."
+      ],
+      [
+        "What is a green flag on a gay dating app?",
+        "Someone who asks about you, remembers what you said, agrees to a video call, suggests meeting somewhere public and respects your pace. Consistency between what they say and what they do is the best sign."
       ]
     ]
   },
@@ -2475,7 +2499,7 @@
     "breadcrumb": "Dating in your 20s",
     "description": "Gay dating in your 20s: figuring out what you want, dating apps, coming out at your own pace, age gaps, staying safe, and not letting the apps run your life.",
     "published": "2026-12-15",
-    "updated": "2026-12-15",
+    "updated": "2026-12-16",
     "readingTime": "6 min read",
     "image": "/blog/gay-dating-in-your-20s.webp",
     "imageAlt": "Group of young men laughing together at a bar table",
@@ -2524,8 +2548,24 @@
         "html": "<p>Queer friends will outlast most of your 20s relationships. Join a club, a team, a Pride group or a group chat. See <a href=\"/blog/how-to-make-lgbtq-friends\">how to make LGBTQ+ friends</a>.</p>"
       },
       {
+        "heading": "Dating on a student or first-job budget",
+        "html": "<p>Dating doesn't need money. Coffee, a walk, street food, a free museum or a game night costs little and makes conversation easier than a loud bar. Splitting the bill is normal on gay dates, and so is taking turns. If money is tight, say so early and suggest something cheap; anyone worth seeing again will understand.</p>"
+      },
+      {
+        "heading": "Rejection is part of it",
+        "html": "<p>In your 20s you will match with people who never reply, go on dates that go nowhere, and like people who don't like you back. Everyone does. It hurts less once you see it as part of the process, not a verdict on you. Give yourself time between disappointments, and lean on friends rather than the app when you feel low.</p>"
+      },
+      {
+        "heading": "Living at home and dating",
+        "html": "<p>Many people in their 20s still live with family, especially in India. That can make dating feel complicated, particularly if you aren't out. Keep your app private with a phone lock, turn off message previews, and meet in public places like cafés, parks or museums. You don't have to come out to date, and you don't need to rush either. Read our guide to <a href=\"/private-lgbtq-dating-app\">dating privately</a>.</p>"
+      },
+      {
         "heading": "Health and safety basics",
         "html": "<ul><li>Meet in public first and tell a friend where you are.</li><li>Learn about PrEP and regular testing; a local sexual health clinic can help, often for free.</li><li>Never send money to someone you met online.</li><li>Be careful who you send intimate photos to.</li></ul>"
+      },
+      {
+        "heading": "When friends are pairing up and you aren't",
+        "html": "<p>It is easy to feel behind when friends start relationships, move in together or post couple photos. There is no deadline. Many gay men meet long-term partners later, after they know themselves better. Use this time to build a life you like, with friends, interests and work you care about. It makes you better company when the right person comes along.</p>"
       }
     ],
     "faq": [
@@ -2544,6 +2584,14 @@
       [
         "What dating app do young gay men use?",
         "Grindr, Tinder and Hinge are widely used. Pride is an LGBTQ+ app with swipe-and-match and free unlimited chat with matches."
+      ],
+      [
+        "How do I find a boyfriend in my 20s?",
+        "Say clearly in your profile that you are looking for something serious, use an app where people can see that, and meet people offline too, through friends, clubs and events. Give a kind second date a chance before deciding."
+      ],
+      [
+        "Should I date someone I met through friends?",
+        "It can work well, because you already share people you trust and they can tell you a bit about each other. Just remember that if it doesn't work out, you will keep seeing each other, so end things kindly."
       ]
     ]
   },
@@ -2555,7 +2603,7 @@
     "breadcrumb": "Sites vs apps",
     "description": "Gay dating sites or gay dating apps? How they differ, who each suits, what they cost, and why most gay men now meet through apps, with tips for either.",
     "published": "2026-12-15",
-    "updated": "2026-12-15",
+    "updated": "2026-12-16",
     "readingTime": "5 min read",
     "image": "/blog/gay-dating-sites-vs-apps.webp",
     "imageAlt": "Laptop and phone side by side, both showing dating profiles",
@@ -2596,12 +2644,24 @@
         "html": "<ul><li>You want to see who is nearby now.</li><li>You want quick matches and chat on the go.</li><li>You want photo checks and verified badges.</li></ul><p>See <a href=\"/blog/apps-like-grindr\">apps like Grindr</a> and <a href=\"/blog/best-gay-dating-apps\">best gay dating apps</a> for the main options.</p>"
       },
       {
+        "heading": "Why most people moved to apps",
+        "html": "<p>Ten years ago, many gay men met on websites they opened on a laptop in the evening. Today most dating happens on phones, for simple reasons: an app knows roughly where you are, so it can show people nearby, it sends you a notification when someone replies, and you can add a photo straight from your camera.</p><p>Sites still have real strengths. A bigger screen makes long profiles easier to read and long messages easier to write, and some people like keeping dating off their phone, away from notifications. If you only date in the evening, at a desk, a site can feel calmer.</p>"
+      },
+      {
         "heading": "What it costs",
         "html": "<p>Both usually have a free version with limits and paid plans for more. Read what the free plan really includes before you pay. On Pride, swiping, matching and chatting with matches are free; see <a href=\"/blog/free-lgbtq-dating-apps\">free LGBTQ+ dating apps</a> for what free means on different apps.</p>"
       },
       {
+        "heading": "Questions to ask before you sign up",
+        "html": "<p>Whether it is a site or an app, check these before you make a profile:</p><ul><li><strong>Is it adults only, and does it check age?</strong> Look for a date-of-birth check at sign-up.</li><li><strong>Are photos reviewed?</strong> Moderated photos mean fewer fake and explicit profiles.</li><li><strong>Can you block and report from every screen?</strong> You should never have to hunt for these.</li><li><strong>Can you delete your account easily?</strong> It should take a few taps, not an email chain.</li><li><strong>What does the free version include?</strong> Check whether you can actually chat without paying.</li><li><strong>Are prices in your currency?</strong> Plans priced for another country can cost far more than they seem.</li></ul>"
+      },
+      {
         "heading": "Safety is the same either way",
         "html": "<p>Video call before you meet, meet in public, and never send money. Scams run on sites and apps alike. See <a href=\"/gay-dating-safety-tips\">gay dating safety tips</a>.</p><p><span class=\"note\">Match, OkCupid, ROMEO and Grindr are trademarks of their owners. Pride is not affiliated with any of them.</span></p>"
+      },
+      {
+        "heading": "Using both without doubling the work",
+        "html": "<p>You don't have to choose only one. If you use a site and an app, use the same recent photos and a similar bio, so people who see you in both places recognise you. Turn off notifications you don't need, and don't pay for two subscriptions at once: try the free version of each for a couple of weeks, then pay only for the one where you actually have good conversations.</p>"
       }
     ],
     "faq": [
@@ -2620,6 +2680,18 @@
       [
         "What gay dating site is popular in Europe?",
         "ROMEO (PlanetRomeo) is long established in Germany and the Netherlands, alongside apps like Grindr, Scruff and Hornet."
+      ],
+      [
+        "Is it safer to use a dating site or a dating app?",
+        "Neither is safer by default. Safety depends on whether photos are reviewed, whether profiles can be verified, and how easy it is to block and report. Whatever you use, do a video call before meeting and meet somewhere public."
+      ],
+      [
+        "Do dating apps use more of my data than sites?",
+        "Apps can use your location to show people nearby, and they may ask for access to your photos and notifications. You can limit these in your phone's settings. Read each app's privacy policy to see what it stores and why."
+      ],
+      [
+        "Can I find a relationship on an app rather than a site?",
+        "Yes. Many long-term couples meet on apps. What matters more is whether the people you match with want the same thing as you, so say it clearly in your profile."
       ]
     ]
   },
@@ -2727,7 +2799,7 @@
     "breadcrumb": "Apps like Grindr",
     "description": "Looking for apps like Grindr? An honest look at seven alternatives for gay and bi men: who each app suits, what is free and what users complain about.",
     "published": "2026-12-14",
-    "updated": "2026-12-14",
+    "updated": "2026-12-16",
     "readingTime": "6 min read",
     "image": "/blog/apps-like-grindr.webp",
     "imageAlt": "Several phones side by side showing different dating app layouts",
@@ -2784,8 +2856,20 @@
         "html": "<p>Huge user base and simple swiping, with settings to see men. Good for numbers, though you will do more filtering to find gay and bi men looking for what you are.</p>"
       },
       {
+        "heading": "What to look for in an alternative",
+        "html": "<ul><li><strong>What people use it for.</strong> Some apps are mostly for quick meets, others for dates and relationships, others for friends.</li><li><strong>Who uses it near you.</strong> An app is only useful if people in your city are on it. Check before you pay.</li><li><strong>Safety tools.</strong> Look for photo review, verification and easy block and report.</li><li><strong>Price in your currency.</strong> Plans priced for the US or Europe can be expensive elsewhere.</li></ul>"
+      },
+      {
         "heading": "How to pick",
         "html": "<table><thead><tr><th scope=\"col\">If you want</th><th scope=\"col\">Try</th></tr></thead><tbody><tr><th scope=\"row\">The same format, different crowd</th><td>Scruff, Hornet</td></tr><tr><th scope=\"row\">Relationships</th><td>Hinge, Pride</td></tr><tr><th scope=\"row\">Verified profiles and free chat with matches</th><td>Pride</td></tr><tr><th scope=\"row\">Europe or India</th><td>ROMEO, Pride</td></tr><tr><th scope=\"row\">The most people</th><td>Tinder, alongside Grindr</td></tr></tbody></table><p>Ratings, prices and features change often; we checked these in December 2026. <span class=\"note\">Grindr, Scruff, Jack'd, Hornet, ROMEO, Taimi, Hinge and Tinder are trademarks of their owners. Pride is not affiliated with any of them.</span></p>"
+      },
+      {
+        "heading": "Switching without losing people",
+        "html": "<p>If you are moving to a new app, you don't need to delete your old one straight away. Use both for a few weeks and see where the conversations are better. If you want to keep talking to someone you met elsewhere, swap contact details only once you trust them, and do a video call first.</p>"
+      },
+      {
+        "heading": "Using more than one app without burning out",
+        "html": "<p>Many gay men use two or three apps. It works if you keep it manageable: turn off notifications on the ones you check least, use the same photos everywhere, and take a break when swiping stops being fun. See our tips on <a href=\"/blog/gay-dating-app-fatigue\">dating app fatigue</a>.</p>"
       }
     ],
     "faq": [
@@ -2804,6 +2888,18 @@
       [
         "Can I use Grindr and another app at the same time?",
         "Yes. Each app has its own profiles, so you can try another without leaving Grindr."
+      ],
+      [
+        "Which Grindr alternative is best for relationships?",
+        "Apps where both people have to like each other before chatting tend to suit relationships better, because you only talk to people who are interested in you. Say clearly in your profile what you are looking for."
+      ],
+      [
+        "Are Grindr alternatives safer?",
+        "Some have more safety features, like photo review and selfie verification, but no app removes every risk. Whatever you use, do a video call first, meet in public and never send money to someone you met online."
+      ],
+      [
+        "Do Grindr alternatives work in small towns?",
+        "It depends on how many people use each app near you. Try a few for free, widen your distance, and use group chats like Town Square on Pride to meet people who are not close by."
       ]
     ]
   },
@@ -2815,7 +2911,7 @@
     "breadcrumb": "Is Grindr safe?",
     "description": "Is Grindr safe to use? The real risks on Grindr and other gay apps, from fake profiles and sextortion to privacy, and simple steps to stay safe.",
     "published": "2026-12-14",
-    "updated": "2026-12-14",
+    "updated": "2026-12-16",
     "readingTime": "6 min read",
     "image": "/blog/is-grindr-safe.webp",
     "imageAlt": "Man checking his phone with a shield icon, feeling safe on a dating app",
@@ -2859,6 +2955,10 @@
         "html": "<ul><li>They want to move to WhatsApp, Snapchat or Telegram within minutes.</li><li>They ask for intimate photos almost straight away.</li><li>Their story doesn't add up, or the profile is brand new with one perfect photo.</li><li>They ask for money, gift cards or crypto, for any reason.</li><li>They insist on meeting at a private address you don't know.</li></ul><p>More warning signs in <a href=\"/spot-fake-profiles-dating-scams\">how to spot fake profiles and scams</a>.</p>"
       },
       {
+        "heading": "Settings to check on any app",
+        "html": "<ul><li>Hide or blur your distance if the app lets you.</li><li>Don't link your Instagram or other social media to your profile.</li><li>Use photos that aren't on your other accounts.</li><li>Turn off message previews on your lock screen.</li><li>Set an app lock if other people use your phone.</li></ul><p>None of these stop every risk, but together they make it much harder for someone to find out who you are or where you live.</p>"
+      },
+      {
         "heading": "If something goes wrong",
         "html": "<p>Stop replying, don't pay, keep screenshots and report the profile in the app. In the US you can report online crimes at ic3.gov; in the UK, to Report Fraud or the police on 101. In an emergency call 911 in the US or 999 in the UK. See <a href=\"/blog/report-someone-on-a-dating-app\">how to report someone on a dating app</a>.</p>"
       },
@@ -2883,6 +2983,18 @@
       [
         "Is there a safer alternative to Grindr?",
         "Look for apps that review photos and verify profiles. Pride checks every photo, offers selfie verification and blocks phone numbers in chats before a match."
+      ],
+      [
+        "Should I tell someone where I am going before a meet?",
+        "Yes. Tell a friend who you are meeting, where and when, and share your live location. Agree that you will message them when you get home."
+      ],
+      [
+        "Can I use Grindr without showing my face?",
+        "Many people do, especially if they aren't out. Expect fewer replies, and be ready to share a face photo or do a video call privately with someone you trust before meeting."
+      ],
+      [
+        "What should I do if someone threatens me after a meet?",
+        "Go somewhere safe, save the messages and report the profile. If you are in danger, call 112 in India, 911 in the US or 999 in the UK. Don't pay anyone who threatens you."
       ]
     ]
   },
@@ -2894,7 +3006,7 @@
     "breadcrumb": "Get more matches",
     "description": "Not getting matches on gay dating apps? Practical fixes for your photos, bio and habits that get more likes and better replies, on any app you use.",
     "published": "2026-12-14",
-    "updated": "2026-12-14",
+    "updated": "2026-12-16",
     "readingTime": "5 min read",
     "image": "/blog/how-to-get-more-matches-gay-dating-apps.webp",
     "imageAlt": "Smiling man holding a phone as match hearts pop up from the screen",
@@ -2949,6 +3061,26 @@
       {
         "heading": "7. Send a real first message",
         "html": "<p>A match only counts if you talk. Mention something from their profile and ask a question. Ideas in <a href=\"/gay-dating-conversation-starters\">conversation starters</a> and <a href=\"/gay-dating-conversation-starters\">what to text after matching</a>.</p>"
+      },
+      {
+        "heading": "8. Use filters to find the right people",
+        "html": "<p>More matches start with seeing the right people. On Pride, Explore lets you filter by identity, age, distance and verified profiles. If you see the same few faces every day, widen your distance or age range a little. If you keep matching with people who want something different from you, narrow it.</p>"
+      },
+      {
+        "heading": "9. Refresh your profile every few weeks",
+        "html": "<p>If your matches slow down, change something real. Try a different first photo, add a recent one, or update your bio with something current, like a trip you are planning or a show you are watching. A small change gives people who skipped you before a reason to look again. Never use old or edited photos to stand out: it backfires as soon as you meet.</p>"
+      },
+      {
+        "heading": "What doesn't work",
+        "html": "<ul><li><strong>Liking everyone.</strong> You get matches you don't want to talk to, and chats that go nowhere.</li><li><strong>A list of who you don't want.</strong> Bios full of \"no this, no that\" put off the people you would like.</li><li><strong>Copying a bio you found online.</strong> People notice, and it says nothing about you.</li><li><strong>Group photos only.</strong> If people can't tell which one is you, they move on.</li></ul>"
+      },
+      {
+        "heading": "Matches are a start, not the goal",
+        "html": "<p>Fifty matches with no conversations feel worse than five good chats. Once your profile is working, spend your energy on replying, asking questions and suggesting a meet when it feels right. Our <a href=\"/gay-dating-conversation-starters\">guide to starting a conversation</a> has openers that get replies.</p>"
+      },
+      {
+        "heading": "10. Be patient in a smaller city",
+        "html": "<p>If you live in a smaller city or town, there are simply fewer people on any app. That is not a sign your profile is bad. Widen your distance a little, check in a few times a week rather than every hour, and use group chats like Town Square on Pride to meet people before you match. Matches come more slowly, but they are often more meaningful.</p>"
       }
     ],
     "faq": [
@@ -2967,6 +3099,10 @@
       [
         "What time are gay dating apps busiest?",
         "Usually evenings and Sundays, when more people are online."
+      ],
+      [
+        "Why do I get matches but no replies?",
+        "Usually the first message is the problem. \"Hi\" gives the other person nothing to answer. Mention something from their profile and ask an open question, and reply within a day while the match is fresh."
       ]
     ]
   },
@@ -2978,7 +3114,7 @@
     "breadcrumb": "First time on a gay app",
     "description": "New to gay dating apps? How to pick an app, set up your profile, stay private if you are not out, start conversations and meet safely for the first time.",
     "published": "2026-12-14",
-    "updated": "2026-12-14",
+    "updated": "2026-12-16",
     "readingTime": "6 min read",
     "image": "/blog/first-time-on-a-gay-dating-app.webp",
     "imageAlt": "Young man opening a dating app on his phone for the first time",
@@ -3027,8 +3163,20 @@
         "html": "<p>You can ignore messages, unmatch, block and report. You don't owe anyone a reply, a photo or a meeting. If someone pushes for explicit photos or to move to WhatsApp straight away, that is a reason to slow down, not speed up.</p>"
       },
       {
+        "heading": "Your first week: a simple plan",
+        "html": "<ul><li><strong>Day 1:</strong> make your profile with two or three recent photos and a short bio. Get verified if you are comfortable.</li><li><strong>Days 2 and 3:</strong> browse and like a few people who look interesting. Don't try to match with everyone.</li><li><strong>Days 4 and 5:</strong> reply to your matches and ask questions about their profile.</li><li><strong>Days 6 and 7:</strong> keep one or two good conversations going. If one feels right, suggest a video call.</li></ul><p>There is no rush. Some people meet in their first week, others take months.</p>"
+      },
+      {
+        "heading": "When you get messages you don't want",
+        "html": "<p>You may get explicit messages, rude comments or people who won't take no for an answer. You don't owe anyone a reply. Block anyone who makes you uncomfortable, and report anyone who breaks the rules. On Pride, block and report are in every profile and chat, and moderators review reports.</p>"
+      },
+      {
         "heading": "Your first meet",
         "html": "<ol><li>Video call first.</li><li>Meet in a public place, like a cafe or bar.</li><li>Tell a friend where you will be.</li><li>Keep it short. You can always stay longer if it is going well.</li></ol><p>More in <a href=\"/gay-dating-safety-tips\">safety tips</a> and <a href=\"/blog/gay-first-date-tips\">gay first date tips</a>.</p>"
+      },
+      {
+        "heading": "Feeling overwhelmed is normal",
+        "html": "<p>Dating apps can feel like a lot at first: new words, lots of faces, people who disappear. That is normal. Take breaks, turn off notifications you don't need, and remember that you set the pace. Our <a href=\"/blog/gay-dating-app-fatigue\">guide to dating app fatigue</a> has more ideas.</p>"
       }
     ],
     "faq": [
@@ -3047,6 +3195,18 @@
       [
         "Is it OK to say I am new to gay dating?",
         "Yes. Many people find it endearing, and it sets expectations for a slower pace."
+      ],
+      [
+        "What should my first message be?",
+        "Mention something from their profile and ask an open question about it, such as a photo spot or an interest. It gets more replies than \"hi\". See our guide to starting a conversation on a gay dating app."
+      ],
+      [
+        "Should I tell matches it is my first time on a dating app?",
+        "If you want to. Many people find it endearing, and it explains if you are slower to reply or not ready to meet yet. Just don't share personal details with someone you haven't got to know."
+      ],
+      [
+        "What if I see someone I know on the app?",
+        "It happens, especially in smaller cities. Being on the same app means you are both there. You don't need to message them, and you can block them if you would rather they didn't see you."
       ]
     ]
   },
@@ -3146,7 +3306,7 @@
     "breadcrumb": "Gay dating over 40",
     "description": "Dating as a gay or queer man over 40, 50 or 60: how to set up your profile, filter by age, find people who want the same thing, and date with confidence.",
     "published": "2026-12-13",
-    "updated": "2026-12-13",
+    "updated": "2026-12-16",
     "readingTime": "4 min read",
     "image": "/blog/gay-dating-over-40.webp",
     "imageAlt": "Illustration of two men in their 40s or 50s with touches of grey hair laughing together over coffee at a café table",
@@ -3195,8 +3355,20 @@
         "html": "<p>Grid apps that show who is nearby right now suit quick meetups. If you want dates or a relationship, apps where both people have to like each other before chatting tend to work better. On Pride, chatting with your matches is free with no message limit, so conversations can take their time. Read <a href=\"/blog/best-gay-dating-apps\">how to choose a gay dating app</a>.</p>"
       },
       {
+        "heading": "Dating again after a long relationship",
+        "html": "<p>If you are dating after a long relationship, a divorce or years of being single, apps can feel very different from how you met people before. Go slowly. Start by chatting, not meeting, until you feel comfortable again. You don't need to explain your whole history to every match; share it when a connection grows.</p>"
+      },
+      {
         "heading": "Make friends too",
         "html": "<p>Many people over 40 say the hardest part isn't dating, it's finding LGBTQ+ friends after moving or a breakup. Group chats help. Town Square on Pride is a public chat for the whole community, and our post on <a href=\"/blog/how-to-make-lgbtq-friends\">making LGBTQ+ friends as an adult</a> has more ideas.</p>"
+      },
+      {
+        "heading": "Talking about the bigger things",
+        "html": "<p>At this stage of life, many people bring more with them: children, ex-partners, caring for parents, health conditions, a career they don't want to move. These aren't things to hide, but they don't belong in the first message either. Mention what matters most in your bio, and talk about the rest once you know you both want to see each other again.</p>"
+      },
+      {
+        "heading": "Age differences",
+        "html": "<p>Some men over 40 date younger men, some date older, and many date people their own age. All of it is fine when both people are adults and want the same thing. Be honest about your age, and be wary of anyone who seems more interested in your money than in you. If someone asks for money, gifts or help with a \"crisis\", step back.</p>"
       },
       {
         "heading": "Stay safe, at any age",
@@ -3215,6 +3387,14 @@
       [
         "How do I avoid scams as an older gay man?",
         "Never send money to someone you met online, do a video call before meeting, keep the chat in the app at first, and be wary of anyone who pushes to move to another app quickly."
+      ],
+      [
+        "Is it harder to date as a gay man over 40?",
+        "It can feel that way on apps full of younger profiles, but many men over 40 date successfully. Be clear about what you want, use an honest age range, and meet people offline through friends and interests too."
+      ],
+      [
+        "Should I mention I have children on my dating profile?",
+        "Yes, if you do. It helps you find people who are happy to date a parent and saves time for both of you. You don't need to share details or photos of your children."
       ]
     ]
   },
@@ -3226,7 +3406,7 @@
     "breadcrumb": "Making LGBTQ+ friends",
     "description": "Where to meet gay, lesbian, bi, trans and queer friends as an adult, from sports clubs to group chats, and how to turn a chat into a real friendship.",
     "published": "2026-12-13",
-    "updated": "2026-12-13",
+    "updated": "2026-12-16",
     "readingTime": "4 min read",
     "image": "/blog/how-to-make-lgbtq-friends.webp",
     "imageAlt": "Illustration of four diverse LGBTQ+ friends laughing together after a running club, one wearing a small rainbow pin",
@@ -3271,8 +3451,20 @@
         "html": "<p>If you have just come out or are still working it out, start somewhere low-pressure: an online group, a hobby club or a community centre drop-in. You don't need to know the \"rules\", and nobody expects you to. Most people remember their first time walking into a queer space and will be glad to see you.</p>"
       },
       {
+        "heading": "Keeping a new friendship going",
+        "html": "<p>Meeting someone you click with is the easy part. Friendships grow from seeing each other regularly. Suggest a second plan before the first one ends, invite them to something you are already doing, and check in now and then with a message or a voice note. Don't wait for the other person to make every plan.</p>"
+      },
+      {
+        "heading": "Friends across the community",
+        "html": "<p>Your closest friends don't have to share your exact identity. Gay men, lesbians, bi, trans and non-binary people all bring different experiences, and friendships across the community often teach you the most. Be curious, listen, and let people tell you about themselves in their own way.</p>"
+      },
+      {
         "heading": "Stay safe meeting new people",
         "html": "<p>Meet in public the first time, tell a friend where you're going, and be careful with anyone who asks for money or intimate photos. See <a href=\"/gay-dating-safety-tips\">safety tips</a>.</p>"
+      },
+      {
+        "heading": "If you feel shy",
+        "html": "<p>Making friends as an adult is hard for most people, and harder when you are shy. Small steps work: reply to one message in Town Square, go to one event and stay for half an hour, or bring a friend. It gets easier each time. Our post on <a href=\"/blog/gay-dating-for-introverts\">dating as an introvert</a> has more ideas that work for friendships too.</p>"
       }
     ],
     "faq": [
@@ -3287,6 +3479,18 @@
       [
         "How do I make queer friends in a new city?",
         "Look for the local LGBTQ+ community centre, queer sports clubs and meetup groups, and ask in Town Square what is on that week."
+      ],
+      [
+        "How long does it take to make close friends?",
+        "Usually months, not weeks. Close friendships grow from spending time together regularly, so meet up often and keep in touch between plans."
+      ],
+      [
+        "Can I use a dating app to find friends?",
+        "Yes. Say in your bio that you are looking for friends, and use group spaces like Town Square on Pride, where people chat without having to match first."
+      ],
+      [
+        "How do I make friends if I am not out?",
+        "Online spaces and group chats let you meet people without sharing your name or photos at first. Take your time, share more as you build trust, and meet in public places when you are ready."
       ]
     ]
   },
@@ -3298,7 +3502,7 @@
     "breadcrumb": "First date tips",
     "description": "First date tips for gay and queer people: what to check before you meet, what to talk about, who pays, how to stay safe, and what to text after the date.",
     "published": "2026-12-13",
-    "updated": "2026-12-13",
+    "updated": "2026-12-16",
     "readingTime": "4 min read",
     "image": "/blog/gay-first-date-tips.webp",
     "imageAlt": "Illustration of two men on a first date sitting across a small café table with two coffee cups and a pink heart above them",
@@ -3335,8 +3539,16 @@
         "html": "<p>Ask open questions and listen. Good topics: what they love about their job or city, travel, the best thing they ate recently, what they're looking forward to. Pick up threads from your chat: \"You mentioned you'd just started climbing. How's it going?\"</p><p>It's fine to talk about coming out or being queer if it comes up, but let it come up. A first date isn't an interview about anyone's past.</p><p>Put your phone away, keep drinks moderate, and be yourself. If you need more ideas, our <a href=\"/gay-dating-conversation-starters\">conversation starters</a> work in person too.</p>"
       },
       {
+        "heading": "Easy things to talk about",
+        "html": "<ul><li>Something from their profile or your chat that you wanted to ask more about.</li><li>Travel: where they have been and where they want to go.</li><li>Food, films, music or a series you both like.</li><li>What they enjoy about where they live.</li><li>A funny story from your week.</li></ul><p>Skip exes, money and politics on the first date unless they bring it up. Ask questions and listen to the answers; it is more attractive than any line.</p>"
+      },
+      {
         "heading": "Who pays?",
         "html": "<p>There is no rule in gay and queer dating, which is freeing. Common approaches: split it, the person who invited offers, or one of you pays and the other gets the next round or the next date. Offer lightly and go with whatever feels natural.</p>"
+      },
+      {
+        "heading": "Nerves are normal",
+        "html": "<p>Almost everyone is nervous on a first date. Arrive a few minutes early so you aren't rushing, take a few slow breaths, and remember that the other person is probably nervous too. It is fine to say so: \"I'm a bit nervous\" often breaks the ice.</p>"
       },
       {
         "heading": "If something feels wrong",
@@ -3349,6 +3561,10 @@
       {
         "heading": "Where to go",
         "html": "<p>Need ideas? Most first date ideas work anywhere: coffee, a walk, a museum, a comedy night, a market, a queer event. Our list of <a href=\"/blog/gay-first-date-ideas-india\">first date ideas</a> was written for India, but most of them work in any city.</p>"
+      },
+      {
+        "heading": "Go easy on the alcohol",
+        "html": "<p>A drink can help you relax, but keep it to one or two. You will remember the conversation, make better decisions and get home safely. Watch your drink and don't leave it unattended.</p>"
       }
     ],
     "faq": [
@@ -3367,6 +3583,18 @@
       [
         "How do I stay safe on a first date?",
         "Do a video call first, meet in public, tell a friend, arrange your own transport and leave if anything feels wrong."
+      ],
+      [
+        "How long should a first date last?",
+        "An hour or two is enough. Keep it short enough that you both leave wanting more, and plan a natural end, like finishing a coffee or a walk."
+      ],
+      [
+        "What should I wear on a gay first date?",
+        "Wear something clean and comfortable that you feel good in and that suits the place. You don't need to dress up for a coffee; for dinner, a step up from everyday clothes works."
+      ],
+      [
+        "Is it okay to kiss on a first date?",
+        "If you both want to, yes. Read the moment, ask if you aren't sure, and respect a no. In public, think about where you are and whether you both feel safe."
       ]
     ]
   },
@@ -3378,7 +3606,7 @@
     "breadcrumb": "Dating a trans person",
     "description": "A respectful guide to dating a trans or non-binary person: what to ask and not ask, names and pronouns, meeting friends and family, and being a good partner.",
     "published": "2026-12-13",
-    "updated": "2026-12-13",
+    "updated": "2026-12-16",
     "readingTime": "5 min read",
     "image": "/blog/dating-a-trans-person.webp",
     "imageAlt": "Illustration of a trans woman and her partner walking hand in hand down a park path framed by soft blue and pink trees",
@@ -3423,12 +3651,28 @@
         "html": "<p>If you're exploring or this is new to you, that's okay, but be honest about what you're looking for. Many trans people are tired of being someone's experiment or secret. If you want a relationship, act like it: meet in daylight, introduce them to friends when the time is right, and don't hide them.</p>"
       },
       {
+        "heading": "Meeting friends and family",
+        "html": "<p>Introducing a partner to friends and family is a big step for anyone. For a trans partner, it can also mean worrying about how people will react. Talk before you go: who knows what, which name and pronouns to use, and what you will do if someone is rude. Be ready to step in, so your partner doesn't have to defend themselves alone.</p>"
+      },
+      {
+        "heading": "Intimacy: ask, don't assume",
+        "html": "<p>Don't assume what someone's body is like, or what they want, based on their identity. Every person is different. Ask what they enjoy and what they don't, listen, and check in as things change. Consent and comfort matter in every relationship; being open about them makes intimacy better for both of you.</p>"
+      },
+      {
         "heading": "Safety and privacy matter more",
         "html": "<p>Trans people face more harassment, online and in person. Let your date choose where to meet, and respect it if they want a video call first or want to keep things private for a while. Don't share their trans status with anyone without their permission. Being out is their choice to make.</p>"
       },
       {
         "heading": "Meeting trans and non-binary people on Pride",
         "html": "<ul><li>Members can choose identities including trans, non-binary and queer, and you can filter Explore by identity.</li><li>Every photo is reviewed by a moderator, and selfie verification adds a badge.</li><li>Report and block are on every profile and chat; harassment breaks the <a href=\"/community-guidelines\">community guidelines</a>.</li></ul><p>See <a href=\"/trans-dating-app\">trans and non-binary dating on Pride</a>.</p>"
+      },
+      {
+        "heading": "When other people comment",
+        "html": "<p>You may hear questions or comments from people who don't understand. You don't owe anyone an explanation of your partner's body or history. A simple \"That's private\" works. Back your partner up in public, and don't expect them to educate everyone you know. If someone keeps being disrespectful, it is fair to spend less time with them.</p>"
+      },
+      {
+        "heading": "Learn on your own time",
+        "html": "<p>If you want to understand more about trans experiences, read articles, books and personal stories written by trans people, rather than asking your partner to explain everything. It shows you care and takes pressure off them. When you do have questions, ask about how they feel and what they need, not about medical details or their past.</p>"
       }
     ],
     "faq": [
@@ -3447,6 +3691,14 @@
       [
         "Should I tell my friends my partner is trans?",
         "Only if your partner is happy for you to. Whether and when to share it is their decision."
+      ],
+      [
+        "Does dating a trans woman change my sexual orientation?",
+        "Your orientation is yours to name. Being attracted to a woman who is trans fits whatever label you already use for being attracted to women, and you don't need a new label unless you want one."
+      ],
+      [
+        "How do I support a trans partner who is not out to everyone?",
+        "Follow their lead on who knows, which name and pronouns to use in different places, and what you share online. Ask before you post photos together, and never out them to anyone."
       ]
     ]
   },
@@ -3458,7 +3710,7 @@
     "breadcrumb": "Gay chat rooms",
     "description": "Looking for a gay chat room? Where LGBTQ+ people chat online today, from group chats in apps to forums, and how to pick a safe, moderated place to talk.",
     "published": "2026-12-13",
-    "updated": "2026-12-13",
+    "updated": "2026-12-16",
     "readingTime": "4 min read",
     "image": "/blog/gay-chat-rooms.webp",
     "imageAlt": "Illustration of five diverse adult portraits arranged around a shared pink and coral speech bubble with pride-coloured dots",
@@ -3503,8 +3755,16 @@
         "html": "<ul><li>One public chat for gay, lesbian, bi, trans, queer and non-binary members.</li><li>Free members can send 5 messages a day, plus a bonus for daily streaks. Plus and Gold members can send as many as they like.</li><li>You can share photos, reply to messages, and report or block anyone.</li><li>Moderators remove messages that break the <a href=\"/community-guidelines\">community guidelines</a> and can mute members who keep breaking them.</li></ul>"
       },
       {
+        "heading": "Chat room etiquette",
+        "html": "<ul><li>Say hello and read the room before posting a lot.</li><li>Keep it friendly. Public chats are for everyone, so leave explicit content out.</li><li>Don't post anyone's photos, numbers or personal details.</li><li>If someone isn't interested in talking, move on.</li><li>Report spam and abuse instead of arguing with it.</li></ul>"
+      },
+      {
         "heading": "Staying safe in any chat room",
         "html": "<p>Don't post your phone number, address or workplace in a public room. Be careful with anyone who quickly asks to move to another app, asks for money or asks for intimate photos. These are common signs of scams and blackmail. Our guide to <a href=\"/spot-fake-profiles-dating-scams\">fake profiles and scams</a> lists the warning signs, and <a href=\"/gay-dating-safety-tips\">gay dating safety tips</a> covers meeting in person.</p>"
+      },
+      {
+        "heading": "From a group chat to a private chat",
+        "html": "<p>Group chats are a low-pressure way to get to know people. If you get on with someone, you can move to a private chat. On Pride, you can like their profile, and if they like you back, your private chat opens. Keep the conversation in the app until you trust them.</p>"
       }
     ],
     "faq": [
@@ -3523,6 +3783,22 @@
       [
         "Can I chat in private as well?",
         "Yes. On Pride, once you match with someone you can chat one to one for free with no message limit."
+      ],
+      [
+        "What is Town Square on Pride?",
+        "Town Square is Pride's public chat room. Anyone can post messages and photos and reply to others, which makes it an easy way to meet people before you match."
+      ],
+      [
+        "How do I stop people messaging me in a chat room?",
+        "Block them. Blocking stops them seeing your profile or messaging you. If they are breaking the rules, report them as well."
+      ],
+      [
+        "Are chat rooms only for dating?",
+        "No. Many people use them to make friends, ask questions about their city or the community, or just talk."
+      ],
+      [
+        "Can I chat on Pride without matching first?",
+        "Yes. Town Square is open to everyone, and free members can also start a limited number of chats with people they haven't matched with yet."
       ]
     ]
   },
@@ -3534,7 +3810,7 @@
     "breadcrumb": "Best gay dating apps",
     "description": "The best gay dating app depends on what you want. Compare Grindr, Hornet, SCRUFF, ROMEO, Taimi, HER and Pride by who they are for and what is free.",
     "published": "2026-12-13",
-    "updated": "2026-12-13",
+    "updated": "2026-12-16",
     "readingTime": "5 min read",
     "image": "/blog/best-gay-dating-apps.webp",
     "imageAlt": "Illustration of a man thoughtfully comparing three phone cards showing heart, chat and star icons",
@@ -3579,6 +3855,10 @@
         "html": "<ul><li>Swipe and match, or browse Explore and filter by identity, age, distance and verified profiles.</li><li>Free chat with your matches, with no message limit, including photos and voice messages.</li><li>Town Square, a public group chat for the whole community.</li><li>Every photo is reviewed by a moderator, and members can verify with a selfie.</li><li>Plans priced in local currency; in India, Android users can pay by UPI.</li></ul><p>Pride is newer than Grindr or ROMEO, so in some cities you will see fewer people. Many members use it alongside another app. See the full <a href=\"/lgbtq-dating-app\">LGBTQ+ dating app</a> guide, or <a href=\"/gay-dating-app-india\">gay dating apps in India</a> if you live there.</p>"
       },
       {
+        "heading": "How to try an app properly",
+        "html": "<p>Give a new app two weeks before you decide. Fill in your profile completely, add recent photos and get verified, so you see the app at its best. Then look at the conversations, not the number of matches: are people replying, and are they looking for the same thing as you? That tells you more than any ranking.</p>"
+      },
+      {
         "heading": "Use more than one, safely",
         "html": "<p>Most people try two or three apps and keep the one that works. Whatever you use, do a video call before meeting, meet in public and never send money to someone you met online.</p><p><span class=\"note\">Grindr, Hornet, SCRUFF, ROMEO, Taimi and HER are trademarks of their owners. Pride is not affiliated with any of them. Features change often; this was checked in December 2026.</span></p>"
       }
@@ -3599,6 +3879,14 @@
       [
         "Are gay dating apps free?",
         "Most are free to join, with paid plans for extra features. On Pride, swiping, matching and chatting with matches are free."
+      ],
+      [
+        "How do I know if a dating app is right for me?",
+        "After two weeks, ask yourself whether you are having conversations you enjoy with people who want the same thing as you. If not, change your profile or try a different app."
+      ],
+      [
+        "Should I pay for a dating app?",
+        "Only once you know it works for you. Use the free version first, and pay when you want specific features, like seeing who liked you."
       ]
     ]
   },
@@ -3610,7 +3898,7 @@
     "breadcrumb": "Free LGBTQ+ dating apps",
     "description": "Most LGBTQ+ dating apps are free to join, but limits differ. What free plans usually include, what costs money, and exactly what is free on Pride.",
     "published": "2026-12-13",
-    "updated": "2026-12-13",
+    "updated": "2026-12-16",
     "readingTime": "4 min read",
     "image": "/blog/free-lgbtq-dating-apps.webp",
     "imageAlt": "Illustration of a relaxed man in an armchair holding a phone with a heart icon next to an open padlock and empty chat bubbles",
@@ -3651,12 +3939,24 @@
         "html": "<ul><li><strong>Plus:</strong> 50 likes a day, 10 new chats a day with people you haven't matched, see who liked you, and unlimited Town Square messages.</li><li><strong>Gold:</strong> unlimited likes, 50 new chats a day and travel mode to match in another city.</li></ul><p>Both plans include incognito mode, which hides you from everyone except people you have liked.</p><p>Prices are shown in your local currency in the app. In India, Android users can also buy a one-time VIP Pass with UPI that doesn't renew on its own.</p>"
       },
       {
+        "heading": "How free apps make money",
+        "html": "<p>Running a dating app costs money: servers, moderation, support and development. Free apps usually make it back in one of three ways: ads, optional paid plans, or both. Paid plans are not a trick in themselves; the question is whether the free version still lets you meet people. Be more careful with apps that make money in ways they don't explain.</p>"
+      },
+      {
         "heading": "Be careful with \"100% free\" apps",
         "html": "<p>Running an app costs money for servers and moderation. An app that is completely free with no ads or plans has to pay for that somehow, and sometimes it's with your data, or by not moderating at all. Look for:</p><ul><li>a clear privacy policy</li><li>photo review or verification</li><li>easy report and block</li><li>a way to delete your account</li></ul><p>Fake profiles are common on unmoderated apps. Our guide to <a href=\"/spot-fake-profiles-dating-scams\">fake profiles and scams</a> shows what to watch for.</p>"
       },
       {
         "heading": "Free apps for every identity",
         "html": "<p>Pride is free for gay, lesbian, bi, trans, queer and non-binary adults, and you can filter by identity. See <a href=\"/lesbian-dating-app\">lesbian dating</a>, <a href=\"/trans-dating-app\">trans and non-binary dating</a> and <a href=\"/bisexual-dating-app\">bisexual dating</a> on Pride. To compare other apps, read <a href=\"/blog/best-gay-dating-apps\">how to choose the best gay dating app</a>.</p>"
+      },
+      {
+        "heading": "When paying is worth it",
+        "html": "<p>Pay only once you know the app works for you. If you are getting good conversations on the free version and want more likes, to see who liked you, or features like incognito or travel mode, a plan can be worth it. Start with a short plan rather than a long one, and check prices in your own currency.</p>"
+      },
+      {
+        "heading": "Getting the most from a free plan",
+        "html": "<ul><li>Complete your profile and get verified, so the likes you have count.</li><li>Like people you actually want to talk to, not everyone.</li><li>Reply to matches quickly; on Pride, chatting with matches is free with no message limit.</li><li>Use Town Square to meet people before you match.</li></ul>"
       }
     ],
     "faq": [
@@ -3675,6 +3975,14 @@
       [
         "Is there a free lesbian dating app?",
         "Pride is free for lesbian, bi and queer women as well as gay men, trans and non-binary people, and you can filter who you see."
+      ],
+      [
+        "Are free dating apps safe?",
+        "They can be. Check that the app reviews photos, offers verification and makes it easy to block and report. Be careful with apps that don't say how they make money or ask for payment details up front."
+      ],
+      [
+        "Is Pride free for women and non-binary people too?",
+        "Yes. Making a profile, matching and chatting with matches are free for everyone on Pride, whatever your identity. Plus and Gold are optional for anyone who wants more features."
       ]
     ]
   },
@@ -3686,7 +3994,7 @@
     "breadcrumb": "Profile photo tips",
     "description": "Which photos get matches on gay and LGBTQ+ dating apps: your first photo, how many to add, what to avoid, and how to stay private if you aren't out.",
     "published": "2026-12-13",
-    "updated": "2026-12-13",
+    "updated": "2026-12-16",
     "readingTime": "4 min read",
     "image": "/blog/dating-profile-photo-tips.webp",
     "imageAlt": "Illustration of a man taking a selfie beside a sunlit window with three floating photo frames showing a portrait, full-length shot and hike",
@@ -3723,12 +4031,24 @@
         "html": "<p>Four to six is a good number. Show different sides of you:</p><ul><li>a clear close-up</li><li>a full-length photo</li><li>you doing something you love: hiking, cooking, playing music</li><li>you with friends (not as your first photo)</li><li>a photo from a place you've travelled</li></ul><p>Each photo gives people something to ask about. That makes <a href=\"/gay-dating-conversation-starters\">the first message</a> easier for them.</p>"
       },
       {
+        "heading": "Light and framing, simply",
+        "html": "<ul><li><strong>Face the light.</strong> Stand facing a window or stand outside in the shade. Avoid harsh sun overhead.</li><li><strong>Hold the camera at eye level.</strong> Low angles rarely flatter anyone.</li><li><strong>Leave some space around you.</strong> Show your head and shoulders, not only your face.</li><li><strong>Clean the lens.</strong> A smudged lens makes photos look hazy.</li></ul>"
+      },
+      {
         "heading": "What to avoid",
         "html": "<ul><li><strong>Heavy filters.</strong> People notice, and it raises doubts.</li><li><strong>Only selfies from the same angle.</strong> Mix it up.</li><li><strong>Photos with an ex or with children.</strong> Unless they're your own and you say so in your bio.</li><li><strong>Nudity or explicit photos.</strong> On Pride, every photo is reviewed by a moderator before anyone sees it, and nude photos are not approved.</li><li><strong>Screenshots, memes or celebrity photos.</strong> They look like a fake profile.</li></ul>"
       },
       {
+        "heading": "Photos that start conversations",
+        "html": "<p>Your later photos are where people find something to talk about. A photo of you cooking, hiking, playing an instrument, with your pet or at a place you love gives a match an easy first message. Pick photos that show different sides of your life rather than five versions of the same selfie.</p>"
+      },
+      {
         "heading": "If you aren't out",
         "html": "<p>You can still date. Some people use a first photo where they are recognisable but not too obvious, like a side view or a photo in a less familiar place, and share clearer photos once they match. On Pride, incognito mode (on paid plans) hides you from everyone except people you have liked. Read <a href=\"/private-lgbtq-dating-app\">private LGBTQ+ dating if you're not out</a> for more ways to stay discreet.</p>"
+      },
+      {
+        "heading": "Put your photos in the right order",
+        "html": "<p>First: a clear, recent photo of your face. Second: a full-length photo, so people know what you look like. After that: photos that show your interests and personality. Put any group photo last, and make sure it is clear which person is you.</p>"
       },
       {
         "heading": "Get verified",
@@ -3737,6 +4057,10 @@
       {
         "heading": "Then write a bio",
         "html": "<p>Photos get the swipe; the bio gets the message. Our <a href=\"/blog/gay-dating-profile-bio-examples\">gay dating profile bio examples</a> help you write one in a few minutes.</p>"
+      },
+      {
+        "heading": "Update your photos regularly",
+        "html": "<p>Your photos should look like you today. If you have changed your hair, grown a beard, lost or gained weight, or simply have photos older than a year, replace them. Matches feel let down when someone looks different in person, and it starts the date on the wrong foot. New photos can also bring new matches from people who skipped your old ones.</p>"
       }
     ],
     "faq": [
@@ -3755,6 +4079,14 @@
       [
         "Can I use a dating app without showing my face?",
         "You can, but profiles with clear face photos get far more matches. If you aren't out, consider incognito mode and sharing clearer photos after you match."
+      ],
+      [
+        "Should I use filters on my dating photos?",
+        "Keep it light. A little brightness or contrast is fine, but beauty filters that change your face make the first meeting awkward. People want to recognise you when you meet."
+      ],
+      [
+        "Can I use a photo with my pet or my friends?",
+        "Yes. Photos with a pet or friends show your life and give people something to talk about. Just keep your first photo of you alone, and make sure people can tell which person you are in group shots."
       ]
     ]
   },
@@ -3849,7 +4181,7 @@
     "breadcrumb": "Selfie verification",
     "description": "How selfie verification works on dating apps, what a verified badge proves and what it doesn't, and how to get verified on Pride.",
     "published": "2026-12-12",
-    "updated": "2026-12-12",
+    "updated": "2026-12-16",
     "readingTime": "3 min read",
     "image": "/blog/selfie-verification-dating-apps.webp",
     "imageAlt": "Illustration of a shield next to a profile card with a green check mark",
@@ -3888,12 +4220,24 @@
         "html": "<ul><li>Take a quick selfie check in the app. If it matches your profile photos, you get a verified badge.</li><li>In Explore, you can filter to see only verified profiles.</li><li>Separately, every photo on Pride is reviewed by a moderator before other members can see it, and nudity isn't allowed.</li></ul><p>For how Pride handles your data, see the <a href=\"/privacy\">privacy policy</a>.</p>"
       },
       {
+        "heading": "Why some real people don't verify",
+        "html": "<p>No badge doesn't always mean fake. Some members are new and haven't got round to it. Some aren't out and don't want to show their face, even to an app. Others simply don't see the point. Treat a missing badge as a reason to check, not a reason to judge: ask for a short video call before you meet.</p>"
+      },
+      {
         "heading": "Still do these checks",
         "html": "<ul><li>Do a video call before you meet. It confirms the person is who they say right now.</li><li>Watch for the warning signs in our guide to <a href=\"/spot-fake-profiles-dating-scams\">fake profiles and dating app scams</a>, such as requests for money or pressure to move to another app.</li><li>Meet somewhere public the first time, and tell a friend where you are going.</li></ul>"
       },
       {
+        "heading": "What scammers do instead",
+        "html": "<p>Scammers know people trust the badge, so they work around it. Some never verify and rely on persuasive chat. Others move you to another app quickly, where there are no badges or moderators. A few use a real person to pass the check and then hand the account to someone else. That is why a badge is one signal among several, alongside a video call, a consistent story and someone who never asks for money.</p>"
+      },
+      {
         "heading": "Should you verify if you aren't out?",
         "html": "<p>Verifying shows other members that you are real, which usually means more replies. If you can't use face photos on your profile, you may not be able to verify. That is a fair trade-off; just expect people to ask for a video call before meeting.</p>"
+      },
+      {
+        "heading": "Verification on other apps",
+        "html": "<p>Many dating apps now offer some kind of photo or video check, but each works differently and the badge can look different too. Read the app's help pages to see what is checked. The rule stays the same everywhere: a badge makes a fake profile less likely, not impossible.</p>"
       }
     ],
     "faq": [
@@ -3912,6 +4256,18 @@
       [
         "Can a verified profile still be a scammer?",
         "Yes. Verification confirms the face matches the photos, not the person's intentions. Still do a video call, never send money, and meet in public."
+      ],
+      [
+        "Should I only talk to verified profiles?",
+        "You can, and on Pride you can filter Explore to show only verified profiles. But many real people aren't verified yet, so a video call before meeting is still the best check."
+      ],
+      [
+        "Is selfie verification worth doing if I am not out?",
+        "It depends on your comfort. A verified badge gets you more trust and replies, but if showing your face anywhere worries you, you can wait and rely on video calls with people you trust."
+      ],
+      [
+        "Does a verified badge mean someone is safe to meet?",
+        "No. It means their face matched their photos at the time they verified. It doesn't tell you about their intentions, so meet in public and tell a friend where you are."
       ]
     ]
   },
@@ -3919,11 +4275,11 @@
     "slug": "gay-first-date-ideas-india",
     "category": "Dating",
     "h1": "First date ideas for gay and queer couples in India",
-    "title": "First Date Ideas for Gay and Queer Couples in India",
+    "title": "Gay First Date Ideas in India",
     "breadcrumb": "First date ideas",
     "description": "Easy, safe first date ideas for gay, lesbian and queer people in India, from cafés and walks to museums and comedy nights, plus tips for staying discreet.",
     "published": "2026-12-12",
-    "updated": "2026-12-12",
+    "updated": "2026-12-16",
     "readingTime": "3 min read",
     "image": "/blog/gay-first-date-ideas-india.webp",
     "imageAlt": "Illustration of two cups of coffee on a table with two speech bubbles above them",
@@ -3958,6 +4314,14 @@
         "html": "<h3>A café</h3><p>The classic for a reason. Pick an independent café you know, so you aren't looking for the place when you arrive.</p><h3>A walk in a public garden or along the sea</h3><p>Lodhi Garden in Delhi, Cubbon Park in Bengaluru or Marine Drive in Mumbai: walking side by side makes conversation easier, and there are always people around.</p><h3>A museum or gallery</h3><p>The National Gallery of Modern Art has branches in Delhi, Mumbai and Bengaluru, and most cities have a museum or gallery. The exhibits give you something to talk about.</p><h3>A bookshop or board game café</h3><p>Good if you are both a little shy. Browsing or playing takes the pressure off.</p><h3>Street food</h3><p>Share a few favourite stalls. You learn a lot about someone from what they love to eat.</p><h3>A comedy night or open mic</h3><p>Laugh together, then talk over chai afterwards. Pick a show that ends early enough to keep it a first date.</p><h3>A queer community event</h3><p>Many cities have queer-run meetups, film screenings and parties, usually announced on Instagram. Ask in Town Square on Pride what is on in your city.</p>"
       },
       {
+        "heading": "Ideas by budget",
+        "html": "<ul><li><strong>Almost free:</strong> a walk by the sea, a lake or a park, chai from a stall, a free gallery or a local market.</li><li><strong>Low cost:</strong> a café, a museum with a small entry fee, street food, a bookshop crawl.</li><li><strong>A little more:</strong> a cooking class, a comedy show, a concert or a weekend morning trek near the city.</li></ul><p>A cheaper date is often a better date: less pressure, more talking.</p>"
+      },
+      {
+        "heading": "Ideas for the season",
+        "html": "<p>In summer, pick something indoors and air-conditioned during the day, like a café, museum or film, or go out in the evening when it cools down. In the monsoon, choose places with cover and a backup plan. Winter is the best time for walks, outdoor markets and day trips in most of the country.</p>"
+      },
+      {
         "heading": "Staying safe",
         "html": "<ul><li>Meet somewhere public the first time, not at a flat or a place the other person picks at the last minute.</li><li>Tell a friend where you are going and share your live location.</li><li>Arrange your own transport, so you can leave whenever you want.</li><li>Do a video call before the date if you haven't already.</li></ul><p>Police in several Indian cities have reported gangs using dating apps to lure men to a meeting and rob them. Read <a href=\"/spot-fake-profiles-dating-scams\">how to spot fake profiles and scams</a> before you go.</p>"
       },
@@ -3968,6 +4332,10 @@
       {
         "heading": "After the date",
         "html": "<p>If you enjoyed it, say so the same day: \"I had a really good time. Want to do it again?\" If you didn't, a short, kind message is better than silence. See our post on <a href=\"/blog/dating-app-ghosting\">ghosting and how to avoid it</a>.</p>"
+      },
+      {
+        "heading": "Dating in a smaller town",
+        "html": "<p>In smaller towns, fewer places feel private, and people may know each other. A café a little away from where you live, a temple or heritage site that draws tourists, or a short trip to a nearby city can give you more space. Keep the first meeting public and tell a friend where you are going.</p>"
       }
     ],
     "faq": [
@@ -3982,6 +4350,14 @@
       [
         "How do I keep a first date safe?",
         "Meet in public, tell a friend where you are, arrange your own transport, and do a video call first. Never go to an isolated place the other person picks."
+      ],
+      [
+        "Where can two men go on a date in India without feeling watched?",
+        "Busy places are often the easiest: cafés, malls, museums and markets, where nobody pays much attention. Choose somewhere public for the first date, and somewhere you both feel comfortable."
+      ],
+      [
+        "Is it okay to suggest meeting at home for a first date?",
+        "It is safer to meet in a public place the first time, even if you have chatted for weeks. Save home visits for when you know and trust each other."
       ]
     ]
   },
@@ -3989,11 +4365,11 @@
     "slug": "gay-dating-profile-bio-examples",
     "category": "Dating",
     "h1": "Dating profile bio examples that get replies",
-    "title": "Gay Dating Profile Bio Examples That Get Matches",
+    "title": "Gay Dating Profile Bio Examples",
     "breadcrumb": "Profile bio examples",
     "description": "Dating profile bio examples for gay, bi, lesbian and queer people, a simple formula for writing your own, and photo tips that get more matches.",
     "published": "2026-12-12",
-    "updated": "2026-12-12",
+    "updated": "2026-12-16",
     "readingTime": "3 min read",
     "image": "/blog/gay-dating-profile-bio-examples.webp",
     "imageAlt": "Illustration of messy cards turning into one clean profile card with a check mark",
@@ -4030,12 +4406,20 @@
         "html": "<ul><li>\"Architect in Pune, weekend trekker, terrible at cooking. Looking for something real. Tell me the best trail you've done.\"</li><li>\"New to Bengaluru, looking for friends first. Recommend me a café and I'll buy you a coffee there.\"</li><li>\"Bi, 29, books and badminton. Serious about finding a partner, not serious about much else.\"</li><li>\"Teacher by day, karaoke menace by night. Looking for dates and maybe more. Your go-to song?\"</li><li>\"They/them. Illustrator, plant parent, chai over coffee. Here for queer friends and good conversation.\"</li><li>\"Not out at work, so no face pic yet. Happy to share after we chat. Into cricket, old Bollywood and long walks.\"</li><li>\"Lesbian, doctor, dog person. Looking for a relationship. If you can recommend a good book, we'll get along.\"</li><li>\"Gym in the morning, Netflix at night. Looking for someone to try new restaurants with. Veg or non-veg?\"</li></ul>"
       },
       {
+        "heading": "More examples, by what you want",
+        "html": "<ul><li><strong>Looking for friends:</strong> \"New to Pune and looking for people to explore the city with. Into board games, chai and long walks. Not looking to date right now.\"</li><li><strong>Looking for something serious:</strong> \"Looking for a boyfriend, not a pen pal. Teacher, home cook, early riser. Tell me your favourite comfort food.\"</li><li><strong>Just moved:</strong> \"Moved here for work last month. Show me your favourite place to eat and I'll tell you mine from back home.\"</li><li><strong>Not out yet:</strong> \"Private person, kind and curious. Happy to share more once we have talked.\"</li></ul>"
+      },
+      {
         "heading": "Photos matter as much as words",
         "html": "<ul><li>Make your first photo a clear, recent photo of your face, on your own.</li><li>Add a full-length photo and one doing something you enjoy.</li><li>Smile in at least one. It makes people more likely to message.</li><li>Skip group photos as your first picture; people can't tell which one is you.</li></ul><p>On Pride you can add up to six photos. Every photo is reviewed by a moderator before others see it, and nudity isn't allowed. A selfie check gives you a verified badge, which also helps. Read <a href=\"/blog/selfie-verification-dating-apps\">what a verified badge means</a>.</p>"
       },
       {
         "heading": "Say who you are and what you want",
         "html": "<p>On Pride you choose the identity that fits you, such as gay, lesbian, bisexual, trans, queer, non-binary or pansexual, and others can filter by it. Put anything else that matters, like your pronouns or whether you are looking for something serious, in your bio.</p>"
+      },
+      {
+        "heading": "Make it easy to start a conversation",
+        "html": "<p>The best bios end with something people can reply to. A question, a recommendation you are looking for, or an opinion they might disagree with all work. \"Best street food in the city? I'll judge your answer\" gives a match an easy first message. A bio that ends with a full stop and nothing to say gets fewer replies.</p>"
       },
       {
         "heading": "Mistakes to avoid",
@@ -4058,6 +4442,14 @@
       [
         "Should I add a face photo if I'm not out?",
         "It is up to you. Face photos get more replies, but you can start without one and share later. Expect people to ask for a video call before meeting."
+      ],
+      [
+        "Should I put my pronouns in my bio?",
+        "If you want to, yes. Adding your pronouns helps people get it right from the first message, and it shows you are respectful of others' identities."
+      ],
+      [
+        "How often should I update my bio?",
+        "Every few months, or when something changes, like a new city, job or hobby. A fresh line about what you are doing now gives people something current to reply to."
       ]
     ]
   },
@@ -4065,11 +4457,11 @@
     "slug": "long-distance-lgbtq-relationships",
     "category": "Relationships",
     "h1": "Long-distance LGBTQ+ relationships: how to make them work",
-    "title": "Long-Distance LGBTQ+ Relationships: Tips That Work",
+    "title": "Long-Distance Gay & LGBTQ+ Relationships",
     "breadcrumb": "Long-distance relationships",
     "description": "How to make a long-distance gay, lesbian or queer relationship work: expectations, staying in touch, visits, meeting safely and money.",
     "published": "2026-12-12",
-    "updated": "2026-12-12",
+    "updated": "2026-12-16",
     "readingTime": "3 min read",
     "image": "/blog/long-distance-lgbtq-relationships.webp",
     "imageAlt": "Illustration of a paper plane flying along a dotted line between two cities on a map",
@@ -4109,16 +4501,32 @@
         "html": "<ul><li>Always have the next visit on the calendar. It gives you both something to look forward to.</li><li>Take turns travelling, or meet halfway somewhere new.</li><li>Don't fill every minute. Ordinary time together, cooking or doing nothing, matters as much as plans.</li></ul>"
       },
       {
+        "heading": "Things to do together while apart",
+        "html": "<ul><li>Watch the same film or series at the same time and talk about it.</li><li>Cook the same recipe on a video call.</li><li>Play an online game together.</li><li>Read the same book and swap thoughts every few chapters.</li><li>Send a voice note about your day instead of a text.</li></ul><p>Shared activities give you something to talk about other than how much you miss each other.</p>"
+      },
+      {
         "heading": "If you haven't met in person yet",
         "html": "<p>Many long-distance relationships start online. Before the first visit:</p><ul><li>Do several video calls. Someone who keeps avoiding video may not be who they say.</li><li>Book your own place to stay for the first visit.</li><li>Meet in a public place first, and tell a friend where you are.</li><li>Never send money to someone you haven't met, whatever the reason. Requests for travel money or emergencies are one of the most common romance scams. Read <a href=\"/spot-fake-profiles-dating-scams\">how to spot dating scams</a>.</li></ul>"
+      },
+      {
+        "heading": "Money and visits",
+        "html": "<p>Travel adds up. Talk early about how you will share costs, especially if one of you earns more or lives somewhere more expensive to reach. Taking turns, or splitting tickets, keeps things fair. Plan the next visit before the current one ends; having a date to look forward to makes the time apart easier.</p>"
       },
       {
         "heading": "Trust and jealousy",
         "html": "<p>Distance makes it easy to imagine the worst. Talk about what makes you feel secure, and ask what your partner needs. If you feel jealous, say \"I'm feeling insecure\" rather than accusing. And if the relationship is open, agree the rules clearly.</p>"
       },
       {
+        "heading": "Safety when you visit",
+        "html": "<p>If you are visiting a city for the first time, or meeting in person for the first time, plan ahead. Book your own place to stay for the first visit, share your travel details with a friend, and check the local laws if you are travelling to another country. Our <a href=\"/lgbtq-travel-dating-app\">guide to LGBTQ+ travel</a> has more tips.</p>"
+      },
+      {
         "heading": "When it isn't working",
         "html": "<p>If you are always more anxious than happy, or one of you has stopped planning a future, it is fine to end it. Do it on a call, not with silence.</p>"
+      },
+      {
+        "heading": "Closing the distance",
+        "html": "<p>Most long-distance relationships work best with an end date in mind. After a few months, talk about who could move, when, and what it would take: jobs, family, visas or a new city. You don't need every answer at once, but agreeing on a direction stops the relationship drifting.</p>"
       }
     ],
     "faq": [
@@ -4133,6 +4541,14 @@
       [
         "How do I safely meet someone from another city for the first time?",
         "Video call first, book your own accommodation, meet in a public place, tell a friend, and never send money before you meet."
+      ],
+      [
+        "How long can a long-distance relationship last?",
+        "As long as you both want it to, but most couples need a plan to live in the same place eventually. Talk about a direction within the first few months."
+      ],
+      [
+        "How do we handle different time zones?",
+        "Find one regular time that works for both of you, even if it is short, and use voice notes and messages for the rest of the day. Agree on it together so neither of you always loses sleep."
       ]
     ]
   },
@@ -4140,11 +4556,11 @@
     "slug": "pride-marches-india",
     "category": "Community",
     "h1": "Pride marches in India: when and where they happen",
-    "title": "Pride Marches in India: Cities and When They Happen",
+    "title": "Pride Marches in India: Cities and Dates",
     "breadcrumb": "Pride marches in India",
     "description": "A guide to queer pride marches in India: Kolkata, Delhi, Bengaluru, Mumbai, Chennai, Hyderabad and more, when they are usually held, and tips for going.",
     "published": "2026-12-12",
-    "updated": "2026-12-12",
+    "updated": "2026-12-16",
     "readingTime": "3 min read",
     "image": "/blog/pride-marches-india.webp",
     "imageAlt": "Illustration of a diverse crowd chatting in a sunny public square with speech bubbles",
@@ -4187,6 +4603,10 @@
         "html": "<p>June is Pride Month in many countries because it marks the 1969 Stonewall protests in New York. In much of India, June is hot or rainy, so many organisers choose the cooler months. Chennai is one of the cities that marches in June.</p>"
       },
       {
+        "heading": "Your first pride march: what to expect",
+        "html": "<p>A pride march is part celebration, part protest. Expect music, colourful outfits, flags and placards, and people of every age, from students to parents walking with their children. Many marches also carry demands, such as equal marriage rights or protection from discrimination, so you will see political signs as well as party clothes.</p><p>Marches usually follow a set route and can take a few hours. Police are often present to manage traffic. You can join for part of the walk and leave when you need to.</p>"
+      },
+      {
         "heading": "If you aren't out",
         "html": "<ul><li>Many people march with masks, sunglasses or face paint. You won't be the only one.</li><li>Ask friends not to post photos of you, and stay away from press cameras if you need to.</li><li>Going as an ally with a friend is a low-pressure way to attend for the first time.</li></ul>"
       },
@@ -4195,8 +4615,16 @@
         "html": "<ul><li>Carry water, a cap and some cash, and wear comfortable shoes.</li><li>Ask before taking photos of other people. Some can't be seen publicly.</li><li>Agree a meeting point with friends in case you lose each other or the network is jammed.</li><li>Keep your phone and wallet in a front pocket in crowds.</li><li>Afterparties are fun, but the usual rules apply if you are meeting someone new: stay in public and tell a friend.</li></ul>"
       },
       {
+        "heading": "Photos and social media",
+        "html": "<p>Many people at a pride march aren't out to their families or at work. Ask before you photograph someone, and blur faces you didn't ask about before posting. Check your own photos too: a background, a name badge or a tagged location can say more than you mean to. Journalists and photographers usually attend, so if you don't want to be photographed, a mask, sunglasses or a hat can help.</p>"
+      },
+      {
         "heading": "Find people to go with",
         "html": "<p>Going alone can feel daunting. Ask in Town Square, Pride's public group chat, who else is going. Read more about <a href=\"/lgbtq-community-app\">making LGBTQ+ friends on Pride</a>.</p>"
+      },
+      {
+        "heading": "Getting involved beyond the march",
+        "html": "<p>Pride doesn't end when the march does. Many cities have queer film screenings, open mics, book clubs, support groups and volunteer teams that run all year. Organising committees often look for volunteers before the march, from making placards to helping with first aid. It is one of the easiest ways to make friends in the community. See <a href=\"/blog/how-to-make-lgbtq-friends\">how to make LGBTQ+ friends</a>.</p>"
       }
     ],
     "faq": [
@@ -4215,6 +4643,14 @@
       [
         "Can I go to a pride march if I'm not out?",
         "Yes. Many people wear masks or sunglasses, and you can ask friends not to post photos of you."
+      ],
+      [
+        "Do I need to register to join a pride march in India?",
+        "Usually not. Most marches are open to anyone who wants to walk. Volunteers sometimes register in advance. Follow the organisers' social media pages for the date, route and any rules."
+      ],
+      [
+        "Can allies join a pride march?",
+        "Yes. Friends, family and supporters are welcome at most marches in India. Follow the organisers' guidelines, let LGBTQ+ people lead, and ask before taking photos of anyone."
       ]
     ]
   },
@@ -4226,7 +4662,7 @@
     "breadcrumb": "Helplines and support",
     "description": "Where LGBTQ+ people in India can get help: emergency and cyber crime numbers, free mental health helplines, community organisations and support for parents.",
     "published": "2026-12-12",
-    "updated": "2026-12-12",
+    "updated": "2026-12-16",
     "readingTime": "3 min read",
     "image": "/blog/lgbtq-helplines-support-india.webp",
     "imageAlt": "Illustration of two young Indian men talking and smiling",
@@ -4262,12 +4698,20 @@
         "html": "<ul><li><strong>Tele-MANAS, 14416</strong>: the government's free, 24-hour mental health helpline, in many Indian languages.</li><li><strong>iCall, 9152987821</strong>: a counselling helpline run by the Tata Institute of Social Sciences. It can also help you find a queer-affirmative therapist.</li></ul><p>Being LGBTQ+ is not an illness. The Indian Psychiatric Society has said so since 2018, and conversion therapy has been professional misconduct for doctors since 2022. If a counsellor tries to change who you are, find another one.</p>"
       },
       {
+        "heading": "What to expect when you call or message",
+        "html": "<p>Reaching out for the first time can feel hard. Most helplines start by listening. You don't need to have the right words or a crisis to call: feeling lonely, confused or worried is reason enough. You can say as much or as little as you like, and you can usually stay anonymous.</p><p>If the line is busy or closed, try again later or use a different service from this list. If you are in danger right now, call 112.</p>"
+      },
+      {
         "heading": "Community organisations",
         "html": "<p>These long-running organisations offer counselling, health services, support groups or legal referrals. Check their official websites or social media for current contact details.</p><ul><li><strong>The Humsafar Trust</strong>, Mumbai: one of India's oldest LGBTQ+ organisations, with counselling and health services.</li><li><strong>Naz Foundation</strong>, Delhi: health, HIV support and advocacy.</li><li><strong>Sangama</strong>, Bengaluru: support for sexual and gender minorities.</li><li><strong>Sahodaran</strong>, Chennai: support for gay and bisexual men and trans people.</li><li><strong>Sappho for Equality</strong>, Kolkata: lesbian, bisexual and trans rights and support.</li><li><strong>Sweekar</strong>: a support group for parents of LGBTQ+ children.</li></ul>"
       },
       {
         "heading": "Blackmail and online harassment",
         "html": "<ul><li>Don't pay. Paying usually leads to more demands.</li><li>Keep screenshots of messages, profiles, phone numbers and payment requests.</li><li>Report it at <a href=\"https://cybercrime.gov.in\" rel=\"noopener\">cybercrime.gov.in</a> or call 1930.</li><li>If someone has intimate images of you, <a href=\"https://stopncii.org\" rel=\"noopener\">StopNCII.org</a> can help stop them being shared on major platforms.</li><li>Report the profile on the app where you met. Read <a href=\"/blog/report-someone-on-a-dating-app\">how to report someone on a dating app</a>.</li></ul>"
+      },
+      {
+        "heading": "If you aren't ready to talk",
+        "html": "<p>Not everyone is ready to speak to someone on the phone. Some services offer chat, email or messages instead. Peer support groups, online or in person, let you listen before you share anything. Reading other people's stories and joining community events can also help you feel less alone. You can take it one small step at a time.</p>"
       },
       {
         "heading": "Legal help",
@@ -4280,6 +4724,10 @@
       {
         "heading": "A note on this list",
         "html": "<p><span class=\"note\">Pride is not affiliated with any organisation listed here. Helpline numbers and services change, so check official sources before relying on them. Last reviewed December 2026.</span></p>"
+      },
+      {
+        "heading": "Looking after yourself day to day",
+        "html": "<ul><li>Keep in touch with at least one person who accepts you, even if it is online.</li><li>Sleep, eat and move: small routines help when everything else feels uncertain.</li><li>Take breaks from news and social media when they leave you feeling worse.</li><li>Notice when you feel low for weeks at a time, and speak to a doctor or counsellor if you do.</li></ul><p>Asking for help is a sign of strength, not weakness.</p>"
       }
     ],
     "faq": [
@@ -4294,6 +4742,18 @@
       [
         "Is there support for parents of LGBTQ+ children in India?",
         "Yes. Sweekar is a support group for parents of LGBTQ+ children, and many community organisations run sessions for families."
+      ],
+      [
+        "Is calling a helpline confidential?",
+        "Most helplines treat calls as confidential and let you stay anonymous. If you are unsure, ask at the start of the call how they handle your information."
+      ],
+      [
+        "What if a helpline number on this list doesn't work?",
+        "Numbers and opening hours change. Try the organisation's website or social media for the latest contact details, or use another service on this list. In an emergency, call 112."
+      ],
+      [
+        "Can I call a helpline on behalf of a friend?",
+        "Yes. Many helplines also support friends and family. They can help you understand what your friend may need and how to support them without taking over."
       ]
     ]
   },
@@ -4301,11 +4761,11 @@
     "slug": "dating-app-ghosting",
     "category": "Dating",
     "h1": "Ghosted on a dating app? Why it happens and what to do",
-    "title": "Ghosted on a Dating App? Why It Happens & What to Do",
+    "title": "Ghosted on a Dating App? What to Do Next",
     "breadcrumb": "Ghosting",
     "description": "Why people ghost on dating apps, whether to send a follow-up, how to move on, and kind messages you can send instead of disappearing.",
     "published": "2026-12-12",
-    "updated": "2026-12-12",
+    "updated": "2026-12-16",
     "readingTime": "3 min read",
     "image": "/blog/dating-app-ghosting.webp",
     "imageAlt": "Illustration of two profile cards connected by a pink sound wave",
@@ -4337,6 +4797,10 @@
         "html": "<p>It is rarely about you. Common reasons:</p><ul><li>They are talking to several people and lost track.</li><li>They got busy, or stepped away from the app for a while.</li><li>They lost interest and didn't know how to say it.</li><li>They met someone else.</li><li>They aren't out and got nervous about meeting.</li></ul>"
       },
       {
+        "heading": "Why being ghosted hurts more than it should",
+        "html": "<p>Being ghosted often hurts more than a clear \"no\", even after a few messages. Without an explanation, your mind fills the gap, usually with the worst version: something you said, how you look, who you are. In reality, most ghosting says more about the other person's time, energy or mood than about you.</p><p>People ghost because they met someone else, got busy, felt awkward about saying no, or were never that serious about the app. None of those are about your worth.</p>"
+      },
+      {
         "heading": "Should you send a follow-up?",
         "html": "<p>One follow-up is fine, especially if the chat was going well. Keep it light and easy to answer:</p><ul><li>\"Hey, still up for that coffee this week?\"</li><li>\"Thought of you when I passed that bookshop you mentioned. How's your week going?\"</li><li>\"No pressure, but let me know if you'd still like to meet. Otherwise, good luck out there.\"</li></ul><p>If there is no reply after one follow-up, let it go. More messages rarely help.</p>"
       },
@@ -4345,8 +4809,16 @@
         "html": "<ul><li>Don't read it as a verdict on you. People ghost for their own reasons.</li><li>Keep a few conversations going rather than putting everything on one person.</li><li>Unmatch if seeing the chat bothers you.</li></ul>"
       },
       {
+        "heading": "What not to do after being ghosted",
+        "html": "<ul><li><strong>Don't send message after message.</strong> One follow-up is fine. Five makes it harder for both of you.</li><li><strong>Don't keep checking if they are online.</strong> It keeps the hurt fresh and tells you nothing useful.</li><li><strong>Don't look them up everywhere.</strong> Searching their social media rarely brings closure.</li><li><strong>Don't take it out on your next match.</strong> The next person hasn't done anything wrong.</li></ul><p>Taking a short break from the app is fine if you need one. Come back when chatting feels fun again.</p>"
+      },
+      {
         "heading": "How to get ghosted less",
         "html": "<ul><li>Suggest meeting or a video call sooner. Chats that drag on for weeks often fade.</li><li>Ask open questions about their profile, not just \"hi\" or \"wyd\".</li><li>Try a voice note. It feels more personal and is harder to forget.</li></ul><p>On Pride, chat with your matches is free and unlimited, so nobody has to pay to reply. For first messages that get answers, see our <a href=\"/gay-dating-conversation-starters\">conversation starters</a>.</p>"
+      },
+      {
+        "heading": "After a chat, after a date, after a few dates",
+        "html": "<p>How much someone owes you depends on how far things went. After a few messages, a chat fading out is common and not worth worrying about. After a date, a short message is kinder: \"I enjoyed meeting you, but I didn't feel a spark.\" After several dates, the other person deserves a direct message, or a call.</p><p>Use the same rule for yourself. The further things have gone, the more a clear, kind ending matters.</p>"
       },
       {
         "heading": "Kind ways to end it instead of ghosting",
@@ -4369,6 +4841,18 @@
       [
         "Is it ever okay to ghost someone?",
         "Yes, if they make you feel unsafe, pressure you or ask for money. Block and report them; you don't owe them an explanation."
+      ],
+      [
+        "How long before it counts as ghosting?",
+        "There is no fixed rule. If a regular chat goes quiet for a week with no reply to one follow-up, treat it as over. If they come back, you can decide then whether you still want to talk."
+      ],
+      [
+        "Is it my fault I keep getting ghosted?",
+        "Usually not. Ghosting is very common on dating apps. If it happens after the first message every time, try more specific openers; if it happens after dates, ask a friend for honest feedback, but don't assume something is wrong with you."
+      ],
+      [
+        "Should I unmatch someone who ghosted me?",
+        "You can. Unmatching or archiving the chat helps you move on and stops you checking it. If they come back later, you can decide then."
       ]
     ]
   },
@@ -4380,7 +4864,7 @@
     "breadcrumb": "Reporting someone",
     "description": "When to report someone on a dating app, blocking vs reporting, what to report, how reporting works on Pride and when to call the police.",
     "published": "2026-12-12",
-    "updated": "2026-12-12",
+    "updated": "2026-12-16",
     "readingTime": "3 min read",
     "image": "/blog/report-someone-on-a-dating-app.webp",
     "imageAlt": "Illustration of a person behind frosted glass with a shield and padlock",
@@ -4420,8 +4904,16 @@
         "html": "<ul><li>Report a member from their profile or from your chat with them.</li><li>Report any message in Town Square, the public group chat.</li><li>For something urgent, email <a href=\"mailto:pride.helphub@gmail.com\">pride.helphub@gmail.com</a> as well.</li></ul><p>Take screenshots before you block, in case you need the chat later for a police report.</p>"
       },
       {
+        "heading": "How to write a useful report",
+        "html": "<p>A clear report is easier for moderators to act on. Choose the reason that fits best, then add a short description: what was said or done, roughly when, and whether it happened in a private chat or a public space. Keep your own screenshots too, in case you need them later for the police or another service.</p><p>You only need to report each problem once. If the same person keeps contacting you from new accounts, report each account.</p>"
+      },
+      {
         "heading": "What happens after you report",
         "html": "<p>Pride's moderation team reviews reports and acts on them within 24 hours. Content that breaks the rules is removed, and the person responsible can be suspended or permanently banned. Illegal or dangerous behaviour may be reported to the authorities. Anything involving a minor is removed, the account is banned and it is reported to the authorities; see the <a href=\"/child-safety\">child safety standards</a>.</p>"
+      },
+      {
+        "heading": "What not to do",
+        "html": "<ul><li><strong>Don't confront them.</strong> Arguing rarely helps and can make things worse.</li><li><strong>Don't post their profile publicly.</strong> Naming someone online can backfire and may break privacy rules or laws. Report it instead.</li><li><strong>Don't pay anyone who threatens you.</strong> Paying usually leads to more demands. Read about <a href=\"/blog/sextortion-scams-gay-dating-apps\">sextortion scams</a>.</li><li><strong>Don't delete the chat before you have screenshots.</strong> Evidence helps.</li></ul>"
       },
       {
         "heading": "When to go to the police",
@@ -4430,6 +4922,14 @@
       {
         "heading": "Look after yourself",
         "html": "<p>Harassment can be upsetting even after it stops. Talk to a friend, or call Tele-MANAS on 14416 for free support. See more <a href=\"/blog/lgbtq-helplines-support-india\">helplines and support in India</a>.</p>"
+      },
+      {
+        "heading": "Reporting on other apps",
+        "html": "<p>Most dating apps put report and block in the same places: the menu on someone's profile (often three dots) and the menu inside a chat. If you can't find it, check the app's help pages for \"report\" or \"safety\". If someone is using several apps to contact you, report them on each one, because apps don't share reports with each other.</p>"
+      },
+      {
+        "heading": "Helping a friend who has been targeted",
+        "html": "<p>If a friend tells you someone has threatened or harassed them, listen first and don't blame them. Help them save evidence, report the account and, if they want to, go with them to the police or call a helpline together. See our list of <a href=\"/blog/lgbtq-helplines-support-india\">LGBTQ+ helplines in India</a>.</p>"
       }
     ],
     "faq": [
@@ -4448,6 +4948,18 @@
       [
         "When should I go to the police?",
         "If someone blackmails, threatens or defrauds you, report it at cybercrime.gov.in or call 1930. In an emergency call 112."
+      ],
+      [
+        "Should I report someone who was rude but not threatening?",
+        "If they broke the community guidelines, for example with harassment, hate speech or unwanted explicit content, report them. If they were just unpleasant, blocking them is usually enough."
+      ],
+      [
+        "Can I report someone after I have blocked them?",
+        "Report first if you can, because blocking may hide their profile and chat from you. Take screenshots before you block, so you still have evidence if you need to report them elsewhere."
+      ],
+      [
+        "What if someone I reported makes a new account?",
+        "Report the new account too, and block it. Mention in your report that you think it is the same person, and keep your screenshots."
       ]
     ]
   },
@@ -4459,7 +4971,7 @@
     "breadcrumb": "Is Pride legit?",
     "description": "Who makes the Pride dating app, how to make sure you have the real one, whether it is still active, how it keeps members safe and what it costs.",
     "published": "2026-12-12",
-    "updated": "2026-12-12",
+    "updated": "2026-12-16",
     "readingTime": "3 min read",
     "image": "/blog/is-pride-app-legit.webp",
     "imageAlt": "Illustration of a glowing heart connected to a network of profile dots",
@@ -4507,8 +5019,24 @@
         "html": "<p>Making a profile, swiping, matching and chatting with your matches are free, with no message limit for matches. Pride Plus and Pride Gold are optional monthly plans with more likes, more chats with people you haven't matched with, and extras such as incognito mode and travel mode. Prices are shown in your local currency before you pay, and you can cancel any time in your Google Play or Apple account. In India, Android users can also buy a one-time VIP Pass with UPI that doesn't renew.</p>"
       },
       {
+        "heading": "Your account and your data",
+        "html": "<p>You control what other members see: the photos you upload after a moderator approves them, your first name, age, identity, bio and interests, and roughly how far away you are. Your phone number isn't shown on your profile.</p><p>You can delete your account at any time in Settings, or at <a href=\"/delete-account\">mypride.app/delete-account</a>, and your profile and photos are removed. Read the <a href=\"/privacy\">privacy policy</a> for the details of what is stored and why.</p>"
+      },
+      {
+        "heading": "Payments and cancelling",
+        "html": "<p>Plus and Gold subscriptions are billed through Google Play or the App Store, so you manage or cancel them in your store account, not inside a chat or on a website. Deleting the app does not cancel a subscription. On Android in India you can also buy a one-time VIP Pass with UPI, which doesn't renew on its own.</p>"
+      },
+      {
+        "heading": "How to tell if a profile on Pride is real",
+        "html": "<p>Look for the verified badge, which means the member passed a selfie check, and filter Explore to show only verified profiles if you prefer. Every photo is reviewed by a moderator before others see it. Still, do a video call before meeting anyone, and never send money to someone you met online. If something feels wrong, report the profile: moderators review every report. See our guide to <a href=\"/spot-fake-profiles-dating-scams\">spotting fake profiles</a>.</p>"
+      },
+      {
         "heading": "Honest limits",
         "html": "<ul><li>Pride is newer and smaller than the biggest apps, so in some cities you will see fewer people.</li><li>There are no video calls in the app. Use another app for a video call before meeting.</li><li>There is no separate pronouns field yet; many members add pronouns to their bio.</li></ul>"
+      },
+      {
+        "heading": "Protect yourself from fake \"Pride\" messages",
+        "html": "<p>Never share your password or a one-time code with anyone, including someone who says they are from Pride, and never pay for anything through a link sent in a chat. If you get a message like that, report it in the app and email <a href=\"mailto:pride.helphub@gmail.com\">pride.helphub@gmail.com</a>.</p>"
       },
       {
         "heading": "Questions?",
@@ -4531,6 +5059,14 @@
       [
         "Is Pride free?",
         "Yes. Matching and chatting with your matches are free. Plus and Gold are optional paid plans."
+      ],
+      [
+        "How do I cancel a Pride subscription?",
+        "On Android, open Google Play, go to Payments and subscriptions, then Subscriptions. On iPhone, open Settings, tap your name, then Subscriptions. Deleting the app does not cancel the subscription."
+      ],
+      [
+        "Can I use Pride without paying?",
+        "Yes. Making a profile, swiping, matching and chatting with your matches are free. Plus and Gold are optional paid plans that add more likes, see who liked you, incognito and travel mode."
       ]
     ]
   }
