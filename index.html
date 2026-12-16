@@ -3,11 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pride: Gay Dating, Chat & LGBTQ+ Community App</title>
+    <title>Pride App: Gay Dating, Chat & LGBTQ+ Community</title>
     <meta name="description" content="Pride is a gay dating and chat app for the LGBTQ+ community. Meet gay, bi, trans and queer people near you, match, chat and join Town Square. 18+." />
     <link rel="canonical" href="https://mypride.app/" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="application-name" content="Pride" />
+
+    <!-- Fonts load without blocking the first paint -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" /></noscript>
 
     <!-- Icons -->
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
@@ -23,7 +29,7 @@
     <meta property="og:site_name" content="Pride" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://mypride.app/" />
-    <meta property="og:title" content="Pride: Gay Dating, Chat & LGBTQ+ Community App" />
+    <meta property="og:title" content="Pride App: Gay Dating, Chat & LGBTQ+ Community" />
     <meta property="og:description" content="Pride is a gay dating and chat app for the LGBTQ+ community. Meet gay, bi, trans and queer people near you, match, chat and join Town Square. 18+." />
     <meta property="og:image" content="https://mypride.app/og-image.png" />
     <meta property="og:image:width" content="1200" />
@@ -31,7 +37,7 @@
     <meta property="og:image:alt" content="Pride logo: gay dating, chat and community" />
     <meta property="og:locale" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Pride: Gay Dating, Chat & LGBTQ+ Community App" />
+    <meta name="twitter:title" content="Pride App: Gay Dating, Chat & LGBTQ+ Community" />
     <meta name="twitter:description" content="Pride is a gay dating and chat app for the LGBTQ+ community. Meet gay, bi, trans and queer people near you, match, chat and join Town Square. 18+." />
     <meta name="twitter:image" content="https://mypride.app/og-image.png" />
 
@@ -44,6 +50,7 @@
       "@type": "Organization",
       "@id": "https://mypride.app/#org",
       "name": "Pride",
+      "alternateName": ["Pride app", "Pride Chat", "mypride.app"],
       "url": "https://mypride.app/",
       "logo": "https://mypride.app/pride-logo.png",
       "email": "pride.helphub@gmail.com",
@@ -59,6 +66,8 @@
       "name": "Pride",
       "alternateName": [
         "Pride app",
+        "Pride Chat",
+        "mypride.app",
         "Pride - Gay Dating & Chat",
         "Pride LGBTQ+ app"
       ],
@@ -168,16 +177,21 @@
 
     <!-- ── Meta Pixel Code ──────────────────────────────────────────────── -->
     <script>
-      !function(f,b,e,v,n,t,s)
-      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-      n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t,s)}(window, document,'script',
-      'https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', '1554457012782887');
-      fbq('track', 'PageView');
+      // Loaded after the page finishes loading, so it doesn't slow the first paint.
+      function loadMetaPixel() {
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window, document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '1554457012782887');
+        fbq('track', 'PageView');
+      }
+      if (document.readyState === 'complete') setTimeout(loadMetaPixel, 0);
+      else window.addEventListener('load', function () { setTimeout(loadMetaPixel, 0); });
     </script>
     <!-- ── End Meta Pixel Code ──────────────────────────────────────────── -->
     </head>

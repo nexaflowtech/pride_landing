@@ -98,6 +98,7 @@ export default function PhoneMock() {
                   width={452}
                   height={868}
                   fetchPriority={i === 0 ? 'high' : 'low'}
+                  loading={i === 0 ? 'eager' : 'lazy'}
                   decoding="async"
                   aria-hidden={i !== active}
                   className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-700 ease-out ${i === active ? 'opacity-100' : 'opacity-0'}`}

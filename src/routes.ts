@@ -8,7 +8,7 @@ export interface RouteMeta {
 
 export const HOME_META: RouteMeta = {
   path: '/',
-  title: 'Pride: Gay Dating, Chat & LGBTQ+ Community App',
+  title: 'Pride App: Gay Dating, Chat & LGBTQ+ Community',
   description:
     'Pride is a gay dating and chat app for the LGBTQ+ community. Meet gay, bi, trans and queer people near you, match, chat and join Town Square. 18+.',
   breadcrumb: 'Pride',
