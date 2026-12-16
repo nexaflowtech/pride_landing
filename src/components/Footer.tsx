@@ -85,7 +85,7 @@ export default function Footer() {
       </div>
       <div className="border-t border-line">
         <p className="mx-auto max-w-6xl px-6 py-6 font-mono text-xs text-ink-3 md:px-8">
-          © {new Date().getFullYear()} Pride
+          © <span suppressHydrationWarning>{new Date().getFullYear()}</span> Pride
         </p>
       </div>
     </footer>

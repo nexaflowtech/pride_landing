@@ -2,6 +2,10 @@
 // Styles live in public/guides.css (edited by hand, not generated).
 const fs = require('fs');
 const path = require('path');
+// Inlined into every page: a 3 KB stylesheet is faster inline than as a render-blocking request.
+const GUIDES_CSS = (fs.readFileSync(path.join(__dirname, '..', 'public', 'fonts', 'fonts.css'), 'utf8') + fs.readFileSync(path.join(__dirname, '..', 'public', 'guides.css'), 'utf8'))
+  .replace(/\/\*[\s\S]*?\*\//g, '').trim();
+
 const OUT = path.join(__dirname, '..', 'public');
 const SITE = 'https://mypride.app';
 const PLAY = 'https://play.google.com/store/apps/details?id=com.nexaflowtech.pride';
@@ -163,11 +167,8 @@ function page({ slug, title, description, h1, intro, sections, faq, breadcrumb, 
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" /></noscript>
-  <link rel="stylesheet" href="/guides.css" />
+  <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <style>${GUIDES_CSS}</style>
   <script defer src="/blog-search.js"></script>
   <script type="application/ld+json">
 ${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2)}

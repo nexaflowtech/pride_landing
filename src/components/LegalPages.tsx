@@ -155,7 +155,7 @@ export default function LegalPages({ initialPath }: { initialPath: string }) {
 
           {/* Main Document Panel */}
           <div className="w-full lg:w-3/4 bg-surface border border-line rounded-[20px] p-6 md:p-10">
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={activeTab}
                 initial={{ opacity: 0, y: 4 }}

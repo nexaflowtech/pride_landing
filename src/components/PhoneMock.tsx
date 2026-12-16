@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useAfterLoad } from '../useAfterLoad';
 import { Heart, X, MapPin, BadgeCheck } from 'lucide-react';
 
 /**
@@ -82,7 +83,8 @@ function SwipeScreen() {
 
 export default function PhoneMock() {
   const shot = SCREENSHOTS[0];
-  const active = useSlide(SCREENSHOTS.length);
+  const loaded = useAfterLoad();
+  const active = useSlide(loaded ? SCREENSHOTS.length : 1);
   return (
     <div className="relative mx-auto w-[280px] sm:w-[300px]">
       <div className="relative aspect-[452/868] overflow-hidden rounded-[44px] border-[10px] border-ink bg-ink shadow-[0_24px_48px_-24px_rgba(23,19,33,0.35)]">
@@ -90,16 +92,15 @@ export default function PhoneMock() {
         <div className="h-full overflow-hidden rounded-[34px]">
           {shot ? (
             <div className="relative h-full w-full">
-              {SCREENSHOTS.map((s, i) => (
+              {(loaded ? SCREENSHOTS : SCREENSHOTS.slice(0, 1)).map((s, i) => (
                 <img
                   key={s.src}
-                  src={s.src}
+                  src={i === 0 ? s.src : s.src.replace('.webp', '-440.webp')}
                   alt={s.alt}
                   width={452}
                   height={868}
                   fetchPriority={i === 0 ? 'high' : 'low'}
-                  loading={i === 0 ? 'eager' : 'lazy'}
-                  decoding="async"
+                  decoding={i === 0 ? 'sync' : 'async'}
                   aria-hidden={i !== active}
                   className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-700 ease-out ${i === active ? 'opacity-100' : 'opacity-0'}`}
                 />

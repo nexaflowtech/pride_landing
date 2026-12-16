@@ -1,4 +1,5 @@
 import { Heart, Eye, MessagesSquare, BadgeCheck } from 'lucide-react';
+import { useAfterLoad } from '../useAfterLoad';
 
 const icon = { size: 18, strokeWidth: 1.5 } as const;
 
@@ -18,6 +19,9 @@ const cards = [
 ];
 
 export default function Features() {
+  // The screenshots load after the page, so they don't slow the hero on mobile.
+  // The frame keeps its size meanwhile, so nothing moves when they appear.
+  const loaded = useAfterLoad();
   return (
     <section id="features" className="py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-6 md:px-8">
@@ -34,14 +38,21 @@ export default function Features() {
           {screens.map((s) => (
             <li key={s.src} className="w-[220px] shrink-0 lg:w-[23%]">
               <div className="overflow-hidden rounded-[28px] border-[6px] border-ink bg-ink">
-                <img
-                  src={s.src}
-                  alt={s.alt}
-                  width={s.w}
-                  height={s.h}
-                  loading="lazy"
-                  className="aspect-[1/1.95] w-full rounded-[22px] object-cover object-top"
-                />
+                {loaded ? (
+                  <img
+                    src={s.src.replace('.webp', '-440.webp')}
+                    srcSet={`${s.src.replace('.webp', '-440.webp')} 440w, ${s.src} ${s.w}w`}
+                    sizes="(min-width: 1024px) 23vw, 220px"
+                    alt={s.alt}
+                    width={s.w}
+                    height={s.h}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[1/1.95] w-full rounded-[22px] object-cover object-top"
+                  />
+                ) : (
+                  <div role="img" aria-label={s.alt} className="aspect-[1/1.95] w-full rounded-[22px] bg-ink" />
+                )}
               </div>
               <h3 className="mt-4 text-base font-medium text-ink">{s.title}</h3>
               <p className="mt-1 text-sm text-ink-2">{s.body}</p>

@@ -10,8 +10,15 @@ const dist = path.join(root, 'dist');
 const ssrDir = path.join(root, 'dist-ssr');
 const SITE = 'https://mypride.app';
 
-const { render, HOME_META, LEGAL_ROUTES } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href);
-const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
+const { render, ready, HOME_META, LEGAL_ROUTES } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href);
+await ready;
+// Inline the app stylesheet (about 8 KB gzipped) so it doesn't block the first paint.
+const template = fs
+  .readFileSync(path.join(dist, 'index.html'), 'utf8')
+  .replace(/<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/, (tag, href) => {
+    const css = fs.readFileSync(path.join(dist, href), 'utf8');
+    return `<style>${css}</style>`;
+  });
 
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 

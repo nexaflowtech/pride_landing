@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Features from './components/Features';
@@ -6,7 +6,7 @@ import SafetySection from './components/SafetySection';
 import Plans from './components/Plans';
 import Faq from './components/Faq';
 import Footer from './components/Footer';
-import LegalPages from './components/LegalPages';
+import { legalComponent } from './legal';
 import StoreButtons from './components/StoreButtons';
 import { setPageMeta } from './utils';
 import { HOME_META, legalRouteFor } from './routes';
@@ -21,6 +21,7 @@ export default function App({ initialPath }: { initialPath: string }) {
   }, []);
 
   const isLegal = Boolean(legalRouteFor(currentPath));
+  const LegalPages = legalComponent();
 
   // Restore the home title and scroll to hash targets when coming back from a legal page
   useEffect(() => {
@@ -37,7 +38,9 @@ export default function App({ initialPath }: { initialPath: string }) {
       <Navbar />
       <main>
         {isLegal ? (
-          <LegalPages initialPath={currentPath} />
+          <Suspense fallback={<div className="min-h-screen" />}>
+            <LegalPages initialPath={currentPath} />
+          </Suspense>
         ) : (
           <>
             <Hero />
