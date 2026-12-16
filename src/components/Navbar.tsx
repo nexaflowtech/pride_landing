@@ -48,7 +48,7 @@ export default function Navbar() {
           }}
           className="flex shrink-0 items-center gap-2"
         >
-          <img src="/pride-logo-96.png" alt="" width={28} height={28} className="h-7 w-7" />
+          <img src="/pride-logo-96.webp" alt="" width={28} height={28} className="h-7 w-7" />
           <span className="text-lg font-semibold tracking-tight text-ink">Pride</span>
         </a>
 

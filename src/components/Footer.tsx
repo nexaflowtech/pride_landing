@@ -37,7 +37,7 @@ export default function Footer() {
       <div className="mx-auto grid max-w-6xl grid-cols-2 gap-10 px-6 py-16 md:grid-cols-[1.5fr_1fr_1fr] md:px-8">
         <div className="col-span-2 md:col-span-1">
           <div className="flex items-center gap-2">
-            <img src="/pride-logo-96.png" alt="" width={24} height={24} className="h-6 w-6" />
+            <img src="/pride-logo-96.webp" alt="" width={24} height={24} className="h-6 w-6" />
             <span className="text-base font-semibold text-ink">Pride</span>
           </div>
           <p className="mt-4 max-w-[36ch] text-sm leading-relaxed text-ink-2">

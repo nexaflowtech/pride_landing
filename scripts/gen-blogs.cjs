@@ -75,7 +75,7 @@ const storeBtns = (cls = '') => `<div class="stores ${cls}"><a class="store" hre
 function siteHeader(activeNav = '/blog') {
   return `  <header class="site-head">
     <div class="wrap head-row">
-      <a class="brand" href="/"><img src="/pride-logo-96.png" alt="" width="28" height="28" />Pride</a>
+      <a class="brand" href="/"><img src="/pride-logo-96.webp" alt="" width="28" height="28" />Pride</a>
       <nav class="head-links" aria-label="Main">
         <a href="/#features">Features</a><a href="/#safety">Safety</a><a href="/#plans">Plans</a><a href="/guides"${activeNav === '/guides' ? ' aria-current="page"' : ''}>Guides</a><a href="/blog"${activeNav === '/blog' ? ' aria-current="page"' : ''}>Blog</a><a href="/#faq">FAQ</a>
       </nav>
@@ -119,7 +119,7 @@ function siteFooter(currentPath) {
   return `  <footer class="site-foot">
     <div class="wrap foot-grid">
       <div class="foot-brand">
-        <a class="brand" href="/"><img src="/pride-logo-96.png" alt="" width="24" height="24" />Pride</a>
+        <a class="brand" href="/"><img src="/pride-logo-96.webp" alt="" width="24" height="24" />Pride</a>
         <p>Gay dating and chat for adults 18 and over.</p>
         <a href="mailto:pride.helphub@gmail.com">pride.helphub@gmail.com</a>
         <a href="https://www.instagram.com/pride.chat/" rel="noopener me">Instagram @pride.chat</a>
