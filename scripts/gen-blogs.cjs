@@ -418,6 +418,48 @@ ${siteFooter('/blog')}
 const posts = JSON.parse(fs.readFileSync(DATA_PATH, 'utf8'));
 fs.mkdirSync(BLOG_OUT, { recursive: true });
 
+// Every post should be linked from at least MIN_INBOUND other posts, not only from the blog
+// index, so search engines find it and see what it is about. Hand-picked relatedBlogs come first.
+// Posts with too few links are added to the "Keep reading" cards of the most similar posts
+// (same category, shared tags), preferring posts that have the fewest cards.
+const MIN_INBOUND = 3;
+const MAX_CARDS = 4;
+function ensureInboundLinks(list) {
+  const bySlug = new Map(list.map((p) => [p.slug, p]));
+  for (const p of list) p.relatedBlogs = (p.relatedBlogs || []).filter((s) => bySlug.has(s) && s !== p.slug);
+  const linksFrom = (p) => {
+    const inline = [p.intro, ...(p.sections || []).map((s) => s.html), ...(p.faq || []).flat()].join(' ');
+    return new Set([...p.relatedBlogs, ...[...inline.matchAll(/href="\/blog\/([a-z0-9-]+)"/g)].map((m) => m[1])]);
+  };
+  const inbound = (slug) => list.filter((p) => p.slug !== slug && linksFrom(p).has(slug)).length;
+  // Similarity: shared topic words (slug, tags, keywords) count most; generic words are ignored.
+  const STOP = new Set('a an and app apps are as at be by dating date do for from gay guy guys how i in is it lgbtq lgbtq+ me my of on or queer the to what when with you your'.split(' '));
+  const words = (p) => new Set([p.slug, ...(p.tags || []), ...(p.keywords || [])].join(' ').toLowerCase().split(/[^a-z0-9+]+/).filter((w) => w.length > 2 && !STOP.has(w)));
+  const wordSets = new Map(list.map((p) => [p.slug, words(p)]));
+  const score = (a, b) => {
+    const wa = wordSets.get(a.slug);
+    const shared = [...wordSets.get(b.slug)].filter((w) => wa.has(w)).length;
+    return shared * 3 + (a.category === b.category ? 2 : 0) + (a.tags || []).filter((t) => (b.tags || []).includes(t)).length * 2;
+  };
+  for (const cap of [MAX_CARDS, MAX_CARDS + 1]) {
+    for (const target of list) {
+      let need = MIN_INBOUND - inbound(target.slug);
+      if (need <= 0) continue;
+      const hosts = list
+        .filter((h) => h.slug !== target.slug && !linksFrom(h).has(target.slug) && h.relatedBlogs.length < cap)
+        .sort((a, b) => score(b, target) - score(a, target) || a.relatedBlogs.length - b.relatedBlogs.length || a.slug.localeCompare(b.slug));
+      for (const h of hosts) {
+        if (need <= 0) break;
+        h.relatedBlogs.push(target.slug);
+        need--;
+      }
+    }
+  }
+  const short = list.filter((p) => inbound(p.slug) < MIN_INBOUND).map((p) => p.slug);
+  if (short.length) console.warn('posts still under', MIN_INBOUND, 'inbound links:', short.join(', '));
+}
+ensureInboundLinks(posts);
+
 fs.writeFileSync(path.join(OUT, 'blog.html'), renderBlogIndex(posts));
 console.log('wrote blog index');
 

@@ -43,7 +43,7 @@ const GUIDE_BLOGS = {
   'gay-dating-app': ['gay-dating-apps-for-relationships', 'first-time-on-a-gay-dating-app', 'how-to-get-more-matches-gay-dating-apps', 'is-grindr-safe', 'gay-dating-red-flags', 'gay-dating-sites-vs-apps'],
   'lgbtq-dating-app': ['best-gay-dating-apps', 'free-lgbtq-dating-apps', 'gay-dating-over-40', 'dating-profile-photo-tips'],
   'gay-chat-app': ['how-often-to-text-a-guy-youre-dating', 'dating-app-ghosting', 'gay-chat-rooms', 'how-to-make-lgbtq-friends'],
-  'gay-dating-conversation-starters': ['how-often-to-text-a-guy-youre-dating', 'gay-first-date-tips', 'dating-app-ghosting'],
+  'gay-dating-conversation-starters': ['how-often-to-text-a-guy-youre-dating', 'gay-first-date-tips', 'gay-second-date-tips', 'dating-app-ghosting'],
   'gay-dating-app-india': ['best-gay-dating-apps', 'gay-first-date-ideas-india', 'coming-out-to-parents-india', 'lgbtq-helplines-support-india'],
   'lgbtq-community-app': ['how-to-make-lgbtq-friends', 'gay-chat-rooms', 'pride-marches-india'],
   'lesbian-dating-app': ['free-lgbtq-dating-apps', 'dating-profile-photo-tips', 'coming-out-to-parents-india'],
