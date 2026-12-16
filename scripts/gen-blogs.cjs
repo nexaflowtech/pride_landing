@@ -175,7 +175,7 @@ const orgSchema = {
   name: 'Pride',
   url: `${SITE}/`,
   logo: `${SITE}/pride-logo.png`,
-  sameAs: ['https://www.instagram.com/pride.chat/'],
+  sameAs: ['https://www.instagram.com/pride.chat/', 'https://x.com/mypride_app', 'https://bsky.app/profile/pridechat.bsky.social', 'https://www.pinterest.com/pridechat/', 'https://linktr.ee/pride.chat'],
 };
 
 const appSchemas = ['Android', 'iOS'].map((os) => ({

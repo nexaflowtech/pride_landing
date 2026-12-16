@@ -121,7 +121,7 @@ function page({ slug, title, description, h1, intro, sections, faq, breadcrumb, 
       name: 'Pride',
       url: `${SITE}/`,
       logo: `${SITE}/pride-logo.png`,
-      sameAs: ['https://www.instagram.com/pride.chat/'],
+      sameAs: ['https://www.instagram.com/pride.chat/', 'https://x.com/mypride_app', 'https://bsky.app/profile/pridechat.bsky.social', 'https://www.pinterest.com/pridechat/', 'https://linktr.ee/pride.chat'],
     },
     ...(article || slug === 'editorial-standards' ? [EDITORIAL_SCHEMA] : []),
     ...['Android', 'iOS'].map((os) => ({
