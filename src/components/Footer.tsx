@@ -52,6 +52,9 @@ export default function Footer() {
           <a href="/about" className={`mt-3 block ${linkCls}`}>
             About Pride
           </a>
+          <a href="/editorial-standards" className={`mt-3 block ${linkCls}`}>
+            Editorial standards
+          </a>
         </div>
 
         <div>

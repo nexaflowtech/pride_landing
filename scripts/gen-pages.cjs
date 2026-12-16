@@ -2,6 +2,7 @@
 // Styles live in public/guides.css (edited by hand, not generated).
 const fs = require('fs');
 const path = require('path');
+const { EDITORIAL_ID, EDITORIAL_SCHEMA, byline, authorBox } = require('./editorial.cjs');
 // Inlined into every page: a 3 KB stylesheet is faster inline than as a render-blocking request.
 const GUIDES_CSS = (fs.readFileSync(path.join(__dirname, '..', 'public', 'fonts', 'fonts.css'), 'utf8') + fs.readFileSync(path.join(__dirname, '..', 'public', 'guides.css'), 'utf8'))
   .replace(/\/\*[\s\S]*?\*\//g, '').trim();
@@ -69,6 +70,7 @@ function blogBlock(slug, related = []) {
 }
 const RELATED_BLOGS = {
   '/blog': 'Pride blog',
+  '/about': 'About Pride',
   '/blog/coming-out-to-parents-india': "How to come out to your parents in India",
   '/blog/selfie-verification-dating-apps': "What a verified badge means on a dating app",
   '/blog/gay-first-date-ideas-india': "First date ideas for gay and queer couples in India",
@@ -102,7 +104,8 @@ function page({ slug, title, description, h1, intro, sections, faq, breadcrumb, 
       dateModified: UPDATED,
       isPartOf: { '@id': `${SITE}/#website` },
       publisher: { '@id': `${SITE}/#org` },
-      ...(article ? { author: { '@id': `${SITE}/#org` } } : {}),
+      ...(article ? { author: { '@id': EDITORIAL_ID } } : {}),
+      ...(slug === 'editorial-standards' ? { mainEntity: { '@id': EDITORIAL_ID } } : {}),
       about: [{ '@id': `${SITE}/#android` }, { '@id': `${SITE}/#ios` }],
     },
     {
@@ -120,6 +123,7 @@ function page({ slug, title, description, h1, intro, sections, faq, breadcrumb, 
       logo: `${SITE}/pride-logo.png`,
       sameAs: ['https://www.instagram.com/pride.chat/'],
     },
+    ...(article || slug === 'editorial-standards' ? [EDITORIAL_SCHEMA] : []),
     ...['Android', 'iOS'].map((os) => ({
       '@type': 'MobileApplication',
       '@id': `${SITE}/#${os === 'Android' ? 'android' : 'ios'}`,
@@ -219,10 +223,12 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2)
     <article>
       <p class="crumbs"><a href="/">Pride</a> / ${esc(breadcrumb)}</p>
       <h1>${esc(h1)}</h1>
+      ${article ? byline(UPDATED) : ''}
       <p class="lead">${intro}</p>
       ${storeBtns()}
 ${body}
 ${faqHtml}
+${article ? authorBox() : ''}
       <section class="cta">
         <h2>Download Pride</h2>
         <p>Free on Android and iPhone. Adults only (18+).</p>
@@ -249,7 +255,7 @@ ${related && related.length ? `      <section class="related">
       </div>
       <div>
         <p class="foot-title">Legal</p>
-        <ul><li><a href="/privacy">Privacy policy</a></li><li><a href="/terms">Terms of service</a></li><li><a href="/community-guidelines">Community guidelines</a></li><li><a href="/child-safety">Child safety</a></li><li><a href="/delete-account">Delete account</a></li><li><a href="/about">About Pride</a></li><li><a href="/contact">Contact</a></li></ul>
+        <ul><li><a href="/privacy">Privacy policy</a></li><li><a href="/terms">Terms of service</a></li><li><a href="/community-guidelines">Community guidelines</a></li><li><a href="/child-safety">Child safety</a></li><li><a href="/delete-account">Delete account</a></li><li><a href="/about">About Pride</a></li><li><a href="/editorial-standards">Editorial standards</a></li><li><a href="/contact">Contact</a></li></ul>
       </div>
     </div>
     <div class="foot-base"><p class="wrap">© 2026 Pride</p></div>
@@ -1252,6 +1258,7 @@ const pages = [
       ].join('\n')],
       ['Contact us', [
         p('Email <a href="mailto:pride.helphub@gmail.com">pride.helphub@gmail.com</a> for help, safety reports, press or partnerships, or use our <a href="/contact">contact page</a>. Follow us on <a href="https://www.instagram.com/pride.chat/" rel="noopener">Instagram @pride.chat</a>.'),
+        p('Our guides and blog are written by the Pride Editorial Team. Read our <a href="/editorial-standards">editorial standards</a> for how we research and check them.'),
       ].join('\n')],
     ],
     faq: [
@@ -1259,6 +1266,48 @@ const pages = [
       ['Is Pride shutting down?', 'No. The Pride dating app is active and regularly updated on Google Play and the App Store. Posts about other apps called MyPride are not about this app.'],
       ['Is Pride related to Pride Mobility?', 'No. Pride Mobility makes mobility scooters and has its own My Pride app. The Pride dating app is not connected to it.'],
       ['How do I contact Pride?', 'Email pride.helphub@gmail.com or use the contact page at mypride.app/contact.'],
+    ],
+  },
+  {
+    slug: 'editorial-standards',
+    breadcrumb: 'Editorial standards',
+    updated: '2026-12-16',
+    title: 'Editorial Standards: Who Writes Pride Guides and Blog',
+    description: 'Who writes the Pride guides and blog, how we check facts about the law, safety and other apps, how we keep articles up to date and how to report a mistake.',
+    h1: 'Editorial standards',
+    intro: 'The guides and blog on mypride.app are written by the Pride Editorial Team. This page explains who we are, how we research and check what we publish, and how to tell us when something is wrong.',
+    related: ['/about', '/guides', '/blog', '/gay-dating-safety-tips', '/is-gay-dating-legal-in-india'],
+    sections: [
+      ['About the Pride Editorial Team', [
+        p('We are the team behind Pride, a dating, chat and community app for gay, lesbian, bi, trans, queer and non-binary adults, made in India and used worldwide. The editorial team writes the <a href="/guides">guides</a> and the <a href="/blog">blog</a>: practical advice on dating, chat, safety and privacy, and clear explanations of how Pride works.'),
+        p('Because we make one of the apps we write about, we tell you when a page is about Pride, and we say plainly where other apps are bigger or better known. See <a href="/about">about Pride</a> for more about the company.'),
+      ].join('\n')],
+      ['How we check facts', [
+        ul([
+          '<strong>Pride features</strong> are described as they work in the current app. We don\'t describe features that aren\'t available.',
+          '<strong>The law</strong> is checked against court judgments, statutes and official government sources, and we name the case or law, such as Navtej Singh Johar v. Union of India (2018).',
+          '<strong>Safety advice</strong> follows official sources such as national cybercrime services, police advisories and recognised support organisations, and we give their official websites and helpline numbers.',
+          '<strong>Other apps</strong> are described from their own store listings, public reviews and published prices, with the month we checked, because ratings and prices change.',
+        ]),
+      ].join('\n')],
+      ['Keeping articles up to date', [
+        p('Every guide and blog post shows the date it was last updated. We review pages when the law, the app or the facts change, and update the date when we make a real change, not for small fixes.'),
+        p('When two articles answer the same question, we merge them into one and redirect the old address, so you always land on the most complete answer.'),
+      ].join('\n')],
+      ['How we use AI tools', [
+        p('We use AI writing tools to help research and draft some articles. The Pride team decides what we publish and is responsible for every article on this site, and the standards on this page apply to all of them.'),
+      ].join('\n')],
+      ['Advice, not professional services', [
+        p('Our articles are general information. They are not legal, medical or mental health advice. For your own situation, speak to a lawyer, doctor or counsellor. If you are in danger, call your local emergency number, such as 112 in India, 911 in the US or 999 in the UK.'),
+      ].join('\n')],
+      ['Corrections', [
+        p('If you find a mistake or something out of date, email <a href="mailto:pride.helphub@gmail.com">pride.helphub@gmail.com</a> with the page address. We check every report and correct confirmed mistakes.'),
+      ].join('\n')],
+    ],
+    faq: [
+      ['Who writes the Pride blog?', 'The Pride Editorial Team, the team behind the Pride dating and chat app. Every article shows its author and the date it was last updated.'],
+      ['Do you use AI to write articles?', 'We use AI writing tools to help research and draft some articles. The Pride team decides what is published and is responsible for every article.'],
+      ['How do I report a mistake in an article?', 'Email pride.helphub@gmail.com with the page address and what is wrong. We check every report and correct confirmed mistakes.'],
     ],
   },
   {

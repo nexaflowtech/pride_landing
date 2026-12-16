@@ -178,7 +178,9 @@ main.blog-index{max-width:1080px}
 .foot-base{border-top:1px solid var(--line)}
 .foot-base p{margin:0 auto;padding-top:24px;padding-bottom:24px;font:12px/1.5 "Geist Mono",ui-monospace,monospace;color:var(--faint)}
 @media (min-width:768px){.foot-grid{grid-template-columns:1.5fr 1fr 1fr}.foot-brand{grid-column:auto}}
-@media (max-width:480px){h1{font-size:32px}h2{font-size:20px}}</style>
+@media (max-width:480px){h1{font-size:32px}h2{font-size:20px}}
+.byline{font-size:14px;color:var(--faint);margin:-4px 0 16px}.byline a,.blog-meta a{color:var(--muted)}
+.author-box{display:flex;gap:16px;align-items:flex-start;margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.author-box img{flex:none;border-radius:12px}.author-box p{margin:0 0 8px;font-size:15px;color:var(--muted)}.author-box p:last-child{margin:0;font-size:14px}.author-box .author-name{color:var(--text);font-weight:500}</style>
   <script defer src="/blog-search.js"></script>
   <script type="application/ld+json">
 {
@@ -200,7 +202,7 @@ main.blog-index{max-width:1080px}
         "@id": "https://mypride.app/#org"
       },
       "author": {
-        "@id": "https://mypride.app/#org"
+        "@id": "https://mypride.app/#editorial"
       },
       "about": [
         {
@@ -237,6 +239,17 @@ main.blog-index{max-width:1080px}
       "sameAs": [
         "https://www.instagram.com/pride.chat/"
       ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://mypride.app/#editorial",
+      "name": "Pride Editorial Team",
+      "url": "https://mypride.app/editorial-standards",
+      "description": "The Pride Editorial Team writes the guides and blog on mypride.app. We are the team behind Pride, a dating, chat and community app for LGBTQ+ adults made in India. We write practical advice on dating, chat, safety and privacy, and we check facts about the law, safety and other apps against official sources, with the date we checked them.",
+      "email": "pride.helphub@gmail.com",
+      "parentOrganization": {
+        "@id": "https://mypride.app/#org"
+      }
     },
     {
       "@type": "MobileApplication",
@@ -380,6 +393,7 @@ main.blog-index{max-width:1080px}
     <article>
       <p class="crumbs"><a href="/">Pride</a> / Trans and non-binary dating</p>
       <h1>Trans and non-binary dating on Pride</h1>
+      <p class="byline">By <a href="/editorial-standards" rel="author">Pride Editorial Team</a> · Updated <time datetime="2026-12-10">10 December 2026</time></p>
       <p class="lead">Pride is a dating and chat app for the whole LGBTQ+ community, including trans and non-binary adults. This page explains how identity works in the app, how to find each other, and how to stay in control of what you share.</p>
       <div class="stores "><a class="store" href="https://play.google.com/store/apps/details?id=com.nexaflowtech.pride" rel="noopener" aria-label="Get it on Google Play"><svg class="store-logo" viewBox="0 0 512 512" aria-hidden="true"><path fill="#4285F4" d="M72 36c-6 6-9 15-9 27v386c0 12 3 21 9 27l2 2 216-216v-5L74 34z"/><path fill="#FBBC04" d="M362 330l-72-72v-5l72-72 2 1 85 49c24 14 24 36 0 50l-85 48z"/><path fill="#EA4335" d="M364 329l-74-74L72 476c8 9 22 10 37 1l255-148"/><path fill="#34A853" d="M364 182L109 36c-15-9-29-8-37 1l218 218z"/></svg><span><small class="caps">Get it on</small><b>Google Play</b></span></a><a class="store" href="https://apps.apple.com/app/id6840616021" rel="noopener" aria-label="Download on the App Store"><svg class="store-logo apple" viewBox="0 0 384 512" aria-hidden="true" fill="currentColor"><path d="M319.1 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7-55.8 .9-115.1 44.5-115.1 133.2 0 26.2 4.8 53.3 14.4 81.2 12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zM262.5 104.5c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span><small>Download on the</small><b>App Store</b></span></a></div>
       <section>
@@ -443,6 +457,14 @@ main.blog-index{max-width:1080px}
         <h3>What happens if someone is transphobic to me?</h3>
         <p>Block them, and report them from their profile or the chat. Hate and harassment break our community guidelines, and reports are reviewed by our moderation team.</p>
       </section>
+      <aside class="author-box" aria-label="About the author">
+        <img src="/pride-logo-96.webp" alt="" width="48" height="48" loading="lazy" />
+        <div>
+          <p class="author-name">Written by <a href="/editorial-standards" rel="author">Pride Editorial Team</a></p>
+          <p>The Pride Editorial Team writes the guides and blog on mypride.app. We are the team behind Pride, a dating, chat and community app for LGBTQ+ adults made in India. We write practical advice on dating, chat, safety and privacy, and we check facts about the law, safety and other apps against official sources, with the date we checked them.</p>
+          <p><a href="/editorial-standards">How we write and check our articles</a> · Spotted a mistake? Email <a href="mailto:pride.helphub@gmail.com">pride.helphub@gmail.com</a>.</p>
+        </div>
+      </aside>
       <section class="cta">
         <h2>Download Pride</h2>
         <p>Free on Android and iPhone. Adults only (18+).</p>
@@ -471,7 +493,7 @@ main.blog-index{max-width:1080px}
       </div>
       <div>
         <p class="foot-title">Legal</p>
-        <ul><li><a href="/privacy">Privacy policy</a></li><li><a href="/terms">Terms of service</a></li><li><a href="/community-guidelines">Community guidelines</a></li><li><a href="/child-safety">Child safety</a></li><li><a href="/delete-account">Delete account</a></li><li><a href="/about">About Pride</a></li><li><a href="/contact">Contact</a></li></ul>
+        <ul><li><a href="/privacy">Privacy policy</a></li><li><a href="/terms">Terms of service</a></li><li><a href="/community-guidelines">Community guidelines</a></li><li><a href="/child-safety">Child safety</a></li><li><a href="/delete-account">Delete account</a></li><li><a href="/about">About Pride</a></li><li><a href="/editorial-standards">Editorial standards</a></li><li><a href="/contact">Contact</a></li></ul>
       </div>
     </div>
     <div class="foot-base"><p class="wrap">© 2026 Pride</p></div>

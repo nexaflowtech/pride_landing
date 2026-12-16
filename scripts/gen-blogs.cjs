@@ -2,6 +2,7 @@
 // Run: node scripts/gen-blogs.cjs
 const fs = require('node:fs');
 const path = require('node:path');
+const { EDITORIAL_ID, EDITORIAL_SCHEMA, EDITORIAL_URL, EDITORIAL_NAME, authorBox } = require('./editorial.cjs');
 // Inlined into every page: a 3 KB stylesheet is faster inline than as a render-blocking request.
 const GUIDES_CSS = (fs.readFileSync(path.join(__dirname, '..', 'public', 'fonts', 'fonts.css'), 'utf8') + fs.readFileSync(path.join(__dirname, '..', 'public', 'guides.css'), 'utf8'))
   .replace(/\/\*[\s\S]*?\*\//g, '').trim();
@@ -130,7 +131,7 @@ function siteFooter(currentPath) {
       </div>
       <div>
         <p class="foot-title">Legal</p>
-        <ul><li><a href="/privacy">Privacy policy</a></li><li><a href="/terms">Terms of service</a></li><li><a href="/community-guidelines">Community guidelines</a></li><li><a href="/child-safety">Child safety</a></li><li><a href="/delete-account">Delete account</a></li><li><a href="/about">About Pride</a></li><li><a href="/contact">Contact</a></li></ul>
+        <ul><li><a href="/privacy">Privacy policy</a></li><li><a href="/terms">Terms of service</a></li><li><a href="/community-guidelines">Community guidelines</a></li><li><a href="/child-safety">Child safety</a></li><li><a href="/delete-account">Delete account</a></li><li><a href="/about">About Pride</a></li><li><a href="/editorial-standards">Editorial standards</a></li><li><a href="/contact">Contact</a></li></ul>
       </div>
     </div>
     <div class="foot-base"><p class="wrap">&copy; 2026 Pride</p></div>
@@ -207,7 +208,7 @@ function renderBlogPost(post, allPosts) {
       dateModified: post.updated,
       isPartOf: { '@id': `${SITE}/blog#page` },
       publisher: { '@id': `${SITE}/#org` },
-      author: { '@id': `${SITE}/#org` },
+      author: { '@id': EDITORIAL_ID },
       about: [{ '@id': `${SITE}/#android` }, { '@id': `${SITE}/#ios` }],
     },
     {
@@ -219,6 +220,7 @@ function renderBlogPost(post, allPosts) {
       ],
     },
     orgSchema,
+    EDITORIAL_SCHEMA,
     ...appSchemas,
     ...(post.faq && post.faq.length
       ? [
@@ -281,6 +283,7 @@ ${siteHeader('/blog')}
       <div class="blog-meta">
         <span class="blog-chip">${esc(post.category)}</span>
         <span>${esc(post.readingTime)}</span>
+        <span>By <a href="${EDITORIAL_URL}" rel="author">${EDITORIAL_NAME}</a></span>
         <span>Updated ${longDate(post.updated)}</span>
       </div>
       <h1>${esc(post.h1)}</h1>
@@ -291,6 +294,7 @@ ${siteHeader('/blog')}
       ${storeBtns()}
 ${sectionsHtml}
 ${faqHtml}
+${authorBox()}
       <section class="cta">
         <h2>Try Pride — Gay Dating, Chat &amp; Community</h2>
         <p>Free on Android and iPhone for adults 18+. Swipe, match, chat free with matches, and join Town Square.</p>
