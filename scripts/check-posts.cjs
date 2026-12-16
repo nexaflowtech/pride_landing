@@ -13,6 +13,31 @@ const decode = (t) => t.replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'").rep
 const slugs = process.argv.slice(2);
 if (!slugs.length) { console.error('give at least one slug'); process.exit(2); }
 
+// Searches a guide page already targets. A blog post whose main keyword (keywords[0]) matches one of these
+// competes with the guide for the same search, so it fails. Write about a different search, or improve the guide.
+const GUIDE_TOPICS = [
+  ['/grindr-alternative', /grindr alternative|alternatives? to grindr/],
+  ['/spot-fake-profiles-dating-scams', /fake (dating |gay )?profiles?|catfish|dating (app |site )?scams?|romance scams?/],
+  ['/private-lgbtq-dating-app', /dating app privacy|privacy (on|for) dating|private (gay |lgbtq\+? |queer )?dating|discreet|incognito/],
+  ['/gay-dating-conversation-starters', /conversation starters?|start(ing)? a conversation|first message|what to (text|send)\b|what to say (first|after matching|to (a|your) match)|opening lines?|openers?\b/],
+  ['/gay-chat-app', /\b(gay|lgbtq\+?|queer) chat apps?\b/],
+  ['/lgbtq-community-app', /\b(lgbtq\+?|gay|queer) (community|friends?|friendship) apps?\b/],
+  ['/gay-dating-app-india', /\b(gay|lgbtq\+?|queer|lesbian) dating (apps?|sites?) (in )?india\b/],
+  ['/is-gay-dating-legal-in-india', /\bindia\b.*\b(legal|law|section 377)\b|\b(legal|law|section 377)\b.*\bindia\b/],
+  ['/lgbtq-travel-dating-app', /\btravel\b/],
+  ['/gay-dating-safety-tips', /dating safety|safety tips|safe (gay )?dating/],
+  ['/lesbian-dating-app', /^(best |free )?lesbian dating (apps?|sites?)$/],
+  ['/trans-dating-app', /^(best |free )?(trans|transgender|non binary) dating (apps?|sites?)$/],
+  ['/bisexual-dating-app', /^(best |free )?(bi|bisexual|pansexual) dating (apps?|sites?)$/],
+  ['/lgbtq-dating-app', /^lgbtq\+? dating (apps?|sites?)$/],
+  ['/gay-dating-app', /^gay dating apps?( for (men|guys))?$/],
+];
+const normalize = (k) => k.toLowerCase().replace(/[^a-z0-9+ ]+/g, ' ').replace(/\s+/g, ' ').trim();
+
+// Slugs that were merged into another page and now redirect: never reuse them.
+const vercel = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
+const redirected = new Set((vercel.redirects || []).map((r) => r.source).filter((s) => s.startsWith('/blog/')).map((s) => s.slice(6)));
+
 const seen = new Map();
 for (const p of posts) seen.set(p.slug, (seen.get(p.slug) || 0) + 1);
 
@@ -31,6 +56,10 @@ for (const slug of slugs) {
     const other = posts.filter((p) => p.slug !== slug);
     if (other.some((p) => p.title.toLowerCase() === post.title.toLowerCase())) errors.push('title already used');
     if (other.some((p) => p.keywords && post.keywords && p.keywords[0] && p.keywords[0].toLowerCase() === post.keywords[0].toLowerCase())) errors.push('main keyword already targeted');
+    if (redirected.has(slug)) errors.push('slug was merged into another page and redirects (see vercel.json); pick another topic');
+    const mainKw = normalize((post.keywords && post.keywords[0]) || '');
+    if (!mainKw) errors.push('no main keyword (keywords[0])');
+    for (const [guide, re] of GUIDE_TOPICS) if (re.test(mainKw)) errors.push(`main keyword "${mainKw}" overlaps the guide page ${guide}; improve that page instead or target a different search`);
     if ((post.sections || []).length < 4) errors.push('fewer than 4 sections');
     if ((post.faq || []).length < 3) errors.push('fewer than 3 FAQs');
     const MIN_WORDS = Number(process.env.MIN_WORDS || 800);

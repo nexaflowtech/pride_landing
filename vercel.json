@@ -20,6 +20,12 @@
     },
     { "source": "/privacy-policy", "destination": "/privacy", "permanent": true },
     { "source": "/safety", "destination": "/gay-dating-safety-tips", "permanent": true },
-    { "source": "/index", "destination": "/", "permanent": true }
+    { "source": "/index", "destination": "/", "permanent": true },
+    { "source": "/blog/how-to-tell-if-youre-being-catfished", "destination": "/spot-fake-profiles-dating-scams", "permanent": true },
+    { "source": "/blog/intimate-image-abuse-dating-apps", "destination": "/blog/sextortion-scams-gay-dating-apps", "permanent": true },
+    { "source": "/blog/dating-app-privacy-tips-lgbtq", "destination": "/private-lgbtq-dating-app", "permanent": true },
+    { "source": "/blog/what-to-text-after-matching", "destination": "/gay-dating-conversation-starters", "permanent": true },
+    { "source": "/blog/how-to-find-a-boyfriend-gay", "destination": "/blog/gay-dating-apps-for-relationships", "permanent": true },
+    { "source": "/blog/does-he-like-me-texting-signs", "destination": "/blog/how-often-to-text-a-guy-youre-dating", "permanent": true }
   ]
 }

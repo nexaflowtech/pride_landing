@@ -36,15 +36,15 @@ const BLOG_POSTS = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data',
 
 // Guide page -> blog posts shown in "From the Pride blog" (two-way linking between guides and posts).
 const GUIDE_BLOGS = {
-  'gay-dating-app': ['gay-dating-apps-for-relationships', 'how-to-find-a-boyfriend-gay', 'first-time-on-a-gay-dating-app', 'how-to-get-more-matches-gay-dating-apps', 'is-grindr-safe', 'gay-dating-red-flags', 'gay-dating-sites-vs-apps'],
+  'gay-dating-app': ['gay-dating-apps-for-relationships', 'first-time-on-a-gay-dating-app', 'how-to-get-more-matches-gay-dating-apps', 'is-grindr-safe', 'gay-dating-red-flags', 'gay-dating-sites-vs-apps'],
   'lgbtq-dating-app': ['best-gay-dating-apps', 'free-lgbtq-dating-apps', 'gay-dating-over-40', 'dating-profile-photo-tips'],
-  'gay-chat-app': ['does-he-like-me-texting-signs', 'what-to-text-after-matching', 'gay-chat-rooms', 'how-to-make-lgbtq-friends'],
-  'gay-dating-conversation-starters': ['does-he-like-me-texting-signs', 'what-to-text-after-matching', 'gay-first-date-tips', 'dating-app-ghosting'],
+  'gay-chat-app': ['how-often-to-text-a-guy-youre-dating', 'dating-app-ghosting', 'gay-chat-rooms', 'how-to-make-lgbtq-friends'],
+  'gay-dating-conversation-starters': ['how-often-to-text-a-guy-youre-dating', 'gay-first-date-tips', 'dating-app-ghosting'],
   'gay-dating-app-india': ['best-gay-dating-apps', 'gay-first-date-ideas-india', 'coming-out-to-parents-india', 'lgbtq-helplines-support-india'],
   'lgbtq-community-app': ['how-to-make-lgbtq-friends', 'gay-chat-rooms', 'pride-marches-india'],
   'lesbian-dating-app': ['free-lgbtq-dating-apps', 'dating-profile-photo-tips', 'coming-out-to-parents-india'],
   'trans-dating-app': ['dating-a-trans-person', 'free-lgbtq-dating-apps', 'gay-chat-rooms'],
-  'bisexual-dating-app': ['free-lgbtq-dating-apps', 'dating-profile-photo-tips', 'what-to-text-after-matching'],
+  'bisexual-dating-app': ['free-lgbtq-dating-apps', 'dating-profile-photo-tips', 'how-to-make-lgbtq-friends'],
   'private-lgbtq-dating-app': ['dating-profile-photo-tips', 'sextortion-scams-gay-dating-apps', 'coming-out-to-parents-india'],
   'gay-dating-safety-tips': ['gay-dating-red-flags', 'sextortion-scams-gay-dating-apps', 'gay-first-date-tips', 'report-someone-on-a-dating-app'],
   'spot-fake-profiles-dating-scams': ['sextortion-scams-gay-dating-apps', 'selfie-verification-dating-apps', 'report-someone-on-a-dating-app'],
@@ -735,13 +735,16 @@ const pages = [
     slug: 'gay-dating-conversation-starters',
     breadcrumb: 'Conversation starters',
     article: true,
-    updated: '2026-12-11',
+    updated: '2026-12-16',
     title: 'How to Start a Conversation on a Gay Dating App | Pride',
     description: 'How to start a conversation on a gay dating app: openers that get replies, what to avoid, and how to keep the chat going until you meet.',
     h1: 'How to start a conversation on a gay dating app',
     intro: 'You matched. Now what? The first message decides whether a match turns into a conversation. Here is what works, what to skip, and how to move from chat to a first date.',
     related: ['/gay-chat-app', '/lgbtq-dating-app', '/gay-dating-safety-tips', '/lgbtq-community-app', '/blog/gay-dating-profile-bio-examples'],
     sections: [
+      ['Message soon after you match', [
+        p('A match is most interesting in the first day. Waiting days to look relaxed usually means the other person has moved on. You don\'t have to send something perfect; you have to send something. On Pride, chat with your matches is free with no message limit, so there is no reason to hold back.'),
+      ].join('\n')],
       ['Start with their profile, not "hi"', [
         p('"Hi" or "hey" gives the other person nothing to reply to. A message about something on their profile shows you actually looked, and it is easy to answer.'),
         ul([
@@ -774,7 +777,11 @@ const pages = [
           'Comments about someone’s body, or questions about their role or medical history.',
           'Asking for their number or another app straight away. Free members can’t share contact details in chat until they match, and it makes people wary.',
           'Copy-paste messages sent to everyone. People can tell.',
+          'A long life story. Two or three lines is plenty.',
         ]),
+      ].join('\n')],
+      ['If they don’t reply', [
+        p('One follow-up after a day or two is fine: “No pressure, just wanted to say hi again.” After that, let it go. People get busy, delete apps or lose interest, and it says nothing about you. See <a href="/blog/dating-app-ghosting">being ghosted on a dating app</a>.'),
       ].join('\n')],
       ['Keep it going', [
         ul([
@@ -792,6 +799,7 @@ const pages = [
       ].join('\n')],
     ],
     faq: [
+      ['What should I text after matching?', 'Message within a day, and mention something from their profile with an open question, such as a photo spot or a line in their bio. Keep it to two or three lines and avoid comments about their body.'],
       ['What is a good first message on a gay dating app?', 'Mention something specific from their profile, such as a photo, an interest or a line in their bio, and ask an open question about it. It gets more replies than “hi”.'],
       ['How long should I chat before meeting?', 'There is no fixed rule. Many people chat for a few days, do a video call to check the person matches their photos, then meet somewhere public.'],
       ['Should I ask for their number straight away?', 'No. Get to know them in the app first. On Pride, free members can share contact details only after matching, and it is safer to move to another app once you trust the person.'],
@@ -850,7 +858,7 @@ const pages = [
     slug: 'private-lgbtq-dating-app',
     breadcrumb: 'Private dating',
     article: true,
-    updated: '2026-12-11',
+    updated: '2026-12-16',
     title: 'Private LGBTQ+ Dating If You\'re Not Out | Pride',
     description: 'How to date privately on Pride if you aren\'t out: what others can see, incognito mode, keeping your number private, and deleting your account.',
     h1: 'Private LGBTQ+ dating, if you aren\'t out',
@@ -882,6 +890,9 @@ const pages = [
       ['Habits that help', [
         ul([
           'Use photos that aren\'t on your other social media, so a reverse image search doesn\'t lead to your other accounts.',
+          'Check the background of every photo: no house number, street sign, number plate, office badge or view from your window.',
+          'Use a separate email address for dating apps, and don\'t link your social media accounts.',
+          'In a small town or an area with few users, even an approximate distance can point to your building. Incognito mode helps if you are worried.',
           'Turn off message previews on your lock screen in your phone\'s notification settings.',
           'Use your phone\'s app lock or a separate profile if others use your phone.',
           'Don\'t share intimate photos, your address or your workplace with someone you haven\'t met.',
@@ -889,8 +900,20 @@ const pages = [
         ]),
         p('More advice in our <a href="/gay-dating-safety-tips">gay dating safety tips</a>.'),
       ].join('\n')],
+      ['A quick privacy checklist', [
+        p('Run through this before you start chatting, and again whenever you change your profile or your phone:'),
+        ul([
+          'My photos don\'t show my home, workplace or number plate.',
+          'My name and bio don\'t identify me.',
+          'Lock-screen message previews are off.',
+          'I use a separate email for dating.',
+          'I know how to block and report.',
+          'I haven\'t shared my social handles, address or workplace with anyone I haven\'t met.',
+        ]),
+      ].join('\n')],
     ],
     faq: [
+      ['How do I keep my dating app private?', 'Use photos that aren\'t on your other social media and show nothing that identifies where you live or work, keep your bio vague, use a separate email, turn off lock-screen previews, and use incognito mode if you need it.'],
       ['Can I use Pride without anyone knowing?', 'Other members see only the photos and details you add. With Plus or Gold, incognito mode hides you from swipe and Explore except to people you have liked. You can block anyone and delete your account anytime.'],
       ['What does incognito mode do on Pride?', 'While incognito mode is on, you don\'t appear in other members\' swipe deck or Explore, except to people you have liked. It is included with Pride Plus and Gold.'],
       ['Can people find my phone number on Pride?', 'No. Your number is never shown on your profile, contact details are blocked in Town Square, and free members can share them only after matching.'],
@@ -900,11 +923,11 @@ const pages = [
   {
     slug: 'grindr-alternative',
     breadcrumb: 'Grindr alternative',
-    updated: '2026-12-11',
-    title: 'Grindr Alternative for Dating, Chat & Friends | Pride',
-    description: 'Looking for a Grindr alternative? Pride is an LGBTQ+ app with swipe and Explore, free unlimited chat with matches, photo review and selfie verification.',
-    h1: 'A Grindr alternative for dating, chat and friends',
-    intro: 'Pride is a dating, chat and community app for gay, bi, trans and queer adults, on Android and iPhone. If you want verified profiles, free chat with your matches and a community that isn’t only about hookups, here is how it compares.',
+    updated: '2026-12-16',
+    title: 'Grindr Alternative in India: Made in India, Pay with UPI | Pride',
+    description: 'Looking for a Grindr alternative in India? Pride is made in India, priced in rupees with UPI, with verified profiles and free unlimited chat with matches.',
+    h1: 'A Grindr alternative made in India',
+    intro: 'Pride is a dating, chat and community app for gay, bi, trans and queer adults, made in India and priced in rupees. If you want verified profiles, free chat with your matches, UPI payments and a community that isn’t only about hookups, here is how it compares.',
     related: ['/gay-dating-app', '/lgbtq-dating-app', '/gay-chat-app', '/gay-dating-app-india', '/gay-dating-safety-tips', '/blog/selfie-verification-dating-apps'],
     sections: [
       ['Why people look for an alternative to Grindr', [
@@ -914,7 +937,8 @@ const pages = [
           'They want an app for the whole LGBTQ+ community, including lesbian, bi, trans and non-binary people.',
           'They want to know the person matches their photos before they meet.',
           'They are tired of ads in the free version, which come up again and again in recent Google Play reviews.',
-          'Paid plans priced for the US or Europe are expensive where they live.',
+          'Paid plans priced for the US or Europe are expensive in India, and many don’t accept UPI.',
+          'They worry about fake profiles, robbery and sextortion, which Indian police have reported on gay apps.',
         ]),
       ].join('\n')],
       ['What Pride does differently', [
@@ -940,8 +964,15 @@ const pages = [
       ['An honest comparison', [
         p('Grindr has far more members than Pride, so in many cities you will see more people there. Pride is newer and growing. Many people use more than one app. You can try Pride for free alongside the apps you already use and keep the one that works for you.'),
       ].join('\n')],
-      ['Looking for a Grindr alternative in India?', [
-        p('Pride is made in India, priced in rupees and accepts UPI on Android. See <a href="/gay-dating-app-india">gay dating in India</a> for how it compares with Indian apps such as RainbowLuv, Delta and As You Are.'),
+      ['Why Pride works well in India', [
+        ul([
+          '<strong>Made in India.</strong> Pride is built and supported in India, with members across Indian cities as well as abroad.',
+          '<strong>Priced in rupees, with UPI.</strong> Plus and Gold are shown in ₹. On Android you can buy a one-time VIP Pass with UPI that doesn’t renew on its own, so there is no surprise charge.',
+          '<strong>Free to chat.</strong> Chat with your matches for free, with no message limit.',
+          '<strong>Built for safety.</strong> Photos are reviewed before anyone sees them, a selfie check gives a verified badge, and contact details are blocked in public chat. That makes the meet-up robbery and sextortion scams reported in Indian cities harder to run.',
+          '<strong>Private if you aren’t out.</strong> Incognito mode on Plus and Gold hides you from everyone except people you liked. See <a href="/private-lgbtq-dating-app">private dating</a>.',
+        ]),
+        p('Gay dating is legal in India: read <a href="/is-gay-dating-legal-in-india">what the law says</a>. For how Pride compares with Indian apps such as RainbowLuv, Delta and As You Are, see <a href="/gay-dating-app-india">gay dating apps in India</a>.'),
       ].join('\n')],
       ['Before you switch', [
         p('Whatever app you use, do a video call before you meet, meet somewhere public and never send money to someone you met online. Our <a href="/spot-fake-profiles-dating-scams">guide to fake profiles and scams</a> lists the warning signs.'),
@@ -949,8 +980,9 @@ const pages = [
       ].join('\n')],
     ],
     faq: [
-      ['What is a good alternative to Grindr?', 'It depends what you want. If you want verified profiles, free unlimited chat with your matches, filters for the whole LGBTQ+ community and a public group chat, Pride is free to try on Android and iPhone.'],
-      ['Is there a Grindr alternative in India?', 'Yes. Pride is made in India, free to use, priced in rupees, and lets Android users pay for a one-time VIP Pass with UPI.'],
+      ['What is the best Grindr alternative in India?', 'It depends what you want. If you want an app made in India with verified profiles, free unlimited chat with your matches, prices in rupees and UPI payments, Pride is free to try on Android and iPhone.'],
+      ['Can I pay with UPI on Pride?', 'Yes. On Android in India you can buy a one-time VIP Pass with UPI. It doesn’t renew on its own.'],
+      ['Is Grindr safe in India?', 'Grindr is legal to use in India, but police have reported robbery and sextortion by fake profiles on gay apps. Whatever app you use, do a video call first, meet in a public place and never send money.'],
       ['Is Pride free like Grindr?', 'Yes. Making a profile, swiping, matching and chatting with your matches are free on Pride. Plus and Gold are optional paid plans.'],
       ['Can I use Pride and Grindr at the same time?', 'Yes. Many people use more than one app. Pride is a separate app with its own profiles, so you can try it without leaving any other app.'],
       ['Is Pride only for gay men?', 'No. Pride is for gay, lesbian, bi, trans, queer and non-binary adults, and you can filter who you see by identity.'],
@@ -1073,11 +1105,11 @@ const pages = [
     slug: 'spot-fake-profiles-dating-scams',
     breadcrumb: 'Fake profiles and scams',
     article: true,
-    updated: '2026-12-11',
+    updated: '2026-12-16',
     title: 'How to Spot Fake Profiles and Gay Dating App Scams | Pride',
     description: 'Signs of a fake profile on gay and LGBTQ+ dating apps, the scams reported most in India (robbery, sextortion, fake police, investment scams) and what to do.',
     h1: 'How to spot fake profiles and dating app scams',
-    intro: 'Most people on dating apps are real. A few are not, and some of them target gay, bi and trans people because they expect victims to stay quiet. These are the signs to look for and the scams reported most often in India.',
+    intro: 'Most people on dating apps are real. A few are not, and some of them target gay, bi and trans people because they expect victims to stay quiet. These are the signs of a fake profile or a catfish, how to check someone is real, and the scams reported most often in India.',
     related: ['/gay-dating-safety-tips', '/is-gay-dating-legal-in-india', '/private-lgbtq-dating-app', '/gay-dating-app-india', '/blog/selfie-verification-dating-apps'],
     sections: [
       ['Signs a profile may be fake', [
@@ -1100,6 +1132,10 @@ const pages = [
           '<strong>Ask about where they live.</strong> Someone local can answer simple questions about the area. A scammer often can\'t.',
         ]),
       ].join('\n')],
+      ['Catfish or just cautious?', [
+        p('People catfish for different reasons. Some are lonely or not out and use someone else\'s photos without meaning harm. Others are running a scam. You can\'t always tell which, so treat any pattern of lying as a reason to stop and give nothing away.'),
+        p('Be fair to people too. Someone may avoid video because they are shy, live where a call is risky, or feel nervous about how they look. Someone who isn\'t out may use fewer photos on purpose. The difference is honesty: a cautious person says why and offers another way to build trust, such as a voice note. A catfish keeps inventing reasons and never offers any proof. Judge the pattern, not one detail.'),
+      ].join('\n')],
       ['Scams reported in India', [
         p('Police and newspapers in several Indian cities have reported these scams aimed at men on gay dating apps.'),
         `        <h3>Meet-up robbery</h3>\n` + p('A profile invites you to meet at a flat or a quiet place. When you arrive, a group is waiting to rob you, beat you or film you, then demand more money not to share the video. Meet only in busy public places the first time, and tell a friend where you are going.'),
@@ -1114,7 +1150,8 @@ const pages = [
           'Stop replying and don\'t pay. Paying usually leads to more demands.',
           'Keep screenshots of the profile, the messages, phone numbers and any payment details.',
           'Report and block the profile in the app, so it can be removed and others are protected.',
-          'Report it at <a href="https://cybercrime.gov.in" rel="noopener">cybercrime.gov.in</a> or call the national cyber crime helpline 1930. In an emergency call 112.',
+          'If you sent money, call your bank straight away. It may be able to stop or recall the payment.',
+          'Report it at <a href="https://cybercrime.gov.in" rel="noopener">cybercrime.gov.in</a> or call the national cyber crime helpline 1930. In an emergency call 112. Outside India: in the US report to the FBI at ic3.gov, and in the UK use Report Fraud (reportfraud.police.uk).',
           'If someone has intimate images of you, <a href="https://stopncii.org" rel="noopener">StopNCII.org</a> can help stop them being shared on major platforms.',
           'Tell someone you trust. You did nothing wrong, and dating as an LGBTQ+ adult is legal in India. Read <a href="/is-gay-dating-legal-in-india">is gay dating legal in India?</a>',
         ]),
@@ -1131,6 +1168,7 @@ const pages = [
     ],
     faq: [
       ['How do I know if a gay dating profile is fake?', 'Ask for a video call, look for a verified badge, and reverse-search their photos. Be careful if they refuse to show their face, move you to another app straight away, or ask for money.'],
+      ['How can I tell if I am being catfished?', 'Common signs are photos that look professional, a story that changes, constant excuses to avoid a video call and a push to move to another app. Ask for a short video call and reverse-search their photos. If they keep refusing and never offer any proof, stop sharing anything personal.'],
       ['What is sextortion on dating apps?', 'Sextortion is when someone records or fakes an intimate video or photo of you and threatens to share it unless you pay. Don\'t pay, keep evidence and report it at cybercrime.gov.in or call 1930.'],
       ['Will the police help if I am gay?', 'Yes. Consensual same-sex relationships between adults are legal in India, and extortion and robbery are crimes whoever the victim is. You can report online crimes at cybercrime.gov.in or by calling 1930.'],
       ['Someone says they are police and wants money to close a case. Is it real?', 'No. Real police don\'t ask for money to close a case or remove a video. It is a common follow-up to sextortion. Don\'t pay, and report the call at cybercrime.gov.in or 1930.'],
