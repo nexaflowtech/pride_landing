@@ -857,6 +857,9 @@ export default function LegalPages({ initialPath }: { initialPath: string }) {
                       <p className="text-brand-on-surface-variant text-sm mt-3">
                         Pride is operated by <span className="text-ink font-semibold">{COMPANY_NAME}</span>. You can delete your Pride account and associated personal data either directly inside the mobile app or by submitting an email request.
                       </p>
+                      <p className="text-brand-on-surface-variant text-sm mt-3">
+                        This page is for the Pride app by mypride.app. If you use a different app, such as PridePair or another app with a similar name, delete your account from that app's own settings or website.
+                      </p>
                     </div>
 
                     <section className="space-y-3 bg-sunk border border-brand-primary/20 p-5 rounded-2xl">

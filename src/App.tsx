@@ -6,6 +6,7 @@ import SafetySection from './components/SafetySection';
 import Plans from './components/Plans';
 import Faq from './components/Faq';
 import Footer from './components/Footer';
+import ExploreLinks from './components/ExploreLinks';
 import { legalComponent } from './legal';
 import StoreButtons from './components/StoreButtons';
 import { setPageMeta } from './utils';
@@ -48,6 +49,7 @@ export default function App({ initialPath }: { initialPath: string }) {
             <SafetySection />
             <Plans />
             <Faq />
+            <ExploreLinks />
             <section id="download" className="border-t border-line py-24 md:py-32">
               <div className="mx-auto flex max-w-6xl flex-col items-start gap-8 px-6 md:flex-row md:items-end md:justify-between md:px-8">
                 <div>

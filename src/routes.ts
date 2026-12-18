@@ -8,9 +8,9 @@ export interface RouteMeta {
 
 export const HOME_META: RouteMeta = {
   path: '/',
-  title: 'Pride App: Gay Dating, Chat & LGBTQ+ Community',
+  title: 'Pride App: Gay Dating & Chat App for iPhone and Android',
   description:
-    'Pride is a gay dating and chat app for the LGBTQ+ community. Meet gay, bi, trans and queer people near you, match, chat and join Town Square. 18+.',
+    'Pride is the gay dating and chat app for LGBTQ+ adults. Free chat with matches, verified profiles and a live community. Download on iPhone and Android. 18+.',
   breadcrumb: 'Pride',
 };
 
@@ -45,9 +45,9 @@ export const LEGAL_ROUTES: RouteMeta[] = [
   },
   {
     path: '/delete-account',
-    title: 'Delete Your Account | Pride - Gay Dating & Chat App',
+    title: 'Delete Your Pride Account | mypride.app Gay Dating & Chat',
     description:
-      'How to delete your Pride account and data in the app or by email, what is deleted, and how to cancel a subscription first.',
+      'How to delete your account on Pride (mypride.app), the gay dating and chat app, in the app or by email. Not the same app as Pride Pair.',
     breadcrumb: 'Delete account',
   },
   {
