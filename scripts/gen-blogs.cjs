@@ -2,6 +2,12 @@
 // Run: node scripts/gen-blogs.cjs
 const fs = require('node:fs');
 const path = require('node:path');
+// Short summary box under the intro: 3-5 plain-text points that each stand on their own.
+const takeawaysHtml = (post) =>
+  post.takeaways && post.takeaways.length
+    ? `      <aside class="takeaways" aria-label="Key takeaways">\n        <p class="takeaways-title">Key takeaways</p>\n        <ul>${post.takeaways.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>\n      </aside>\n`
+    : "";
+
 const { EDITORIAL_ID, EDITORIAL_SCHEMA, EDITORIAL_URL, EDITORIAL_NAME, authorBox } = require('./editorial.cjs');
 // Inlined into every page: a 3 KB stylesheet is faster inline than as a render-blocking request.
 const GUIDES_CSS = (fs.readFileSync(path.join(__dirname, '..', 'public', 'fonts', 'fonts.css'), 'utf8') + fs.readFileSync(path.join(__dirname, '..', 'public', 'guides.css'), 'utf8'))
@@ -288,7 +294,7 @@ ${siteHeader('/blog')}
       </div>
       <h1>${esc(post.h1)}</h1>
       <p class="lead">${esc(post.intro)}</p>
-      <figure class="blog-cover">
+${takeawaysHtml(post)}      <figure class="blog-cover">
         <img src="${esc(post.image)}" alt="${esc(post.imageAlt)}" width="1200" height="675" fetchpriority="high" />
       </figure>
       ${storeBtns()}

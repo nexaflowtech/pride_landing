@@ -62,6 +62,9 @@ for (const slug of slugs) {
     for (const [guide, re] of GUIDE_TOPICS) if (re.test(mainKw)) errors.push(`main keyword "${mainKw}" overlaps the guide page ${guide}; improve that page instead or target a different search`);
     if ((post.sections || []).length < 4) errors.push('fewer than 4 sections');
     if ((post.faq || []).length < 3) errors.push('fewer than 3 FAQs');
+    const tk = post.takeaways || [];
+    if (tk.length < 3 || tk.length > 5) errors.push(`${tk.length} key takeaways (want 3-5)`);
+    for (const t of tk) if (/<|>/.test(t) || t.length < 30 || t.length > 200) errors.push(`takeaway must be plain text, 30-200 chars: "${t.slice(0, 40)}"`);
     const MIN_WORDS = Number(process.env.MIN_WORDS || 800);
     const text = [post.intro, ...(post.sections || []).map((x) => x.heading + ' ' + x.html), ...(post.faq || []).flat()].join(' ').replace(/<[^>]+>/g, ' ');
     const words = text.split(/\s+/).filter(Boolean).length;
