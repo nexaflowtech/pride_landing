@@ -10,6 +10,8 @@ Send everything from **pride.helphub@gmail.com**, the address shown on the site.
 
 ## Rules
 
+- **Always write the full name:** "Pride – Gay Dating & Chat (mypride.app)". At least five other apps and sites are called Pride (MyPride, Pride Love, Pride Chat, PridesDate, ThePride.app); AI search answers currently mix them up.
+
 - **One person, one email.** Personalise every email: their name, and the page or article you are writing about. No mass mailing, no BCC lists.
 - **Offer something useful first.** A guide their readers need, a correction, a story. Don't open with "please link to us".
 - **One follow-up only**, 7 days later. If there is no reply, stop.
@@ -64,6 +66,11 @@ Use **email 3**.
 | DateUp.in | LGBTQ+ and lesbian dating guides | Same (already in listing-kit.md) |
 | Democratic Naari | List that still recommends Delta and AYA | Offer Pride as an active Indian app |
 | Best.dating | India and worldwide LGBTQ lists | Same (already in listing-kit.md) |
+| Instinct Magazine (US) | Best gay dating apps (2026); apps like Grindr | Same. Tier 1: send first |
+| Top10.com (US/UK) | Best gay dating sites; Grindr alternatives | Same |
+| iTechGuides | Grindr alternatives | Same |
+| Travels of Adam | Gay dating apps (travel angle) | Same; mention travel mode on Gold |
+| Two Bad Tourists | Grindr alternatives | Same |
 
 Use **email 4**. Always quote the real article title and link.
 
