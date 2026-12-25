@@ -179,6 +179,8 @@ const orgSchema = {
   '@type': 'Organization',
   '@id': `${SITE}/#org`,
   name: 'Pride',
+  alternateName: ['Pride app', 'Pride - Gay Dating & Chat', 'mypride.app'],
+  disambiguatingDescription: 'Pride, the LGBTQ+ dating and chat app at mypride.app. Not connected to other apps called MyPride or Pride Chat, or to Pride Mobility.',
   url: `${SITE}/`,
   logo: `${SITE}/pride-logo.png`,
   sameAs: ['https://www.instagram.com/pride.chat/', 'https://x.com/mypride_app', 'https://bsky.app/profile/pridechat.bsky.social', 'https://www.pinterest.com/pridechat/', 'https://linktr.ee/pride.chat'],

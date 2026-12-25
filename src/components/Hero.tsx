@@ -8,7 +8,7 @@ export default function Hero() {
         <div>
           <p className="mb-6 text-sm text-ink-2">Free on Android and iPhone · 18+</p>
           <h1 className="max-w-[16ch] text-balance text-[40px] font-semibold leading-[1.05] tracking-[-0.025em] text-ink md:text-[60px]">
-            Pride: gay dating, chat and community
+            Pride App: gay dating, chat and community
           </h1>
           <p className="mt-6 max-w-[44ch] text-pretty text-lg leading-relaxed text-ink-2">
             Swipe, match and talk with gay, bi, trans and queer people near you, wherever you are. Every photo is

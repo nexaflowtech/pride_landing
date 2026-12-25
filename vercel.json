@@ -8,24 +8,123 @@
   "redirects": [
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": "pride.nexaflowtech.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "pride.nexaflowtech.com"
+        }
+      ],
       "destination": "https://mypride.app/$1",
       "permanent": true
     },
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": "pride-landing.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "pride-landing.vercel.app"
+        }
+      ],
       "destination": "https://mypride.app/$1",
       "permanent": true
     },
-    { "source": "/privacy-policy", "destination": "/privacy", "permanent": true },
-    { "source": "/safety", "destination": "/gay-dating-safety-tips", "permanent": true },
-    { "source": "/index", "destination": "/", "permanent": true },
-    { "source": "/blog/how-to-tell-if-youre-being-catfished", "destination": "/spot-fake-profiles-dating-scams", "permanent": true },
-    { "source": "/blog/intimate-image-abuse-dating-apps", "destination": "/blog/sextortion-scams-gay-dating-apps", "permanent": true },
-    { "source": "/blog/dating-app-privacy-tips-lgbtq", "destination": "/private-lgbtq-dating-app", "permanent": true },
-    { "source": "/blog/what-to-text-after-matching", "destination": "/gay-dating-conversation-starters", "permanent": true },
-    { "source": "/blog/how-to-find-a-boyfriend-gay", "destination": "/blog/gay-dating-apps-for-relationships", "permanent": true },
-    { "source": "/blog/does-he-like-me-texting-signs", "destination": "/blog/how-often-to-text-a-guy-youre-dating", "permanent": true }
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/safety",
+      "destination": "/gay-dating-safety-tips",
+      "permanent": true
+    },
+    {
+      "source": "/index",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-tell-if-youre-being-catfished",
+      "destination": "/spot-fake-profiles-dating-scams",
+      "permanent": true
+    },
+    {
+      "source": "/blog/intimate-image-abuse-dating-apps",
+      "destination": "/blog/sextortion-scams-gay-dating-apps",
+      "permanent": true
+    },
+    {
+      "source": "/blog/dating-app-privacy-tips-lgbtq",
+      "destination": "/private-lgbtq-dating-app",
+      "permanent": true
+    },
+    {
+      "source": "/blog/what-to-text-after-matching",
+      "destination": "/gay-dating-conversation-starters",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-find-a-boyfriend-gay",
+      "destination": "/blog/gay-dating-apps-for-relationships",
+      "permanent": true
+    },
+    {
+      "source": "/blog/does-he-like-me-texting-signs",
+      "destination": "/blog/how-often-to-text-a-guy-youre-dating",
+      "permanent": true
+    },
+    {
+      "source": "/blog/share-live-location-with-a-friend-on-a-date",
+      "destination": "/blog/date-safety-check-in-with-a-friend",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-get-home-safely-after-a-date",
+      "destination": "/blog/how-to-leave-a-bad-date-safely",
+      "permanent": true
+    },
+    {
+      "source": "/blog/what-to-do-if-you-feel-unsafe-after-a-date",
+      "destination": "/blog/how-to-leave-a-bad-date-safely",
+      "permanent": true
+    },
+    {
+      "source": "/blog/someone-screenshotted-my-dating-profile",
+      "destination": "/blog/what-to-do-if-someone-shares-your-private-photos",
+      "permanent": true
+    },
+    {
+      "source": "/blog/pansexual-vs-bisexual-on-a-dating-profile",
+      "destination": "/blog/how-to-say-youre-bisexual-on-a-dating-profile",
+      "permanent": true
+    },
+    {
+      "source": "/blog/apps-like-grindr",
+      "destination": "/grindr-alternative",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=()"
+        }
+      ]
+    }
   ]
 }

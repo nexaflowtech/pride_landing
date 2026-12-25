@@ -37,6 +37,7 @@ These sites link to resources their visitors need. Offer the guides that fit, no
 | Sahodaran (Chennai) | Listed on our helplines page | Same as above | Their website contact page |
 | Sappho for Equality (Kolkata) | Listed on our helplines page | Same as above, plus /lesbian-dating-app | Their website contact page |
 | Sweekar | Listed on our helplines page (support for parents) | /blog/coming-out-to-parents-india, /blog/lgbtq-helplines-support-india | Their website or social media |
+| LGBTQ India Resource (lgbtqindiaresource.in) | Directory of Indian LGBTQ+ resources and services | /blog/lgbtq-helplines-support-india, /is-gay-dating-legal-in-india, /spot-fake-profiles-dating-scams | Their website contact page |
 | Pride march organisers (Delhi, Mumbai, Bengaluru, Chennai, Kolkata, Hyderabad) | Their pages and posts list resources for marchers | /blog/pride-marches-india, /gay-dating-safety-tips | Their Instagram or website |
 
 Use **email 1** for Orinam and pride organisers, **email 2** for organisations named on our helplines page.
@@ -51,6 +52,7 @@ Use **email 1** for Orinam and pride organisers, **email 2** for organisations n
 | Love Matters India (lovematters.in) | Relationships and sexuality; has a page on gay dating apps | Ask to be considered for that page; offer safety guide |
 | Feminism in India (feminisminindia.com) | Has interviewed Gaylaxy's founder; covers queer issues | Safety resource or founder story |
 | The News Minute | Has reported on Indian gay men and dating apps | Safety and scams angle |
+| Queerbeat | Indian queer news and culture site | Scam and sextortion safety guide; made-in-India app |
 | Open Magazine | February 2026 feature on India's queer dating economy and new apps | Introduce Pride for future coverage |
 
 Use **email 3**.
@@ -65,7 +67,8 @@ Use **email 3**.
 | Love Matters India | Gay dating apps | Same |
 | DateUp.in | LGBTQ+ and lesbian dating guides | Same (already in listing-kit.md) |
 | Democratic Naari | List that still recommends Delta and AYA | Offer Pride as an active Indian app |
-| Best.dating | India and worldwide LGBTQ lists | Same (already in listing-kit.md) |
+| Best.dating | India and worldwide LGBTQ lists; already lists Pride | Ask them to add the mypride.app website link to the Pride entry |
+| GQ India | LGBTQ+ / gay dating apps list | Consider Pride at the next update |
 | Instinct Magazine (US) | Best gay dating apps (2026); apps like Grindr | Same. Tier 1: send first |
 | Top10.com (US/UK) | Best gay dating sites; Grindr alternatives | Same |
 | iTechGuides | Grindr alternatives | Same |
@@ -237,3 +240,7 @@ Five well-matched, personal emails a day is better than fifty generic ones.
 | | DatingAdvice | 4 | list | | |
 | | DateUp.in | 4 | list | | |
 | | Democratic Naari | 4 | list | | |
+| | LGBTQ India Resource | 1 | helplines, legal, scams | | |
+| | Queerbeat | 3 | scams | | |
+| | GQ India | 4 | list | | |
+| | Best.dating | 4 | website link on existing entry | | |

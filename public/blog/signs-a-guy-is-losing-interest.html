@@ -184,7 +184,8 @@ main.blog-index{max-width:1080px}
 @media (min-width:768px){.foot-grid{grid-template-columns:1.5fr 1fr 1fr}.foot-brand{grid-column:auto}}
 @media (max-width:480px){h1{font-size:32px}h2{font-size:20px}}
 .byline{font-size:14px;color:var(--faint);margin:-4px 0 16px}.byline a,.blog-meta a{color:var(--muted)}
-.author-box{display:flex;gap:16px;align-items:flex-start;margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.author-box img{flex:none;border-radius:12px}.author-box p{margin:0 0 8px;font-size:15px;color:var(--muted)}.author-box p:last-child{margin:0;font-size:14px}.author-box .author-name{color:var(--text);font-weight:500}</style>
+.author-box{display:flex;gap:16px;align-items:flex-start;margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.author-box img{flex:none;border-radius:12px}.author-box p{margin:0 0 8px;font-size:15px;color:var(--muted)}.author-box p:last-child{margin:0;font-size:14px}.author-box .author-name{color:var(--text);font-weight:500}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 20px}.shots figure{margin:0}.shots img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}.shots figcaption{margin-top:6px;font-size:13px;color:var(--muted);text-align:center}@media (max-width:560px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
   <script defer src="/blog-search.js"></script>
   <script type="application/ld+json">
 {
@@ -249,6 +250,12 @@ main.blog-index{max-width:1080px}
       "@type": "Organization",
       "@id": "https://mypride.app/#org",
       "name": "Pride",
+      "alternateName": [
+        "Pride app",
+        "Pride - Gay Dating & Chat",
+        "mypride.app"
+      ],
+      "disambiguatingDescription": "Pride, the LGBTQ+ dating and chat app at mypride.app. Not connected to other apps called MyPride or Pride Chat, or to Pride Mobility.",
       "url": "https://mypride.app/",
       "logo": "https://mypride.app/pride-logo.png",
       "sameAs": [
@@ -481,7 +488,7 @@ main.blog-index{max-width:1080px}
             <img src="/blog/dating-app-ghosting.webp" alt="Illustration of two profile cards connected by a pink sound wave" width="640" height="360" loading="lazy" />
             <div>
               <span class="blog-chip">Dating</span>
-              <strong>Ghosted on a dating app? Why it happens and what to do</strong>
+              <strong>Dating app ghosting: why it happens and what to do</strong>
             </div>
           </a>
           <a class="blog-mini-card" href="/blog/how-often-to-text-a-guy-youre-dating">

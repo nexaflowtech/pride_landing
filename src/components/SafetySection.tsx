@@ -6,7 +6,7 @@ const icon = { size: 18, strokeWidth: 1.5 } as const;
 const items = [
   { Icon: ImageUp, title: 'Photos are checked first', body: 'A moderator approves every profile photo before other people can see it.' },
   { Icon: Flag, title: 'Block and report anywhere', body: 'From any profile or chat. Our team acts on abuse reports within 24 hours.' },
-  { Icon: EyeOff, title: 'Contact details stay masked', body: 'Your phone number and email are never shown in full on your profile.' },
+  { Icon: EyeOff, title: 'Contact details stay masked', body: 'Your phone number and email are never shown to other members.' },
   { Icon: ShieldCheck, title: 'Adults only', body: 'Everyone confirms their date of birth at sign-up. Pride is strictly 18+.' },
   { Icon: Trash2, title: 'Leave any time', body: 'Delete your account and data from Settings whenever you want.' },
 ];

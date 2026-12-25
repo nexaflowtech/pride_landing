@@ -184,7 +184,8 @@ main.blog-index{max-width:1080px}
 @media (min-width:768px){.foot-grid{grid-template-columns:1.5fr 1fr 1fr}.foot-brand{grid-column:auto}}
 @media (max-width:480px){h1{font-size:32px}h2{font-size:20px}}
 .byline{font-size:14px;color:var(--faint);margin:-4px 0 16px}.byline a,.blog-meta a{color:var(--muted)}
-.author-box{display:flex;gap:16px;align-items:flex-start;margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.author-box img{flex:none;border-radius:12px}.author-box p{margin:0 0 8px;font-size:15px;color:var(--muted)}.author-box p:last-child{margin:0;font-size:14px}.author-box .author-name{color:var(--text);font-weight:500}</style>
+.author-box{display:flex;gap:16px;align-items:flex-start;margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.author-box img{flex:none;border-radius:12px}.author-box p{margin:0 0 8px;font-size:15px;color:var(--muted)}.author-box p:last-child{margin:0;font-size:14px}.author-box .author-name{color:var(--text);font-weight:500}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 20px}.shots figure{margin:0}.shots img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}.shots figcaption{margin-top:6px;font-size:13px;color:var(--muted);text-align:center}@media (max-width:560px){.shots{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
   <script defer src="/blog-search.js"></script>
   <script type="application/ld+json">
 {
@@ -249,6 +250,12 @@ main.blog-index{max-width:1080px}
       "@type": "Organization",
       "@id": "https://mypride.app/#org",
       "name": "Pride",
+      "alternateName": [
+        "Pride app",
+        "Pride - Gay Dating & Chat",
+        "mypride.app"
+      ],
+      "disambiguatingDescription": "Pride, the LGBTQ+ dating and chat app at mypride.app. Not connected to other apps called MyPride or Pride Chat, or to Pride Mobility.",
       "url": "https://mypride.app/",
       "logo": "https://mypride.app/pride-logo.png",
       "sameAs": [
@@ -429,7 +436,7 @@ main.blog-index{max-width:1080px}
       </section>
       <section>
         <h2>If you decide to go</h2>
-        <p>Set it up so you stay in control.</p><ol><li>Tell a friend his name, the address and when you will message.</li><li>Share your live location, as in <a href="/blog/share-live-location-with-a-friend-on-a-date">share live location with a friend on a date</a>.</li><li>Keep your own phone charged, and your own way home, with a taxi app or a lift.</li><li>Keep drinks in your sight, and keep your pace.</li><li>Agree you can leave at any time, and do so if you want to.</li></ol><p>Take Ollie and Rami, who met for a drink. Rami said "come back to mine", Ollie said "next time", and Rami said "sure". They met again the following week, and Ollie went. Slow was fine.</p>
+        <p>Set it up so you stay in control.</p><ol><li>Tell a friend his name, the address and when you will message.</li><li>Share your live location, as in <a href="/blog/date-safety-check-in-with-a-friend">share live location with a friend on a date</a>.</li><li>Keep your own phone charged, and your own way home, with a taxi app or a lift.</li><li>Keep drinks in your sight, and keep your pace.</li><li>Agree you can leave at any time, and do so if you want to.</li></ol><p>Take Ollie and Rami, who met for a drink. Rami said "come back to mine", Ollie said "next time", and Rami said "sure". They met again the following week, and Ollie went. Slow was fine.</p>
       </section>
       <section>
         <h2>What Pride does and does not do</h2>
@@ -441,7 +448,7 @@ main.blog-index{max-width:1080px}
       </section>
       <section>
         <h2>If something goes wrong</h2>
-        <p>If you feel unsafe, leave and call someone. In an emergency, call 911 in the US or 999 in the UK. In the UK you can also reach the police on 101 for non-emergencies. If you have been hurt or assaulted, our guide on <a href="/blog/what-to-do-if-you-feel-unsafe-after-a-date">what to do if you feel unsafe after a date</a> explains your options, and Switchboard (switchboard.lgbt) in the UK and The Trevor Project (thetrevorproject.org) in the US offer support.</p><p>Next step: choose your "not tonight" line now and save it in your notes. You will use it more easily if it is ready. See also our <a href="/gay-dating-safety-tips">gay dating safety tips</a>.</p>
+        <p>If you feel unsafe, leave and call someone. In an emergency, call 911 in the US or 999 in the UK. In the UK you can also reach the police on 101 for non-emergencies. If you have been hurt or assaulted, our guide on <a href="/blog/how-to-leave-a-bad-date-safely">what to do if you feel unsafe after a date</a> explains your options, and Switchboard (switchboard.lgbt) in the UK and The Trevor Project (thetrevorproject.org) in the US offer support.</p><p>Next step: choose your "not tonight" line now and save it in your notes. You will use it more easily if it is ready. See also our <a href="/gay-dating-safety-tips">gay dating safety tips</a>.</p>
       </section>
       <section>
         <h2>Questions</h2>
@@ -470,11 +477,11 @@ main.blog-index{max-width:1080px}
       <section class="related">
         <h2>Keep reading on Pride Blog</h2>
         <div class="blog-mini-grid">
-          <a class="blog-mini-card" href="/blog/share-live-location-with-a-friend-on-a-date">
-            <img src="/blog/share-live-location-with-a-friend-on-a-date.webp" alt="A man at a bus stop at dusk holding his phone with a small map glowing on screen, calm and prepared mood" width="640" height="360" loading="lazy" />
+          <a class="blog-mini-card" href="/blog/date-safety-check-in-with-a-friend">
+            <img src="/blog/date-safety-check-in-with-a-friend.webp" alt="Woman in her thirties sending a message on her phone outside a cafe before a date, a friend visible on screen, calm evening" width="640" height="360" loading="lazy" />
             <div>
               <span class="blog-chip">Safety</span>
-              <strong>How to share your live location with a friend on a date</strong>
+              <strong>Date safety check-in with a friend: how to set one up</strong>
             </div>
           </a>
           <a class="blog-mini-card" href="/blog/how-to-leave-a-bad-date-safely">
@@ -484,18 +491,18 @@ main.blog-index{max-width:1080px}
               <strong>How to leave a bad date safely and politely</strong>
             </div>
           </a>
-          <a class="blog-mini-card" href="/blog/date-safety-check-in-with-a-friend">
-            <img src="/blog/date-safety-check-in-with-a-friend.webp" alt="Woman in her thirties sending a message on her phone outside a cafe before a date, a friend visible on screen, calm evening" width="640" height="360" loading="lazy" />
-            <div>
-              <span class="blog-chip">Safety</span>
-              <strong>Date safety check-in with a friend: how to set one up</strong>
-            </div>
-          </a>
           <a class="blog-mini-card" href="/blog/gay-dating-deal-breakers">
             <img src="/blog/gay-dating-deal-breakers.webp" alt="Man in his thirties sitting on a sofa with a notebook and phone, thinking, calm evening lamp light" width="640" height="360" loading="lazy" />
             <div>
               <span class="blog-chip">Dating</span>
               <strong>Gay dating deal breakers: which ones are worth keeping</strong>
+            </div>
+          </a>
+          <a class="blog-mini-card" href="/blog/is-pride-app-legit">
+            <img src="/blog/is-pride-app-legit.webp" alt="Illustration of a glowing heart connected to a network of profile dots" width="640" height="360" loading="lazy" />
+            <div>
+              <span class="blog-chip">About Pride</span>
+              <strong>Is the Pride app legit?</strong>
             </div>
           </a>
         </div>

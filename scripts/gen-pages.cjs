@@ -41,7 +41,7 @@ const BLOG_POSTS = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data',
 
 // Guide page -> blog posts shown in "From the Pride blog" (two-way linking between guides and posts).
 const GUIDE_BLOGS = {
-  'gay-dating-app': ['gay-dating-apps-for-relationships', 'first-time-on-a-gay-dating-app', 'how-to-get-more-matches-gay-dating-apps', 'is-grindr-safe', 'gay-dating-red-flags', 'gay-dating-sites-vs-apps'],
+  'gay-dating-app': ['gay-dating-apps-for-relationships', 'signs-a-gay-guy-wants-a-relationship', 'when-to-meet-a-guy-from-a-dating-app', 'what-to-message-a-guy-with-no-bio', 'why-did-he-unmatch-me', 'first-time-on-a-gay-dating-app', 'gay-dating-red-flags'],
   'lgbtq-dating-app': ['best-gay-dating-apps', 'free-lgbtq-dating-apps', 'gay-dating-over-40', 'dating-profile-photo-tips'],
   'gay-chat-app': ['how-often-to-text-a-guy-youre-dating', 'dating-app-ghosting', 'gay-chat-rooms', 'how-to-make-lgbtq-friends'],
   'gay-dating-conversation-starters': ['how-often-to-text-a-guy-youre-dating', 'gay-first-date-tips', 'gay-second-date-tips', 'dating-app-ghosting'],
@@ -53,7 +53,7 @@ const GUIDE_BLOGS = {
   'private-lgbtq-dating-app': ['dating-profile-photo-tips', 'sextortion-scams-gay-dating-apps', 'coming-out-to-parents-india'],
   'gay-dating-safety-tips': ['gay-dating-red-flags', 'sextortion-scams-gay-dating-apps', 'gay-first-date-tips', 'report-someone-on-a-dating-app'],
   'spot-fake-profiles-dating-scams': ['sextortion-scams-gay-dating-apps', 'selfie-verification-dating-apps', 'report-someone-on-a-dating-app'],
-  'grindr-alternative': ['apps-like-grindr', 'is-grindr-safe', 'best-gay-dating-apps'],
+  'grindr-alternative': ['is-grindr-safe', 'best-gay-dating-apps', 'gay-dating-apps-for-relationships'],
   'lgbtq-travel-dating-app': ['long-distance-lgbtq-relationships', 'best-gay-dating-apps', 'pride-marches-india'],
   'is-gay-dating-legal-in-india': ['lgbtq-helplines-support-india', 'coming-out-to-parents-india', 'report-someone-on-a-dating-app'],
   'about': ['is-pride-app-legit', 'best-gay-dating-apps'],
@@ -78,7 +78,7 @@ const RELATED_BLOGS = {
   '/blog/long-distance-lgbtq-relationships': "Long-distance LGBTQ+ relationships: how to make them work",
   '/blog/pride-marches-india': "Pride marches in India: when and where they happen",
   '/blog/lgbtq-helplines-support-india': "LGBTQ+ helplines and support in India",
-  '/blog/dating-app-ghosting': "Ghosted on a dating app? Why it happens and what to do",
+  '/blog/dating-app-ghosting': "Dating app ghosting: why it happens and what to do",
   '/blog/report-someone-on-a-dating-app': "How to report someone on a dating app, and what happens next",
   '/blog/is-pride-app-legit': "Is the Pride app legit?",
 };
@@ -98,7 +98,7 @@ function page({ slug, title, description, h1, intro, sections, faq, breadcrumb, 
       '@id': `${url}#page`,
       url,
       name: title,
-      ...(article ? { headline: h1 } : {}),
+      ...(article ? { headline: h1, image: `${SITE}/og-image.png` } : {}),
       description,
       inLanguage: 'en',
       dateModified: UPDATED,
@@ -119,6 +119,8 @@ function page({ slug, title, description, h1, intro, sections, faq, breadcrumb, 
       '@type': 'Organization',
       '@id': `${SITE}/#org`,
       name: 'Pride',
+      alternateName: ['Pride app', 'Pride - Gay Dating & Chat', 'mypride.app'],
+      disambiguatingDescription: 'Pride, the LGBTQ+ dating and chat app at mypride.app. Not connected to other apps called MyPride or Pride Chat, or to Pride Mobility.',
       url: `${SITE}/`,
       logo: `${SITE}/pride-logo.png`,
       sameAs: ['https://www.instagram.com/pride.chat/', 'https://x.com/mypride_app', 'https://bsky.app/profile/pridechat.bsky.social', 'https://www.pinterest.com/pridechat/', 'https://linktr.ee/pride.chat'],
@@ -267,19 +269,36 @@ ${related && related.length ? `      <section class="related">
 
 const ul = (items) => `        <ul>\n${items.map((i) => `          <li>${i}</li>`).join('\n')}\n        </ul>`;
 const p = (t) => `        <p>${t}</p>`;
+const ol = (items) => `        <ol>\n${items.map((i) => `          <li>${i}</li>`).join('\n')}\n        </ol>`;
+// App screenshots in a row: [file stem, alt text, caption]. Files are public/screens/<stem>-440.webp (440 wide).
+const SHOT_H = { explore: 882, chat: 874, townsquare: 894, profile: 878 };
+const shots = (items) => `        <div class="shots">\n${items.map(([f, alt, cap]) => `          <figure><img src="/screens/${f}-440.webp" alt="${alt}" width="440" height="${SHOT_H[f]}" loading="lazy" decoding="async" /><figcaption>${cap}</figcaption></figure>`).join('\n')}\n        </div>`;
 
 const pages = [
   {
     slug: 'gay-dating-app-india',
     breadcrumb: 'Gay dating in India',
-    updated: '2026-12-11',
+    updated: '2026-12-26',
     related: ['/is-gay-dating-legal-in-india', '/spot-fake-profiles-dating-scams', '/grindr-alternative', '/private-lgbtq-dating-app', '/lesbian-dating-app', '/trans-dating-app', '/gay-dating-safety-tips', '/blog/gay-first-date-ideas-india'],
-    title: 'Gay Dating App in India: Meet Gay, Bi & Queer Men | Pride',
-    description: 'Pride is a gay dating app made in India. Meet gay, bi and queer people near you, match and chat free, with photo review and selfie verification.',
-    h1: 'A gay dating app made in India',
-    intro: 'Pride helps gay, bi, trans and queer people in India meet each other, match and chat. It is built by an Indian team, works on Android and iPhone, and is free to use.',
+    title: 'Gay Dating Apps in India: Free, Safe, UPI Compared | Pride',
+    description: 'Gay dating apps in India compared: which are active, free chat, verification and rupee or UPI pricing. Pride is made in India and free on Android and iPhone.',
+    h1: 'Gay dating apps in India, compared',
+    intro: 'Which gay dating apps actually work in India today? Below is a dated comparison of the apps people use, from Indian apps such as RainbowLuv, Delta and As You Are to international ones like Grindr and ROMEO. Pride is our app: a gay dating and chat app made in India, free on Android and iPhone, with rupee pricing and UPI.',
     sections: [
-      ['Meet people near you', [
+      ['Gay dating apps in India: how they compare (December 2026)', [
+        p('Many "best gay dating apps in India" lists were written in 2018 to 2021, and some of the Indian apps they recommend are no longer easy to find. Here is where the main apps stood when we checked in December 2026.'),
+        table(['App', 'Where it is from', 'Best for', 'Status in December 2026', 'Chat and price', 'Profile checks']
+          , [
+            ['Pride', 'India', 'Dates, chat and community for the whole LGBTQ+ community', 'Active on Google Play and the App Store, updated regularly.', 'Free and unlimited with your matches. Rupee plans, and a one-time UPI VIP Pass on Android.', 'Every photo reviewed by a moderator; optional selfie verified badge'],
+            ['RainbowLuv', 'India (Matrimony.com)', 'Matchmaking for long-term relationships', 'Active. Rated 3.0 on Google Play and 1.4 on the Indian App Store.', 'Chatting needs a paid membership.', 'Not confirmed in our check'],
+            ['Delta', 'India', '—', 'Launched in 2018. We could not find it on Google Play.', 'Not available to check.', '—'],
+            ['As You Are (AYA)', 'India', '—', 'Android only. The latest version on APKPure is from May 2023, and we could not find it on Google Play.', 'Not available to check.', '—'],
+            ['Grindr, ROMEO, Hornet, Taimi', 'Outside India', 'Large international user bases; ROMEO is widely used in India', 'Active, with large international user bases.', 'Free plans with paid upgrades. Some paid tiers cost much more in India; Taimi Gold was ₹1,799 to ₹2,299 on the Indian App Store.', 'Varies by app; see our <a href="/grindr-alternative">Grindr alternatives comparison</a>'],
+          ]),
+        p('If you are moving from an app that has stopped updating, or one that charges before you can reply to a match, Pride lets you match and chat for free. Coming from an international app? See <a href="/grindr-alternative">how Pride compares with Grindr and other apps</a>.'),
+        p('<span class="note">Ratings, prices and availability change. We checked the Google Play and App Store listings in December 2026. If something here is out of date, email <a href="mailto:pride.helphub@gmail.com">pride.helphub@gmail.com</a> and we will correct it.</span>'),
+      ].join('\n')],
+      ['Made in India: meet people near you', [
         p('Pride shows you members nearby first, so the people you see are in your city. You choose who you want to see and how far away they can be.'),
         ul([
           'Swipe through profiles. Like someone, and if they like you back, it is a match and your chat opens.',
@@ -304,19 +323,6 @@ const pages = [
         p('Yes. In September 2018 the Supreme Court of India decriminalised same-sex relationships between consenting adults in <em>Navtej Singh Johar v. Union of India</em>, reading down Section 377. Same-sex marriage is not legally recognised in India yet.'),
         p('Being legal does not always mean being safe. Read our full guide, <a href="/is-gay-dating-legal-in-india">is gay dating legal in India?</a>, and our <a href="/gay-dating-safety-tips">safety tips for gay dating</a> before meeting someone new.'),
       ].join('\n')],
-      ['Indian LGBTQ+ dating apps in 2026: how they compare', [
-        p('Many "best gay dating apps in India" lists were written in 2018 to 2021, and some of the Indian apps they recommend are no longer easy to find. Here is where the main apps stood when we checked in December 2026.'),
-        table(['App', 'Where it is from', 'Status in December 2026', 'Chat']
-          , [
-            ['Pride', 'India', 'Active on Google Play and the App Store, updated regularly.', 'Free and unlimited with your matches. Rupee plans, and a one-time UPI VIP Pass on Android.'],
-            ['RainbowLuv', 'India (Matrimony.com)', 'Active. Rated 3.0 on Google Play and 1.4 on the Indian App Store.', 'Matchmaking for long-term relationships. Chatting needs a paid membership.'],
-            ['Delta', 'India', 'Launched in 2018. We could not find it on Google Play.', 'Not available to check.'],
-            ['As You Are (AYA)', 'India', 'Android only. The latest version on APKPure is from May 2023, and we could not find it on Google Play.', 'Not available to check.'],
-            ['Grindr, ROMEO, Hornet, Taimi', 'Outside India', 'Active, with large international user bases.', 'Free plans with paid upgrades. Some paid tiers cost much more in India; Taimi Gold was ₹1,799 to ₹2,299 on the Indian App Store.'],
-          ]),
-        p('If you are moving from an app that has stopped updating, or one that charges before you can reply to a match, Pride lets you match and chat for free. Coming from an international app? See <a href="/grindr-alternative">how Pride compares with Grindr and other apps</a>.'),
-        p('<span class="note">Ratings, prices and availability change. We checked the Google Play and App Store listings in December 2026. If something here is out of date, email <a href="mailto:pride.helphub@gmail.com">pride.helphub@gmail.com</a> and we will correct it.</span>'),
-      ].join('\n')],
       ['Free and paid plans, with Indian pricing', [
         p('Creating a profile, swiping, matching and chatting with your matches are free, with no message limits for matches. Free members get 10 likes a day and can start 5 chats with people they haven\'t matched with.'),
         p('Pride Plus and Pride Gold are monthly plans priced in rupees, with more direct messages, more likes and extra features. On Android in India you can also buy a short VIP Pass with a one-time UPI payment. It doesn\'t renew on its own, so there is no auto-debit to cancel. Prices are always shown in the app before you pay.'),
@@ -339,7 +345,7 @@ const pages = [
       ['Which is a good gay dating app in India?', 'Pride is a gay dating and chat app made in India for gay, bi, trans and queer adults. It is free on Android and iPhone, shows people near you first, and has photo review, selfie verification and block and report tools.'],
       ['Is Pride free in India?', 'Yes. Making a profile, swiping, matching and chatting with your matches are free. Optional Plus and Gold plans are priced in rupees, and Android users in India can buy a one-time VIP Pass with UPI.'],
       ['Can I use Pride without anyone knowing?', 'Your profile shows only the photos and details you choose to add. Paid plans include incognito mode, and you can block anyone or delete your account at any time.'],
-      ['Is there an Indian-made LGBTQ+ dating app?', 'Yes. Pride is made in India, for gay, lesbian, bi, trans and queer adults. It is free on Android and iPhone and priced in rupees.'],
+      ['Is there a gay dating app made in India?', 'Yes. Pride is made in India, for gay, lesbian, bi, trans and queer adults. It is free on Android and iPhone and priced in rupees.'],
       ['What happened to the Delta and As You Are apps?', 'When we checked in December 2026, neither Delta nor As You Are (AYA) appeared on Google Play, and the latest AYA version on APKPure was from May 2023. Pride is an active Indian-made alternative on Android and iPhone.'],
       ['Is there a RainbowLuv alternative with free chat?', 'Yes. On Pride, chatting with your matches is free and unlimited on every plan. RainbowLuv focuses on matchmaking and asks for a paid membership to chat.'],
       ['Can I pay for Pride with UPI?', 'Yes. On Android in India you can buy a VIP Pass with a one-time UPI payment that doesn\'t renew on its own. Plus and Gold are monthly plans priced in rupees.'],
@@ -472,12 +478,12 @@ const pages = [
   {
     slug: 'gay-dating-app',
     breadcrumb: 'Gay dating app',
-    updated: '2026-12-14',
+    updated: '2026-12-26',
     article: true,
-    title: 'Gay Dating App for Dates, Relationships & Chat | Pride',
+    title: 'Gay Dating App for Relationships, Not Just Hookups | Pride',
     description: 'Pride is a gay dating app for gay and bi men: swipe and match, chat free with matches, verified profiles and moderated photos. Free on Android and iPhone.',
     h1: 'A gay dating app for dates, relationships and friends',
-    intro: 'Pride is a gay dating app for gay, bi and queer men, on Android and iPhone. Swipe and match with men near you, chat free with your matches and look for the verified badge. Here is how it works, what is free, and how to choose the right gay dating app for you.',
+    intro: 'Pride is a gay dating app for gay, bi and queer men who want dates and relationships, not only hookups. Swipe and match with men near you, chat free with your matches and look for the verified badge. Here is how it works, what is free, and how to choose the right gay dating app for you.',
     related: ['/grindr-alternative', '/gay-chat-app', '/gay-dating-conversation-starters', '/gay-dating-safety-tips', '/private-lgbtq-dating-app', '/lgbtq-dating-app', '/blog/gay-dating-profile-bio-examples'],
     sections: [
       ['What people want from a gay dating app', [
@@ -490,6 +496,18 @@ const pages = [
         ]),
       ].join('\n')],
       ['How Pride works', [
+        shots([
+          ['explore', 'Pride app Explore screen showing nearby profiles with people online now at the top', 'Explore: people online now first'],
+          ['profile', 'Pride app profile screen with photos, bio, interests and identity', 'A profile: photos, bio and identity'],
+          ['chat', 'Pride app chat screen with a match, including a photo message', 'Free chat with your matches'],
+        ]),
+        ol([
+          'Sign up with your date of birth (adults only) and add up to six photos. A moderator reviews each photo before anyone sees it.',
+          'Take the quick selfie check to get a verified badge.',
+          'Swipe on men near you. When you both like each other, it is a match.',
+          'Your chat opens straight away, free with no message limit.',
+        ]),
+        p('Along the way:'),
         ul([
           'Make a profile with up to six photos, a bio and how you identify: gay, bi, queer, top, bottom, versatile, side and more.',
           'Swipe on men near you. If you both like each other, it is a match and your chat opens.',
@@ -501,7 +519,7 @@ const pages = [
       ].join('\n')],
       ['Dates and relationships, not only hookups', [
         p('Pride is built for dating, relationships and friendship. Matching first means both of you are interested before the chat starts, and free unlimited chat with matches means you can take your time. Write what you want in your bio ("looking for something serious", "new in town, up for a drink") and read profiles before you like someone.'),
-        p('For first-message ideas, see our <a href="/gay-dating-conversation-starters">gay dating conversation starters</a>.'),
+        p('For first-message ideas, see our <a href="/gay-dating-conversation-starters">gay dating conversation starters</a>, or what to send when <a href="/blog/what-to-message-a-guy-with-no-bio">his profile has no bio</a>. Once you are talking, these help: <a href="/blog/when-to-meet-a-guy-from-a-dating-app">when to meet a guy from a dating app</a> and the <a href="/blog/signs-a-gay-guy-wants-a-relationship">signs he wants a relationship</a>.'),
       ].join('\n')],
       ['Real profiles and safety', [
         ul([
@@ -527,6 +545,17 @@ const pages = [
         ]),
         p('Prices are shown in your local currency in the app before you pay, and you can cancel anytime in your Google Play or Apple account. In India, Android users can also buy a one-time VIP Pass with UPI that does not renew on its own.'),
       ].join('\n')],
+      ['Which kind of gay dating app suits you', [
+        p('Gay dating apps work in a few different ways. This is a fair summary of the main types, checked in December 2026:'),
+        table(['If you want', 'Apps built for it', 'Trade-off'], [
+          ['The most men nearby, right now', 'Grid apps such as Grindr, which shows the closest profiles first', 'The free version has ads and a limited grid; hookups are common'],
+          ['A queer social feed as well as dating', 'Hornet, and HeeSay (formerly Blued), which add posts, feeds or live streams', 'Dating is one part of a busier social app'],
+          ['Lots of search filters', 'ROMEO, popular in Europe and India, with detailed search on its paid PLUS plan', 'Free search results are limited'],
+          ['Matches before chat, aimed at dates and relationships', 'Swipe-and-match apps such as Pride or Taimi', 'Fewer members than Grindr in most cities'],
+          ['Photos checked before anyone sees them', 'Pride: every photo is reviewed by a moderator, plus an optional selfie verified badge', 'A short wait before new photos appear'],
+        ]),
+        p('For an app-by-app table, see our <a href="/grindr-alternative">Grindr alternatives compared</a>.'),
+      ].join('\n')],
       ['How to choose a gay dating app', [
         p('There is no single best app for everyone. Grindr has the most members in most cities. Others focus on relationships, on a particular community, or on a particular country. Ask yourself:'),
         ul([
@@ -535,8 +564,8 @@ const pages = [
           'Can I chat for free, or does it lock messages quickly?',
           'Does it check photos and verify profiles?',
         ]),
-        p('Many people use two apps at once. Our blog compares the options in <a href="/blog/best-gay-dating-apps">best gay dating apps</a> and <a href="/blog/apps-like-grindr">apps like Grindr</a>.'),
-        p('<span class="note">Grindr is a trademark of its owner. Pride is not affiliated with it.</span>'),
+        p('Many people use two apps at once. Our blog compares the options in <a href="/blog/best-gay-dating-apps">best gay dating apps</a>, and our <a href="/grindr-alternative">Grindr alternative</a> page compares Pride app by app.'),
+        p('<span class="note">Grindr, Hornet, HeeSay, Blued, ROMEO and Taimi are trademarks of their owners. Pride is not affiliated with any of them.</span>'),
       ].join('\n')],
     ],
     faq: [
@@ -930,23 +959,37 @@ const pages = [
   {
     slug: 'grindr-alternative',
     breadcrumb: 'Grindr alternative',
-    updated: '2026-12-16',
-    title: 'Grindr Alternative India: Indian App, Pay with UPI | Pride',
-    description: 'Looking for a Grindr alternative in India? Pride is made in India, priced in rupees with UPI, with verified profiles and free unlimited chat with matches.',
-    h1: 'A Grindr alternative made in India',
-    intro: 'Pride is a dating, chat and community app for gay, bi, trans and queer adults, made in India and priced in rupees. If you want verified profiles, free chat with your matches, UPI payments and a community that isn’t only about hookups, here is how it compares.',
+    updated: '2026-12-26',
+    title: 'Grindr Alternative: Compare 8 Gay Dating Apps | Pride',
+    description: 'Looking for a Grindr alternative? Compare Pride, Scruff, Hornet, ROMEO, Taimi, HeeSay, Hinge and Tinder on free features, verification and price.',
+    h1: 'Grindr alternatives compared',
+    intro: 'Grindr is the biggest gay app in the world, and most men keep it. But plenty want something alongside it: fewer ads, more men who want dates or relationships, verified profiles, or prices that make sense where they live. Here is a side-by-side comparison of eight apps people try, including ours. We make Pride, so we are biased; we have tried to be fair and to say where other apps do better.',
     related: ['/gay-dating-app', '/lgbtq-dating-app', '/gay-chat-app', '/gay-dating-app-india', '/gay-dating-safety-tips', '/blog/selfie-verification-dating-apps'],
     sections: [
       ['Why people look for an alternative to Grindr', [
-        p('Grindr is the biggest gay app in the world, and many people keep it. But they often try other apps too, for reasons like these:'),
+        p('Grindr is very good at one thing: showing you the men closest to you right now. People usually look elsewhere for reasons like these:'),
         ul([
           'They want dates, relationships or friends, and not mainly hookups.',
           'They want an app for the whole LGBTQ+ community, including lesbian, bi, trans and non-binary people.',
           'They want to know the person matches their photos before they meet.',
-          'They are tired of ads in the free version, which come up again and again in recent Google Play reviews.',
-          'Paid plans priced for the US or Europe are expensive in India, and many don’t accept UPI.',
-          'They worry about fake profiles, robbery and sextortion, which Indian police have reported on gay apps.',
+          'They are tired of ads in the free version, which come up again and again in Google Play reviews.',
+          'Paid plans priced for the US or Europe feel expensive where they live.',
         ]),
+      ].join('\n')],
+      ['Grindr alternatives side by side', [
+        p('What each app is built for, what you get free, how it checks profiles and how its paid plans work. We checked official store listings and help pages in December 2026. Features and prices vary by country and change often, so check the app before you pay.'),
+        table(['App', 'Best for', 'Free version', 'Profile checks', 'Paid plans'], [
+          ['<strong>Grindr</strong> (for reference)', 'The most men nearby, right now', 'Grid of nearby profiles, with ads and a limited number shown', 'Optional "Taken on Grindr" label for photos taken in the app; age checks in some countries', 'XTRA and Unlimited'],
+          ['<strong>Pride</strong> (ours)', 'Dates, relationships and community for the whole LGBTQ+ community', 'Swipe and match, 10 likes a day, unlimited chat with matches, Town Square group chat', 'Every photo reviewed by a moderator before anyone sees it; optional selfie verified badge', 'Plus and Gold in local currency; one-time VIP Pass with UPI on Android in India'],
+          ['<strong>Scruff</strong>', 'The same grid format with a different crowd; events and travel', 'Grid and chat', 'Not confirmed in our check', 'SCRUFF Pro'],
+          ['<strong>Hornet</strong>', 'A queer social network: a feed of posts as well as profiles', 'Profiles, feed and chat, with ads', 'Hornet badge and verification; in some countries verification is a paid add-on', 'Plus, Premium and Max'],
+          ['<strong>ROMEO</strong>', 'Detailed profiles and search; strong in Germany, the Netherlands and India', 'Unlimited chat, basic search, up to 150 search results', 'Not confirmed in our check', 'PLUS: more search options, hide visits, appear offline'],
+          ['<strong>Taimi</strong>', 'LGBTQ+ dating plus social features such as live streams', 'Browse, like, match and chat with matches', 'Not confirmed in our check', 'Several tiers; "who liked you" and extra filters are paid'],
+          ['<strong>HeeSay</strong> (formerly Blued)', 'Social features: posts, group chat and live streams', 'Chat, posts and live streams', 'Private albums and screenshot protection', 'VIP tiers and in-app coins'],
+          ['<strong>Hinge</strong>', 'Relationships, on an app that is not only for gay men', 'Profiles with prompts and a daily like limit', 'Selfie verification', 'Hinge+ and HingeX'],
+          ['<strong>Tinder</strong>', 'The biggest dating pool, with settings to see men', 'Swiping with a daily like limit', 'Photo verification badge', 'Plus, Gold and Platinum'],
+        ]),
+        p('<span class="note">"Not confirmed" means we could not find it on the app’s official pages in December 2026, not that the app lacks it.</span>'),
       ].join('\n')],
       ['What Pride does differently', [
         table(['If you want', 'On Pride'], [
@@ -958,40 +1001,42 @@ const pages = [
           ['Fair pricing', 'Plus and Gold are priced in your local currency. In India, Android users can buy a one-time VIP Pass with UPI that doesn’t renew on its own.'],
         ]),
       ].join('\n')],
-      ['Other apps people compare', [
-        p('People looking for a Grindr alternative usually look at these apps too. Here is what we found in their Google Play listings and reviews in December 2026:'),
-        ul([
-          '<strong>ROMEO</strong> (PlanetRomeo) is popular in Europe and India, with over 10 million Android downloads. It was rated 2.8 on Google Play, and reviews mention lists resetting while scrolling and problems with messages.',
-          '<strong>Hornet</strong> calls itself a queer social network. It was rated 3.4 on Google Play, and reviews complain about pop-up ads.',
-          '<strong>Taimi</strong> is an LGBTQ+ dating app. Reviews mention bots and fake profiles, and its Gold plan was ₹1,799 to ₹2,299 on the Indian App Store.',
-          '<strong>Blued</strong> is now called HeeSay on Google Play outside China.',
-        ]),
-        p('<span class="note">Ratings and prices change often. These were checked in December 2026.</span>'),
-      ].join('\n')],
       ['An honest comparison', [
-        p('Grindr has far more members than Pride, so in many cities you will see more people there. Pride is newer and growing. Many people use more than one app. You can try Pride for free alongside the apps you already use and keep the one that works for you.'),
+        p('Grindr has far more members than Pride, so in many cities you will see more people there. Pride is newer and growing. If you want the most men nearby tonight, Grindr or Scruff will usually show you more. If you want relationships, Hinge and Pride suit you better. If you want detailed search, ROMEO does it well. Many people use Grindr plus one other app, and you can try Pride for free alongside the apps you already use.'),
       ].join('\n')],
-      ['Why Pride works well in India', [
+      ['What to look for in an alternative', [
         ul([
-          '<strong>Made in India.</strong> Pride is built and supported in India, with members across Indian cities as well as abroad.',
+          '<strong>What people use it for.</strong> Some apps are mostly for quick meets, others for dates and relationships, others for friends.',
+          '<strong>Who uses it near you.</strong> An app is only useful if people in your city are on it. Try it free for a week before you pay.',
+          '<strong>Safety tools.</strong> Look for photo review, verification and easy block and report.',
+          '<strong>Price in your currency.</strong> Plans priced for the US or Europe can be expensive elsewhere.',
+        ]),
+      ].join('\n')],
+      ['Grindr alternatives in India', [
+        p('Pride is made in India, so it has a few things that matter there:'),
+        ul([
           '<strong>Priced in rupees, with UPI.</strong> Plus and Gold are shown in ₹. On Android you can buy a one-time VIP Pass with UPI that doesn’t renew on its own, so there is no surprise charge.',
-          '<strong>Free to chat.</strong> Chat with your matches for free, with no message limit.',
-          '<strong>Built for safety.</strong> Photos are reviewed before anyone sees them, a selfie check gives a verified badge, and contact details are blocked in public chat. That makes the meet-up robbery and sextortion scams reported in Indian cities harder to run.',
+          '<strong>Built for safety.</strong> Photos are reviewed before anyone sees them, a selfie check gives a verified badge, and contact details are blocked in public chat. That makes the meet-up robbery and sextortion scams police have reported on gay apps in Indian cities harder to run.',
           '<strong>Private if you aren’t out.</strong> Incognito mode on Plus and Gold hides you from everyone except people you liked. See <a href="/private-lgbtq-dating-app">private dating</a>.',
         ]),
-        p('Gay dating is legal in India: read <a href="/is-gay-dating-legal-in-india">what the law says</a>. For how Pride compares with Indian apps such as RainbowLuv, Delta and As You Are, see <a href="/gay-dating-app-india">gay dating apps in India</a>.'),
+        p('ROMEO is also widely used in India. Gay dating is legal in India: read <a href="/is-gay-dating-legal-in-india">what the law says</a>. For how Pride compares with Indian apps such as RainbowLuv, Delta and As You Are, see <a href="/gay-dating-app-india">gay dating apps in India</a>.'),
+      ].join('\n')],
+      ['Switching without losing people', [
+        p('You don’t need to delete your old app straight away. Use both for a few weeks and see where the conversations are better. If you want to keep talking to someone you met elsewhere, swap contact details only once you trust them, and do a video call first. If juggling several apps wears you out, see our tips on <a href="/blog/gay-dating-app-fatigue">dating app fatigue</a>.'),
       ].join('\n')],
       ['Before you switch', [
-        p('Whatever app you use, do a video call before you meet, meet somewhere public and never send money to someone you met online. Our <a href="/spot-fake-profiles-dating-scams">guide to fake profiles and scams</a> lists the warning signs.'),
-        p('<span class="note">Grindr, ROMEO, Hornet, Taimi, Blued and HeeSay are trademarks of their owners. Pride is not affiliated with any of them.</span>'),
+        p('Whatever app you use, do a video call before you meet, meet somewhere public and never send money to someone you met online. Our <a href="/spot-fake-profiles-dating-scams">guide to fake profiles and scams</a> lists the warning signs, and <a href="/blog/is-grindr-safe">is Grindr safe?</a> covers the risks on grid apps.'),
+        p('<span class="note">Grindr, Scruff, Hornet, ROMEO, Taimi, HeeSay, Blued, Hinge and Tinder are trademarks of their owners. Pride is not affiliated with any of them.</span>'),
       ].join('\n')],
     ],
     faq: [
-      ['What is the best Grindr alternative in India?', 'It depends what you want. If you want an app made in India with verified profiles, free unlimited chat with your matches, prices in rupees and UPI payments, Pride is free to try on Android and iPhone.'],
+      ['What is the best Grindr alternative?', 'It depends what you want. For relationships, many men prefer Hinge or Pride. For the same grid format with a different crowd, Scruff or Hornet. For detailed search, ROMEO. Many people use Grindr plus one other app.'],
+      ['Is there a free app like Grindr?', 'Most gay apps have a free version. On Pride, swiping, matching and chatting with your matches are free, with no message limit for matches.'],
+      ['Which Grindr alternative is best for relationships?', 'Apps where both people have to like each other before chatting tend to suit relationships better, because you only talk to people who are interested in you. Hinge and Pride both work this way.'],
+      ['Are Grindr alternatives safer?', 'Some have more safety features, like photo review and selfie verification, but no app removes every risk. Whatever you use, do a video call first, meet in public and never send money.'],
+      ['What is the best Grindr alternative in India?', 'If you want an app made in India with verified profiles, free unlimited chat with your matches, prices in rupees and UPI payments, Pride is free to try on Android and iPhone. ROMEO is also popular in India.'],
       ['Can I pay with UPI on Pride?', 'Yes. On Android in India you can buy a one-time VIP Pass with UPI. It doesn’t renew on its own.'],
-      ['Is Grindr safe in India?', 'Grindr is legal to use in India, but police have reported robbery and sextortion by fake profiles on gay apps. Whatever app you use, do a video call first, meet in a public place and never send money.'],
-      ['Is Pride free like Grindr?', 'Yes. Making a profile, swiping, matching and chatting with your matches are free on Pride. Plus and Gold are optional paid plans.'],
-      ['Can I use Pride and Grindr at the same time?', 'Yes. Many people use more than one app. Pride is a separate app with its own profiles, so you can try it without leaving any other app.'],
+      ['Can I use Pride and Grindr at the same time?', 'Yes. Each app has its own profiles, so you can try Pride without leaving Grindr or any other app.'],
       ['Is Pride only for gay men?', 'No. Pride is for gay, lesbian, bi, trans, queer and non-binary adults, and you can filter who you see by identity.'],
     ],
   },

@@ -4,17 +4,17 @@ const plans = [
   {
     name: 'Free',
     note: 'Always free',
-    lines: ['10 likes a day', '5 new chats', 'Unlimited matches and match chats', '5 Town Square messages a day'],
+    lines: ['10 likes a day', '5 new chats in total', 'Unlimited matches and match chats', '5 Town Square messages a day'],
   },
   {
     name: 'Plus',
     note: 'Monthly',
-    lines: ['50 likes a day', '10 new chats a day', 'See who liked and visited you', 'Unlimited Town Square'],
+    lines: ['50 likes a day', '10 new chats a day', 'See who liked and visited you', 'Unlimited Town Square', 'Incognito mode'],
   },
   {
     name: 'Gold',
     note: 'Monthly',
-    lines: ['Unlimited likes', '50 new chats a day', 'See who liked and visited you', 'Travel mode'],
+    lines: ['Unlimited likes', '50 new chats a day', 'See who liked and visited you', 'Travel mode and incognito mode'],
   },
   {
     name: 'VIP Pass',
